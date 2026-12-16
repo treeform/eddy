@@ -26,3 +26,18 @@ jobs:
           nimby install eddy/eddy.nimble
       - run: nim r tests/tests.nim
       - run: nim c -d:release --outdir:bin src/eddy.nim
+      - name: Test hidden screenshots
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libglx-mesa0 \
+            libxcursor1 libxfixes3 libxtst6 xfonts-base
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 \
+            bin/eddy --hidden --screenshot bin/note.png README.md
+          file bin/note.png | grep -q 'PNG image data'
+          cp bin/note.png bin/before.png
+          if bin/eddy --screenshot bin/note.png missing.txt 2>bin/error.txt; then
+            exit 1
+          fi
+          grep -q 'Cannot open file' bin/error.txt
+          cmp bin/before.png bin/note.png

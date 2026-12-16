@@ -19,6 +19,8 @@ proc options(): Options =
     nextPath = false
   for arg in commandLineParams():
     if nextPath:
+      if arg.len == 0 or arg.startsWith("--"):
+        raise newException(EddyError, Usage)
       result.screenshot = arg
       nextPath = false
     elif not literal and arg == "--":
@@ -42,9 +44,6 @@ proc options(): Options =
     raise newException(EddyError, Usage)
   if result.screenshot.len > 0:
     result.hidden = true
-    if result.path.len > 0 and fileExists(result.screenshot) and
-      sameFile(result.path, result.screenshot):
-        raise newException(EddyError, "Choose a separate screenshot file.")
 
 proc dispatch(editor: Editor, dropped: string) =
   ## Handles native dialogs outside the drawing pass and resumes editing.
@@ -74,6 +73,12 @@ proc run*() =
     editor.execute(OpenFile, args.path)
     if args.hidden and editor.error.len > 0:
       raise newException(EddyError, editor.error)
+    if args.screenshot.len > 0 and fileExists(args.screenshot):
+      try:
+        if sameFile(args.path, args.screenshot):
+          raise newException(EddyError, "Choose a separate screenshot file.")
+      except OSError as error:
+        raise newException(EddyError, "Cannot check screenshot. " & error.msg)
   let window = newWindow(
     editor.title,
     ivec2(860, 540),
