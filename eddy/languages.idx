@@ -2,5 +2,7 @@ nimTitle	languages	eddy/languages.html	module eddy/languages		0
 nim	KeywordGroup	eddy/languages.html#KeywordGroup	object KeywordGroup		7
 nim	Language	eddy/languages.html#Language	object Language		14
 nim	LanguageIndex	eddy/languages.html#LanguageIndex	object LanguageIndex		20
-nim	loadLanguage	eddy/languages.html#loadLanguage,string	proc loadLanguage(path: string): Language		32
-nim	loadLanguageIndex	eddy/languages.html#loadLanguageIndex,string	proc loadLanguageIndex(path: string): LanguageIndex		41
+nim	parseLanguage	eddy/languages.html#parseLanguage,string,string	proc parseLanguage(json, path: string): Language		32
+nim	parseLanguageIndex	eddy/languages.html#parseLanguageIndex,string,string	proc parseLanguageIndex(json, path: string): LanguageIndex		44
+nim	loadLanguage	eddy/languages.html#loadLanguage,string	proc loadLanguage(path: string): Language		54
+nim	loadLanguageIndex	eddy/languages.html#loadLanguageIndex,string	proc loadLanguageIndex(path: string): LanguageIndex		58

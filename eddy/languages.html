@@ -95,6 +95,14 @@
   <li><a class="reference" href="#loadLanguageIndex%2Cstring" title="loadLanguageIndex(path: string): LanguageIndex">loadLanguageIndex(path: string): LanguageIndex</a></li>
 
 </ul>
+<ul class="simple nested-toc-section">parseLanguage
+  <li><a class="reference" href="#parseLanguage%2Cstring%2Cstring" title="parseLanguage(json, path: string): Language">parseLanguage(json, path: string): Language</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">parseLanguageIndex
+  <li><a class="reference" href="#parseLanguageIndex%2Cstring%2Cstring" title="parseLanguageIndex(json, path: string): LanguageIndex">parseLanguageIndex(json, path: string): LanguageIndex</a></li>
+
+</ul>
 
     </ul>
   </details>
@@ -171,8 +179,8 @@
   <dd>
     
     Reads one language without loading the rest of the keyword lists.
-    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/languages.nim#L32" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/languages.nim#L32" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/languages.nim#L54" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/languages.nim#L54" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -184,9 +192,37 @@
     <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ReadIOEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    Reads the small file association index separately from the definitions.
-    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/languages.nim#L41" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/languages.nim#L41" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    Reads only the file association index.
+    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/languages.nim#L58" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/languages.nim#L58" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+
+  </dd>
+</div>
+
+</div>
+<div id="parseLanguage-procs-all">
+  <div id="parseLanguage,string,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#parseLanguage%2Cstring%2Cstring"><span class="Identifier">parseLanguage</span></a><span class="Other">(</span><span class="Identifier">json</span><span class="Other">,</span> <span class="Identifier">path</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <a href="#Language"><span class="Identifier">Language</span></a> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><a href="documents.html#EddyError"><span class="Identifier">EddyError</span></a><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Decodes the same rules from disk or the standalone binary.
+    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/languages.nim#L32" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/languages.nim#L32" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+
+  </dd>
+</div>
+
+</div>
+<div id="parseLanguageIndex-procs-all">
+  <div id="parseLanguageIndex,string,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#parseLanguageIndex%2Cstring%2Cstring"><span class="Identifier">parseLanguageIndex</span></a><span class="Other">(</span><span class="Identifier">json</span><span class="Other">,</span> <span class="Identifier">path</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <a href="#LanguageIndex"><span class="Identifier">LanguageIndex</span></a> {.
+    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><a href="documents.html#EddyError"><span class="Identifier">EddyError</span></a><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Decodes the file association index separately from the definitions.
+    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/languages.nim#L44" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/languages.nim#L44" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -202,7 +238,7 @@
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-12-16 17:22:37 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-12-16 17:35:53 UTC</small>
       </div>
     </div>
   </div>
