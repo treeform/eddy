@@ -29,6 +29,13 @@ Markdown tracks the character and width of each opening code fence.
 Fenced code uses one color regardless of the language tag. Inline spans
 and links are matched within a single line.
 
+The [Nim definition](../data/extra/nim.json) uses `DIALECT` set to `NIM`.
+Group 0 follows the [compiler's reserved words](https://github.com/nim-lang/Nim/blob/v2.4.0/compiler/lexer.nim#L34-L51).
+Groups 1 and 2 cover common types and built-ins. Group 3 matches pragma
+names inside `{. ... .}`. Eddy ignores underscores and ASCII case after
+the first letter when matching Nim identifiers. Backticks protect quoted
+names. Each line remembers the nesting depth of block comments.
+
 ## Regenerate
 
 Run these commands from the Eddy repository.

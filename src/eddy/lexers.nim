@@ -1,6 +1,6 @@
 import
   std/[strutils, tables, unicode],
-  languages, markups, tokens
+  languages, markups, nimtokens, tokens
 
 export tokens.Token
 
@@ -24,17 +24,18 @@ type
     span: Marker
     ranges: set[Region]
     highlighted, shadowed: bool
-    fence: int32
+    depth: int32 # Stores nested comment depth or a signed Markdown fence width.
 
   Lexer* = ref object
     ## Only compilation writes these tables. Each caller owns its state.
     markup: Markup
     markers: array[char, seq[Rule]]
     endings: array[Marker, seq[Rune]]
+    nested: array[Block1 .. Block2, seq[Rune]]
     delimiters, prefixes, variables, specials: set[char]
     escape, suffix: char
     enclose: string
-    interpolate, multiline, scoped: bool
+    interpolate, multiline, scoped, nim: bool
     words: array[bool, Table[string, array[Region, Token]]]
     longest: int
 
@@ -84,12 +85,15 @@ proc compileLexer*(language: Language): Lexer {.raises: [].} =
     )
     if ending.len > 0:
       lexer.endings[marker] = ending.toLower().toRunes()
+    if lexer.nim and marker in {Block1, Block2}:
+      lexer.nested[marker] = text
 
   lexer.markup = compileMarkup(language)
   if lexer.markup.kind != Source:
     return lexer
 
   let delimiters = rule("DELIMITERS", DefaultDelimiters)
+  lexer.nim = rule("DIALECT") == "NIM"
   lexer.delimiters = Whitespace + characters(delimiters)
   lexer.prefixes = characters(rule("KEYWORDPREFIX", rule("PREFIX")))
   lexer.variables = characters(rule("VARIABLEPREFIX"))
@@ -146,7 +150,9 @@ proc compileLexer*(language: Language): Lexer {.raises: [].} =
     if region != Global:
       lexer.scoped = true
     for word in group.words:
-      let key = if folded: word.toLower() else: word
+      var key = if folded: word.toLower() else: word
+      if lexer.nim:
+        key.normalizeNim()
       lexer.longest = max(lexer.longest, key.len)
       let entry = addr lexer.words[folded].mgetOrPut(
         key,
@@ -154,6 +160,9 @@ proc compileLexer*(language: Language): Lexer {.raises: [].} =
       )
       if entry[][region] == Plain:
         entry[][region] = kind
+  if lexer.nim:
+    # A valid identifier may contain an underscore between each pair of letters.
+    lexer.longest *= 2
   lexer
 
 proc region(state: LexState): Region {.inline.} =
@@ -201,9 +210,15 @@ proc keyword(
         word.add(rune.byte)
       else:
         word.add(rune)
+    if lexer.nim:
+      word.normalizeNim()
     # Definitions such as Apache use ranges without separate keyword lists.
-    let slot = if lexer.scoped: region else: Global
-    result = lexer.words[folded].getOrDefault(word)[slot]
+    let
+      slot = if lexer.scoped: region else: Global
+      colors = lexer.words[folded].getOrDefault(word)
+    result = colors[slot]
+    if lexer.nim and slot == Range1 and result == Plain:
+      result = colors[Global]
     if result != Plain:
       return
 
@@ -262,6 +277,9 @@ proc marker(
       state.shadowed = rule.marker == DarkOn
       result = Shadow
     of Start1 .. Stop2:
+      if lexer.nim and rule.marker == Start1 and stop < line.len and
+        line[stop].byte == '.':
+          continue
       let region = if rule.marker in {Start1, Stop1}: Range1 else: Range2
       if region == Range2 or Range2 notin state.ranges:
         if rule.marker in {Start1, Start2}:
@@ -311,7 +329,7 @@ proc scanLine*(
   ## Colors one logical line without its LF and returns the next checkpoint.
   doAssert tokens.len == line.len
   if lexer.markup.kind != Source:
-    lexer.markup.scanMarkup(line, state.fence, tokens)
+    lexer.markup.scanMarkup(line, state.depth, tokens)
     return
   var
     pos = 0
@@ -322,13 +340,25 @@ proc scanLine*(
       ch = line[pos].byte
     var kind = Plain
     if state.span != Outside:
-      let quoted = state.span notin {Block1, Block2}
+      let
+        quoted = state.span notin {Block1, Block2}
+        raw = lexer.nim and state.span == Multiline
       kind = if quoted: StringLiteral else: Comment
-      if quoted and lexer.escape != '\0' and ch == lexer.escape:
+      if not quoted and lexer.nim and
+        line.matches(pos, lexer.nested[state.span]):
+          inc state.depth
+          pos += lexer.nested[state.span].len
+      elif quoted and not raw and lexer.escape != '\0' and ch == lexer.escape:
         pos = min(pos + 2, line.len)
       elif line.matches(pos, lexer.endings[state.span]):
         pos += lexer.endings[state.span].len
-        state.span = Outside
+        if raw:
+          while pos < line.len and line[pos].byte == '"':
+            inc pos
+        if state.depth > 0:
+          dec state.depth
+        else:
+          state.span = Outside
       elif quoted and lexer.interpolate and ch in lexer.variables:
         pos = lexer.variableEnd(line, pos)
         if pos > start:
@@ -338,7 +368,10 @@ proc scanLine*(
       else:
         inc pos
     else:
-      kind = lexer.marker(line, pos, state)
+      if lexer.nim:
+        kind = line.nimToken(pos)
+      if pos == start:
+        kind = lexer.marker(line, pos, state)
       if pos == start and ch in Whitespace:
         inc pos
       if pos == start:

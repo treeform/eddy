@@ -1,5 +1,5 @@
 import
-  std/[os, tables, unicode],
+  std/[os, strutils, tables, unicode],
   ../src/eddy/[catalogs, languages, lexers]
 
 const Data = currentSourcePath.parentDir.parentDir / "data"
@@ -76,6 +76,119 @@ block:
   python.expect(state, [
     ("# two'", StringLiteral), (" ", Plain), ("if", Keyword0)
   ])
+
+block:
+  echo "Testing the complete Nim 2.2 and 2.4 reserved word set"
+  const Reserved = """addr and as asm bind block break case cast concept const
+    continue converter defer discard distinct div do elif else end enum except
+    export finally for from func if import in include interface is isnot
+    iterator let macro method mixin mod nil not notin object of or out proc ptr
+    raise ref return shl shr static template try tuple type using var when while
+    xor yield"""
+  let
+    language = definition("nim")
+    nim = compileLexer(language)
+    words = strutils.splitWhitespace(Reserved)
+  var state: LexState
+  doAssert words.len == 66
+  doAssert language.keywords[0].words == words
+  for word in words:
+    nim.expect(state, [
+      (word, Keyword0),
+      (" " & word.capitalizeAscii() & " " & word & "π", Plain)
+    ])
+    nim.expect(state, [("`" & word & "`", Symbol)])
+  nim.expect(state, [("with without Proc iffy _if if_ i__f objectId", Plain)])
+  nim.expect(state, [
+    ("pROC", Keyword0), (" ", Plain), ("not_in", Keyword0), (" ", Plain),
+    ("isNot", Keyword0), (" ", Plain), ("open_array", Keyword1), (" ", Plain),
+    ("is_main_module", Keyword2), (" ", Plain), ("do_assert", Keyword2)
+  ])
+  nim.expect(state, [
+    ("`'kg`", Symbol), (" ", Plain), ("string", Keyword1), (" ", Plain),
+    ("# type proc", Comment)
+  ])
+
+block:
+  echo "Testing Nim builtins and scoped pragmas"
+  let
+    language = definition("nim")
+    nim = compileLexer(language)
+  var state: LexState
+  for group in language.keywords:
+    if group.range == "RANGE1":
+      nim.expect(state, [("{.", Symbol)])
+    for word in group.words:
+      nim.expect(state, [(word, Token(Keyword0.ord + group.group))])
+    if group.range == "RANGE1":
+      nim.expect(state, [(".}", Symbol)])
+    doAssert state == default(LexState)
+  nim.expect(state, [
+    ("SomeInteger", Keyword1), (" ", Plain), ("lent", Keyword1),
+    (" ", Plain), ("csize_t", Keyword1), (" ", Plain), ("nimvm", Keyword2),
+    (" ", Plain), ("newSeqOfCap", Keyword2), (" inline raises error ", Plain),
+    ("{.", Symbol), ("no_side_effect", Keyword3), (",", Symbol)
+  ])
+  nim.expect(state, [
+    ("  ", Plain), ("raises", Keyword3), (":", Symbol), (" ", Plain),
+    ("[", Symbol), ("IOError", Keyword1), ("],", Symbol), (" ", Plain),
+    ("inline", Keyword3), (".}", Symbol), (" inline", Plain)
+  ])
+  doAssert state == default(LexState)
+  nim.expect(state, [
+    ("{.", Symbol), ("checks", Keyword3), (":", Symbol), (" ", Plain),
+    ("off", Keyword2), ("}", Symbol), (" checks", Plain)
+  ])
+  nim.expect(state, [("{..}", Symbol), (" error", Plain)])
+  doAssert state == default(LexState)
+
+block:
+  echo "Testing Nim strings, numeric separators, bases and suffixes"
+  let nim = compileLexer(definition("nim"))
+  var state: LexState
+  for literal in [
+    "1_000.2_5e-1_0'f", "-128'i8", "0b1010_0001'u8", "0o755", "0XFE_DC",
+    "0B10u32", "42u8", "0.5f32", "1e9", "5'kg"
+  ]:
+    nim.expect(state, [(literal, Number), (" ", Plain), ("let", Keyword0)])
+  nim.expect(state, [
+    ("x", Plain), ("-", Symbol), ("1", Number), ("..", Symbol), ("3", Number)
+  ])
+  nim.expect(state, [
+    ("r\"C:\\\"", StringLiteral), (" ", Plain), ("# note", Comment)
+  ])
+  nim.expect(state, [
+    ("re", Plain), ("\"a\\\"", StringLiteral), (" ", Plain), ("and", Keyword0)
+  ])
+  nim.expect(state, [
+    ("R\"a\"\"b\"", StringLiteral), (" ", Plain), ("'\"'", StringLiteral),
+    (" ", Plain), ("\"a\\\"#b\"", StringLiteral)
+  ])
+  nim.expect(state, [("\"\"\"path", StringLiteral)])
+  nim.expect(state, [
+    ("\\\"\"\"", StringLiteral), (" ", Plain), ("return", Keyword0)
+  ])
+  nim.expect(state, [
+    ("\"\"\"\"quoted\"\"\"\"", StringLiteral), (" ", Plain), ("# doc", Comment)
+  ])
+  doAssert state == default(LexState)
+
+block:
+  echo "Testing independent checkpoints for nested Nim comments"
+  let nim = compileLexer(definition("nim"))
+  for (opening, closing) in [("#[", "]#"), ("##[", "]##")]:
+    var state: LexState
+    nim.expect(state, [(opening & " outer", Comment)])
+    let outer = state
+    nim.expect(state, [(opening & " inner", Comment)])
+    doAssert state != outer
+    var copy = state
+    nim.expect(state, [(closing & " let", Comment)])
+    doAssert state == outer
+    nim.expect(state, [(closing, Comment), (" ", Plain), ("let", Keyword0)])
+    doAssert state == default(LexState)
+    nim.expect(copy, [(closing & " var", Comment)])
+    doAssert copy == outer
 
 block:
   echo "Testing Crimson ranges, variables and comment markers"

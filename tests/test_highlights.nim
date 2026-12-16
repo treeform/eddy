@@ -86,14 +86,35 @@ block:
   doAssert cache.tokens[Intro.len + Code.len + 2] == StringLiteral
 
 block:
+  echo "Testing incremental depth changes in Nim comments"
+  const
+    Intro = "let a = 1\n#[ outer\n"
+    Body = "inner\n]#\nlet b = 2\n]#\n"
+  var
+    cache: Highlights
+    text = (Intro & Body & "let c = 3").toRunes()
+  cache.reset(compileLexer(definition("nim")), text)
+  let middle = Intro.len + Body.find("let")
+  doAssert cache.tokens[middle] == Keyword0
+  cache.replace(text, Intro.len, Intro.len, "#[")
+  doAssert cache.tokens[middle + 2] == Comment
+  doAssert cache.scanned == 4
+  cache.replace(text, middle + 2, middle + 5, "var")
+  doAssert cache.scanned == 1
+  cache.replace(text, Intro.len, Intro.len + 2, "")
+  doAssert cache.tokens[middle] == Keyword0
+  doAssert cache.scanned == 4
+
+block:
   echo "Testing incremental highlighting against fresh scans"
   const Fragments = [
     "", "\n", "\n\n", "int", " ", "/*", "*/", "//", "'", "\"",
     "π", "🍎", "\\", "42", "猫\n", "\nreturn ", "<tag>", ">", "\n/*\n",
-    "```", "\n~~~\n", "# ", " _", "*", "(", ")", "](", "[", "**"
+    "```", "\n~~~\n", "# ", " _", "*", "(", ")", "](", "[", "**",
+    "#[", "##[", "]#", "]##", "{.", ".}", "proc", "r\"", "\"\"\""
   ]
   var random = initRand(1701)
-  for name in ["cplusplus", "html", "python", "markdown", "diff", "vue"]:
+  for name in ["cplusplus", "html", "python", "markdown", "diff", "vue", "nim"]:
     let lexer = compileLexer(definition(name))
     var
       cache, fresh: Highlights
