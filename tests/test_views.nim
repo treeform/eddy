@@ -149,7 +149,7 @@ block:
   press(KeyA, KeyLeftControl)
   click(590, 526)
   doAssert editor.active == Filter and window.textInput.id == $Filter
-  doAssert editor.picker.rows.len == 202
+  doAssert editor.picker.rows.len == catalog().names.len + 2
   doAssert editor.picker.rows[0 .. 4] ==
     @["", OffId, "matlab", "objective-c", "octave"]
   click(611, 316)

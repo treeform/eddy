@@ -1,0 +1,29 @@
+{
+  "name": "graphql",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "QUOTATIONMARK1": "\"",
+    "ESCAPECHAR": "\\",
+    "MULTILINEQUOTATIONMARK": "\"\"\"",
+    "LINECOMMENT": "#",
+    "KEYWORDPREFIX": "@",
+    "VARIABLEPREFIX": "$"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "directive", "enum", "extend", "fragment", "implements", "input",
+      "interface", "mutation", "on", "query", "repeatable", "scalar", "schema",
+      "subscription", "type", "union"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "Boolean", "Float", "ID", "Int", "String"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "false", "null", "true"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "@deprecated", "@include", "@oneOf", "@skip", "@specifiedBy"
+    ]}
+  ]
+}

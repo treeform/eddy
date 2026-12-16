@@ -3,7 +3,6 @@ import
   languages
 
 const
-  ExtraNames* = ["json", "nim", "toml", "typescript", "yaml"]
   ConfigFormats = @[
     "ini", "apache-conf", "xml", "toml", "yaml", "json", "tidy-conf"
   ]
@@ -14,6 +13,7 @@ proc displayName*(id: string): string {.raises: [].} =
   of "actionscript": "ActionScript"
   of "apache-conf": "Apache config"
   of "autolisp": "AutoLISP"
+  of "cmake": "CMake"
   of "coldfusion": "ColdFusion"
   of "cplusplus": "C/C++"
   of "csharp": "C#"
@@ -21,10 +21,13 @@ proc displayName*(id: string): string {.raises: [].} =
   of "directx-mesh": "DirectX Mesh"
   of "fortran77": "Fortran 77"
   of "fortran90": "Fortran 90"
+  of "graphql": "GraphQL"
   of "javascript": "JavaScript"
   of "ks": "Kickstart"
   of "latex": "LaTeX"
+  of "markdown-mdx": "MDX (Markdown)"
   of "matlab": "MATLAB"
+  of "mdx": "MDX (database)"
   of "mirc": "mIRC"
   of "mysql": "MySQL"
   of "objective-c": "Objective-C"
@@ -32,6 +35,9 @@ proc displayName*(id: string): string {.raises: [].} =
   of "php3-4": "PHP 3/4"
   of "plsql": "PL/SQL"
   of "postscript": "PostScript"
+  of "powershell": "PowerShell"
+  of "protobuf": "Protocol Buffers"
+  of "restructuredtext": "reStructuredText"
   of "tcltk": "Tcl/Tk"
   of "teradata-sql": "Teradata SQL"
   of "tidy-conf": "Tidy config"
@@ -40,9 +46,9 @@ proc displayName*(id: string): string {.raises: [].} =
   of "vbscript": "VBScript"
   of "visualbasic": "Visual Basic"
   of "abap", "admb", "ansys-apdl", "asp", "basic", "cobol", "css", "dtml",
-    "hlsl", "html", "ini", "json", "jsp", "mxml", "nsis", "php", "php5",
-    "rsi-idl", "sas", "spss", "toml", "vhdl", "vrml", "vxml", "wml", "xml",
-    "xsd", "xsl", "xslt", "xul", "yaml":
+    "glsl", "hlsl", "html", "ini", "json", "jsp", "mxml", "nsis", "php",
+    "php5", "rsi-idl", "sas", "scss", "spss", "toml", "vhdl", "vrml", "vxml",
+    "wgsl", "wml", "xml", "xsd", "xsl", "xslt", "xul", "yaml":
       id.toUpperAscii()
   else:
     if id.endsWith("-asm"):
@@ -59,17 +65,39 @@ proc extraMatches(extension: string): seq[string] {.raises: [].} =
   of "toml": @["toml"]
   of "ts", "tsx", "mts", "cts": @["typescript"]
   of "yaml", "yml": @["yaml"]
+  of "md", "markdown", "mdown", "mkd", "mkdn", "mdwn", "rmd", "qmd":
+    @["markdown"]
+  of "mdx": @["markdown-mdx", "markdown"]
+  of "rst", "rest": @["restructuredtext"]
+  of "diff", "patch": @["diff"]
+  of "rs": @["rust"]
+  of "go", "swift", "dart", "vue", "svelte", "scss", "less", "cmake",
+    "nix", "wgsl":
+      @[extension]
+  of "zig", "zon": @["zig"]
+  of "kt", "kts": @["kotlin"]
+  of "jl": @["julia"]
+  of "scala", "sc": @["scala"]
+  of "groovy", "gradle", "gvy", "gy", "gsh": @["groovy"]
+  of "ps1", "psm1", "psd1": @["powershell"]
+  of "ex", "exs": @["elixir"]
+  of "dockerfile", "containerfile": @["dockerfile"]
+  of "tf", "tfvars": @["terraform"]
+  of "graphql", "graphqls", "gql": @["graphql"]
+  of "proto": @["protobuf"]
+  of "glsl", "vert", "frag", "geom", "comp", "tesc", "tese": @["glsl"]
+  of "hlsli": @["hlsl"]
   of "cfg": @["nim"] & ConfigFormats
   of "config", "conf": ConfigFormats
   of "editorconfig", "gitconfig", "gitmodules", "properties": @["ini"]
-  of "env", "bashrc", "bash_profile", "zshrc", "profile": @["bash"]
+  of "env", "bashrc", "bash_profile", "zshrc", "profile", "command": @["bash"]
   of "m": @["objective-c", "octave"]
   of "mm": @["objective-c", "cplusplus"]
   of "h": @["objective-c"]
   of "inl", "ipp", "tpp", "ixx": @["cplusplus"]
   of "cjs", "mjs", "jsx": @["javascript"]
   of "pyi", "pyw": @["python"]
-  of "plist", "svg", "csproj", "fsproj", "xaml": @["xml"]
+  of "plist", "svg", "csproj", "fsproj", "xaml", "rss", "atom": @["xml"]
   of "xhtml": @["html", "xml"]
   of "mk": @["makefile"]
   of "sql": @["mysql", "tsql", "teradata-sql"]
@@ -125,6 +153,33 @@ proc candidates*(index: LanguageIndex, path, firstLine: string): seq[string]
   elif filename == "config":
     for id in extraMatches("config"):
       suggest(id)
+  if filename in ["dockerfile", "containerfile"] or
+    filename.startsWith("dockerfile.") or
+    filename.startsWith("containerfile."):
+      suggest("dockerfile")
+  elif filename == "cmakelists.txt" or filename.endsWith(".cmake.in"):
+    suggest("cmake")
+  elif filename == "jenkinsfile":
+    suggest("groovy")
+  elif filename in ["gemfile", "rakefile", "vagrantfile"]:
+    suggest("ruby")
+  elif filename in ["cargo.lock", "poetry.lock", "uv.lock"]:
+    suggest("toml")
+
+  if line.startsWith("#!"):
+    for word in line[2 .. ^1].splitWhitespace():
+      let command = word.extractFilename()
+      if command == "env" or command.startsWith("-"):
+        continue
+      case command
+      of "node", "nodejs", "bun", "deno": suggest("javascript")
+      of "sh", "zsh", "dash": suggest("bash")
+      of "pwsh": suggest("powershell")
+      of "elixir", "julia", "groovy", "kotlin", "ruby", "swift":
+        suggest(command)
+      else:
+        discard
+      break
   for pattern, id in index.firstLines:
     if pattern.toLowerAscii() in line:
       suggest(id)

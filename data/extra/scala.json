@@ -1,0 +1,45 @@
+{
+  "name": "scala",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "HEXADECIMALMARK": "0x",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "MULTILINEQUOTATIONMARK": "\"\"\"",
+    "MULTILINESTRINGCONSTANT": "NO",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK3": "`",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "KEYWORDPREFIX": "@",
+    "VARIABLEPREFIX": "$",
+    "VARIABLEENCLOSEDBY": "{}",
+    "VARIABLEHIGHLIGHTINSTRING": "YES"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "abstract", "as", "case", "catch", "class", "def", "derives", "do",
+      "else", "end", "enum", "export", "extends", "extension", "false",
+      "final", "finally", "for", "forSome", "given", "if", "implicit",
+      "import", "infix", "inline", "lazy", "match", "new", "null", "object",
+      "opaque", "open", "override", "package", "private", "protected",
+      "return", "sealed", "super", "then", "this", "throw", "trait",
+      "transparent", "true", "try", "type", "using", "val", "var", "while",
+      "with", "yield"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "Any", "AnyRef", "AnyVal", "Array", "BigDecimal", "BigInt", "Boolean",
+      "Byte", "Char", "Double", "Either", "Float", "Future", "IndexedSeq",
+      "Int", "Iterable", "Iterator", "List", "Long", "Map", "Nothing", "Null",
+      "Option", "Product", "Range", "Seq", "Set", "Short", "String",
+      "StringBuilder", "Throwable", "Try", "Unit", "Vector"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "@deprecated", "@main", "@tailrec", "@targetName", "Left", "Nil", "None",
+      "Right", "Some", "identity", "print", "printf", "println", "require",
+      "summon"
+    ]}
+  ]
+}

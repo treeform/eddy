@@ -1,0 +1,30 @@
+{
+  "name": "protobuf",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "HEXADECIMALMARK": "0x",
+    "QUOTATIONMARK1": "\"",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "edition", "enum", "extend", "extensions", "group", "import", "map",
+      "max", "message", "oneof", "option", "optional", "package", "public",
+      "repeated", "required", "reserved", "returns", "rpc", "service", "stream",
+      "syntax", "to", "weak"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "bool", "bytes", "double", "fixed32", "fixed64", "float", "int32",
+      "int64", "sfixed32", "sfixed64", "sint32", "sint64", "string", "uint32",
+      "uint64"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "default", "deprecated", "false", "inf", "nan", "packed", "true"
+    ]}
+  ]
+}

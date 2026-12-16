@@ -1,0 +1,43 @@
+{
+  "name": "rust",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "HEXADECIMALMARK": "0x",
+    "QUOTATIONMARK1": "\"",
+    "MULTILINESTRINGCONSTANT": "NO",
+    "ESCAPECHAR": "\\",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "as", "async", "await", "break", "const", "continue", "crate", "dyn",
+      "else", "enum", "extern", "fn", "for", "gen", "if", "impl", "in", "let",
+      "loop", "match", "mod", "move", "mut", "pub", "ref", "return", "self",
+      "Self", "static", "struct", "super", "trait", "type", "unsafe", "use",
+      "where", "while", "yield", "abstract", "become", "box", "do", "final",
+      "macro", "override", "priv", "try", "typeof", "unsized", "virtual",
+      "macro_rules", "union"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "bool", "char", "f32", "f64", "i8", "i16", "i32", "i64", "i128",
+      "isize", "str", "u8", "u16", "u32", "u64", "u128", "usize", "AsMut",
+      "AsRef", "Box", "Clone", "Copy", "Debug", "Default", "Display", "Drop",
+      "Eq", "Fn", "FnMut", "FnOnce", "From", "Future", "Hash", "HashMap",
+      "HashSet", "Into", "IntoIterator", "Iterator", "Option", "Ord",
+      "PartialEq", "PartialOrd", "Result", "Send", "Sized", "String", "Sync",
+      "ToOwned", "ToString", "TryFrom", "TryInto", "Vec"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "false", "true", "None", "Some", "Err", "Ok", "assert", "assert_eq",
+      "assert_ne", "cfg", "column", "compile_error", "concat", "dbg",
+      "debug_assert", "debug_assert_eq", "debug_assert_ne", "env", "eprint",
+      "eprintln", "file", "format", "format_args", "include", "include_bytes",
+      "include_str", "line", "matches", "module_path", "option_env", "panic",
+      "print", "println", "stringify", "thread_local", "todo",
+      "unimplemented", "unreachable", "vec", "write", "writeln"
+    ]}
+  ]
+}

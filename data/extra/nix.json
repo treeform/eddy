@@ -1,0 +1,37 @@
+{
+  "name": "nix",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()+=|\\{}[]:;\",.<>/?",
+    "QUOTATIONMARK1": "\"",
+    "ESCAPECHAR": "\\",
+    "MULTILINEQUOTATIONMARK": "''",
+    "MULTILINESTRINGCONSTANT": "YES",
+    "LINECOMMENT": "#",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "VARIABLEPREFIX": "$",
+    "VARIABLEENCLOSEDBY": "{}",
+    "VARIABLEHIGHLIGHTINSTRING": "YES"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "assert", "else", "if", "in", "inherit", "let", "or", "rec", "then",
+      "with"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "false", "null", "true"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "abort", "attrNames", "attrValues", "baseNameOf", "builtins",
+      "concatLists", "concatStringsSep", "derivation", "dirOf", "elem",
+      "elemAt", "fetchGit", "fetchTarball", "filter", "foldl'", "fromJSON",
+      "genList", "getAttr", "getEnv", "hasAttr", "head", "import", "isAttrs",
+      "isBool", "isFloat", "isInt", "isList", "isNull", "isString", "length",
+      "listToAttrs", "map", "mapAttrs", "match", "parseDrvName", "pathExists",
+      "readDir", "readFile", "removeAttrs", "replaceStrings", "seq", "sort",
+      "split", "stringLength", "substring", "tail", "throw", "toJSON",
+      "toString", "trace", "tryEval", "typeOf"
+    ]}
+  ]
+}

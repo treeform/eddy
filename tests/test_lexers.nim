@@ -1,6 +1,6 @@
 import
   std/[os, tables, unicode],
-  ../src/eddy/[languages, lexers]
+  ../src/eddy/[catalogs, languages, lexers]
 
 const Data = currentSourcePath.parentDir.parentDir / "data"
 
@@ -138,13 +138,131 @@ block:
   ])
 
 block:
+  echo "Testing modern language keywords and variables"
+  for (name, word, kind) in [
+    ("rust", "fn", Keyword0), ("zig", "@import", Keyword2),
+    ("swift", "#if", Keyword0), ("powershell", "Get-ChildItem", Keyword2),
+    ("dart", "@override", Keyword2), ("elixir", ":ok", Variable),
+    ("julia", "Int64", Keyword1), ("scala", "given", Keyword0),
+    ("groovy", "def", Keyword0), ("cmake", "ADD_EXECUTABLE", Keyword0),
+    ("dockerfile", "from", Keyword0), ("nix", "builtins", Keyword2),
+    ("graphql", "query", Keyword0), ("protobuf", "message", Keyword0),
+    ("terraform", "resource", Keyword0), ("glsl", "#version", Keyword0),
+    ("wgsl", "@vertex", Keyword0)
+  ]:
+    var state: LexState
+    load(name, "extra").expect(state, [(word, kind)])
+    doAssert state == default(LexState)
+  var state: LexState
+  let go = load("go", "extra")
+  go.expect(state, [("func", Keyword0), (" ", Plain), ("`raw", StringLiteral)])
+  go.expect(state, [("//`", StringLiteral), (" ", Plain), ("//", Comment)])
+  load("rust", "extra").expect(state, [
+    ("&'", Symbol), ("a ", Plain), ("str", Keyword1)
+  ])
+  load("kotlin", "extra").expect(state, [
+    ("val", Keyword0), (" ", Plain), ("\"", StringLiteral), ("$name", Variable),
+    ("\"", StringLiteral)
+  ])
+  load("graphql", "extra").expect(state, [
+    ("$id", Variable), (" ", Plain), ("@skip", Keyword3)
+  ])
+
+block:
+  echo "Testing template regions and CSS preprocessors"
+  var state: LexState
+  for name in ["vue", "svelte"]:
+    let lexer = load(name, "extra")
+    lexer.expect(state, [("<!-- <script> -->", Comment)])
+    lexer.expect(state, [("<script>", Symbol)])
+    lexer.expect(state, [
+      ("const", Keyword0), (" a ", Plain), ("=", Symbol), (" b ", Plain),
+      ("<", Symbol), (" c ", Plain), ("// test", Comment)
+    ])
+    lexer.expect(state, [("</script>", Symbol)])
+    doAssert state == default(LexState)
+  load("vue", "extra").expect(state, [
+    ("<", Symbol), ("template", Keyword5), (" ", Plain), ("v-if", Keyword0),
+    ("=", Symbol), ("\"ok\"", StringLiteral), (">", Symbol)
+  ])
+  load("svelte", "extra").expect(state, [
+    ("{", Symbol), ("#if", Keyword0), (" ok", Plain), ("}", Symbol)
+  ])
+  for (name, rule, variable) in [
+    ("scss", "@mixin", "$brand"), ("less", "@media", "@brand")
+  ]:
+    let lexer = load(name, "extra")
+    lexer.expect(state, [(rule, Keyword0), (" ", Plain), (variable, Variable)])
+    lexer.expect(state, [("color", Keyword6), (":", Symbol), ("#abc", Number)])
+
+block:
+  echo "Testing Markdown blocks, spans, links and independent fences"
+  let md = load("markdown", "extra")
+  var state, other: LexState
+  md.expect(state, [("## Notes", Keyword0)])
+  md.expect(state, [("#tag isn't a heading", Plain)])
+  md.expect(state, [("> Quoted", Comment)])
+  md.expect(state, [
+    ("(", Plain), ("_italic_", Keyword4), ("). café_au_lait", Plain)
+  ])
+  md.expect(state, [
+    ("-", Highlight), (" ", Plain), ("**bold**", Highlight), (" and ", Plain),
+    ("_italic_", Keyword4), (" in ", Plain), ("`a*b`", StringLiteral)
+  ])
+  md.expect(state, [
+    ("12.", Highlight), (" ", Plain), ("[猫]", Keyword2),
+    ("(a(b).md)", Keyword1), (" a_b_c \\*text* ", Plain), ("~~old~~", Shadow)
+  ])
+  md.expect(state, [("```inline```", StringLiteral)])
+  md.expect(state, [("````nim", Keyword1)])
+  let saved = state
+  md.expect(other, [("~~~js", Keyword1)])
+  doAssert other != saved
+  md.expect(state, [])
+  md.expect(state, [("   ", StringLiteral)])
+  md.expect(state, [("```", StringLiteral)])
+  md.expect(state, [("~~~~", StringLiteral)])
+  md.expect(state, [("```` trailing text", StringLiteral)])
+  md.expect(state, [("# Still code", StringLiteral)])
+  doAssert state == saved
+  md.expect(state, [("  `````  ", Keyword1)])
+  doAssert state == default(LexState)
+  md.expect(other, [("~~~", Keyword1)])
+  doAssert other == state
+
+block:
+  echo "Testing MDX, reStructuredText and diff prefixes"
+  let
+    mdx = load("markdown-mdx", "extra")
+    rst = load("restructuredtext", "extra")
+    diff = load("diff", "extra")
+  var state: LexState
+  mdx.expect(state, [("import Chart from './chart'", Keyword0)])
+  mdx.expect(state, [("<Chart />", Keyword5)])
+  mdx.expect(state, [("```", Keyword1)])
+  mdx.expect(state, [("<Chart />", StringLiteral)])
+  mdx.expect(state, [("```", Keyword1)])
+  rst.expect(state, [("========", Keyword0)])
+  rst.expect(state, [(".. code-block:: nim", Keyword0)])
+  rst.expect(state, [("Use ", Plain), ("``nim``", StringLiteral)])
+  diff.expect(state, [("--- a/file", Keyword2)])
+  diff.expect(state, [("+++ b/file", Keyword2)])
+  diff.expect(state, [("@@ -1 +1 @@", Keyword0)])
+  diff.expect(state, [("-old", Keyword4)])
+  diff.expect(state, [("+new", Keyword7)])
+  diff.expect(state, [(" +context", Plain)])
+
+block:
   echo "Testing every shipped lexer with punctuation and Unicode"
   let
-    index = loadLanguageIndex(Data / "languages" / "index.json")
+    index = catalog()
     line = "\tAπ猫🙂 B-17!#$%&'()*+,-./:;<=>?@[\\]^_`{|}~".toRunes()
   var tokens = newSeq[Token](line.len)
   for name in index.names:
-    let lexer = load(name)
+    let
+      language = definition(name)
+      lexer = compileLexer(language)
+    doAssert language.name == name
     var state: LexState
     lexer.scanLine(line, state, tokens)
     lexer.scanLine(line, state, tokens)

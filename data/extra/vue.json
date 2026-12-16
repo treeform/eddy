@@ -1,0 +1,77 @@
+{
+  "name": "vue",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()+=|\\{}[]:;\"',.<>/?",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "ESCAPECHAR": "\\",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "MULTILINEQUOTATIONMARK": "`",
+    "LINECOMMENTRANGE": "RANGE2",
+    "BLOCKCOMMENT2ON": "<!--",
+    "BLOCKCOMMENT2OFF": "-->",
+    "RANGE1BEG": "<",
+    "RANGE1END": ">",
+    "RANGE2BEG": "<script",
+    "RANGE2END": "</script>",
+    "KEYWORDPREFIX": "@"
+  },
+  "keywords": [
+    {"group": 0, "range": "RANGE1", "words": [
+      "v-bind", "v-cloak", "v-else", "v-else-if", "v-for", "v-html", "v-if",
+      "v-memo", "v-model", "v-on", "v-once", "v-pre", "v-show", "v-slot",
+      "v-text", "@change", "@click", "@input", "@submit"
+    ]},
+    {"group": 5, "range": "RANGE1", "words": [
+      "a", "article", "aside", "br", "button", "canvas", "code", "div",
+      "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "img",
+      "input", "label", "li", "link", "main", "nav", "ol", "option", "p", "pre",
+      "section", "select", "slot", "span", "strong", "style", "svg", "table",
+      "tbody", "td", "template", "textarea", "th", "thead", "title", "tr", "ul",
+      "video", "component", "KeepAlive", "Suspense", "Teleport", "Transition",
+      "TransitionGroup"
+    ]},
+    {"group": 6, "range": "RANGE1", "words": [
+      "alt", "aria-label", "checked", "class", "disabled", "for", "href", "id",
+      "key", "lang", "name", "placeholder", "required", "role", "selected",
+      "src", "tabindex", "target", "type", "value", "is", "ref", "scoped"
+    ]},
+    {"group": 0, "range": "RANGE2", "words": [
+      "as", "async", "await", "break", "case", "catch", "class", "const",
+      "continue", "default", "delete", "do", "else", "enum", "export",
+      "extends", "false", "finally", "for", "from", "function", "if",
+      "implements", "import", "in", "instanceof", "interface", "let", "new",
+      "null", "of", "private", "protected", "public", "readonly", "return",
+      "satisfies", "static", "super", "switch", "this", "throw", "true", "try",
+      "type", "typeof", "undefined", "var", "void", "while", "yield"
+    ]},
+    {"group": 1, "range": "RANGE2", "words": [
+      "any", "boolean", "never", "number", "object", "string", "unknown",
+      "Array", "Date", "Error", "Map", "Promise", "Record", "Set"
+    ]},
+    {"group": 2, "range": "RANGE2", "words": [
+      "computed", "createApp", "defineComponent", "defineEmits", "defineExpose",
+      "defineModel", "defineOptions", "defineProps", "defineSlots", "inject",
+      "nextTick", "onMounted", "onUnmounted", "onUpdated", "provide",
+      "reactive", "ref", "shallowRef", "toRef", "toRefs", "unref", "useAttrs",
+      "useSlots", "watch", "watchEffect", "withDefaults"
+    ]},
+    {"group": 6, "range": "RANGE2", "words": [
+      "setup", "lang", "src"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "align-items", "background", "background-color", "border",
+      "border-radius", "bottom", "box-shadow", "color", "cursor", "display",
+      "flex", "flex-direction", "font", "font-family", "font-size",
+      "font-weight", "gap", "grid", "grid-template-columns", "height",
+      "justify-content", "left", "line-height", "margin", "margin-bottom",
+      "margin-left", "margin-right", "margin-top", "max-width", "min-height",
+      "min-width", "opacity", "overflow", "padding", "padding-bottom",
+      "padding-left", "padding-right", "padding-top", "position", "right",
+      "text-align", "top", "transform", "transition", "width", "z-index"
+    ]}
+  ]
+}

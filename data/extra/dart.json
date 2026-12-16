@@ -1,0 +1,43 @@
+{
+  "name": "dart",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "HEXADECIMALMARK": "0x",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "MULTILINEQUOTATIONMARK": "\"\"\"",
+    "MULTILINESTRINGCONSTANT": "NO",
+    "ESCAPECHAR": "\\",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "KEYWORDPREFIX": "@",
+    "VARIABLEPREFIX": "$",
+    "VARIABLEENCLOSEDBY": "{}",
+    "VARIABLEHIGHLIGHTINSTRING": "YES"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "abstract", "as", "assert", "async", "await", "base", "break", "case",
+      "catch", "class", "const", "continue", "covariant", "default",
+      "deferred", "do", "else", "enum", "export", "extends", "extension",
+      "external", "factory", "false", "final", "finally", "for", "get", "hide",
+      "if", "implements", "import", "in", "interface", "is", "late", "library",
+      "mixin", "new", "null", "of", "on", "operator", "part", "required",
+      "rethrow", "return", "sealed", "set", "show", "static", "super",
+      "switch", "sync", "this", "throw", "true", "try", "type", "typedef",
+      "var", "void", "when", "while", "with", "yield"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "BigInt", "DateTime", "Duration", "Enum", "Error", "Exception",
+      "Function", "Future", "FutureOr", "Iterable", "Iterator", "List", "Map",
+      "Never", "Null", "Object", "Pattern", "Record", "RegExp", "RuneIterator",
+      "Runes", "Set", "StackTrace", "Stream", "String", "StringBuffer",
+      "Symbol", "Type", "Uri", "bool", "double", "dynamic", "int", "num"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "@Deprecated", "@deprecated", "@override", "identical", "print"
+    ]}
+  ]
+}

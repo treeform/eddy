@@ -1,15 +1,12 @@
 import
   std/[strutils, tables, unicode],
-  languages
+  languages, markups, tokens
+
+export tokens.Token
 
 const DefaultDelimiters = "(){}[]<>+-*/%=\"'~!@#$^&|\\?:;,."
 
 type
-  Token* = enum
-    Plain, Number, StringLiteral, Comment, Variable, Symbol, Highlight, Shadow,
-    Keyword0, Keyword1, Keyword2, Keyword3, Keyword4, Keyword5, Keyword6,
-    Keyword7, Keyword8, Keyword9
-
   Region = enum
     Global, Range1, Range2
 
@@ -27,9 +24,11 @@ type
     span: Marker
     ranges: set[Region]
     highlighted, shadowed: bool
+    fence: int32
 
   Lexer* = ref object
     ## Only compilation writes these tables. Each caller owns its state.
+    markup: Markup
     markers: array[char, seq[Rule]]
     endings: array[Marker, seq[Rune]]
     delimiters, prefixes, variables, specials: set[char]
@@ -38,13 +37,6 @@ type
     interpolate, multiline, scoped: bool
     words: array[bool, Table[string, array[Region, Token]]]
     longest: int
-
-proc byte(rune: Rune): char {.inline.} =
-  ## Keeps non-Latin characters out of single-byte punctuation sets.
-  if rune.int in 0 .. 255:
-    char(rune.int)
-  else:
-    '\0'
 
 proc characters(value: string): set[char] =
   ## Converts a list of punctuation characters into a membership test.
@@ -92,6 +84,10 @@ proc compileLexer*(language: Language): Lexer {.raises: [].} =
     )
     if ending.len > 0:
       lexer.endings[marker] = ending.toLower().toRunes()
+
+  lexer.markup = compileMarkup(language)
+  if lexer.markup.kind != Source:
+    return lexer
 
   let delimiters = rule("DELIMITERS", DefaultDelimiters)
   lexer.delimiters = Whitespace + characters(delimiters)
@@ -314,6 +310,9 @@ proc scanLine*(
 ) {.raises: [].} =
   ## Colors one logical line without its LF and returns the next checkpoint.
   doAssert tokens.len == line.len
+  if lexer.markup.kind != Source:
+    lexer.markup.scanMarkup(line, state.fence, tokens)
+    return
   var
     pos = 0
     word: string

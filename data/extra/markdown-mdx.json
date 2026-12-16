@@ -1,0 +1,8 @@
+{
+  "name": "markdown-mdx",
+  "rules": {"MARKUP": "MARKDOWN"},
+  "keywords": [
+    {"group": 0, "range": "LINE", "words": ["import ", "export "]},
+    {"group": 5, "range": "LINE", "words": ["<"]}
+  ]
+}

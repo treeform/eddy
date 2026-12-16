@@ -1,0 +1,8 @@
+{
+  "name": "restructuredtext",
+  "rules": {"MARKUP": "RST"},
+  "keywords": [
+    {"group": 0, "range": "LINE", "words": [".. ", "..\t"]},
+    {"group": 1, "range": "LINE", "words": [":"]}
+  ]
+}

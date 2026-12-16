@@ -1,0 +1,43 @@
+{
+  "name": "elixir",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/",
+    "HEXADECIMALMARK": "0x",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "MULTILINEQUOTATIONMARK": "\"\"\"",
+    "MULTILINESTRINGCONSTANT": "NO",
+    "ESCAPECHAR": "\\",
+    "LINECOMMENT": "#",
+    "KEYWORDPREFIX": "@",
+    "VARIABLEPREFIX": ":@"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "after", "alias", "and", "case", "catch", "cond", "def", "defdelegate",
+      "defexception", "defguard", "defguardp", "defimpl", "defmacro",
+      "defmacrop", "defmodule", "defoverridable", "defp", "defprotocol",
+      "defstruct", "do", "else", "end", "false", "fn", "for", "if", "import",
+      "in", "nil", "not", "or", "quote", "raise", "receive", "require",
+      "rescue", "reraise", "super", "throw", "true", "try", "unless",
+      "unquote", "unquote_splicing", "use", "when", "with"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "Access", "Agent", "Application", "Atom", "Base", "Bitwise", "Code",
+      "Date", "DateTime", "Enum", "Exception", "File", "Float", "GenServer",
+      "IO", "Integer", "Kernel", "Keyword", "List", "Map", "MapSet", "Module",
+      "Node", "Path", "Process", "Range", "Regex", "Stream", "String",
+      "Supervisor", "System", "Task", "Time", "Tuple", "URI"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "@behaviour", "@callback", "@doc", "@enforce_keys", "@impl",
+      "@moduledoc", "@opaque", "@spec", "@type", "@typep", "__CALLER__",
+      "__DIR__", "__ENV__", "__MODULE__", "__STACKTRACE__", "apply",
+      "byte_size", "elem", "exit", "hd", "inspect", "is_atom", "is_binary",
+      "is_boolean", "is_float", "is_function", "is_integer", "is_list",
+      "is_map", "is_nil", "is_number", "is_tuple", "length", "map_size",
+      "match?", "self", "send", "spawn", "tl", "to_string", "tuple_size"
+    ]}
+  ]
+}

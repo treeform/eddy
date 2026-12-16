@@ -1,0 +1,54 @@
+{
+  "name": "cmake",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "QUOTATIONMARK1": "\"",
+    "ESCAPECHAR": "\\",
+    "MULTILINESTRINGCONSTANT": "YES",
+    "LINECOMMENT": "#",
+    "BLOCKCOMMENTON": "#[[",
+    "BLOCKCOMMENTOFF": "]]",
+    "BLOCKCOMMENT2ON": "#[=[",
+    "BLOCKCOMMENT2OFF": "]=]",
+    "VARIABLEPREFIX": "$",
+    "VARIABLEENCLOSEDBY": "{}",
+    "VARIABLEHIGHLIGHTINSTRING": "YES"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "add_compile_definitions", "add_compile_options", "add_custom_command",
+      "add_custom_target", "add_definitions", "add_dependencies",
+      "add_executable", "add_library", "add_link_options", "add_subdirectory",
+      "add_test", "block", "break", "cmake_minimum_required",
+      "cmake_parse_arguments", "cmake_path", "cmake_policy", "configure_file",
+      "continue", "else", "elseif", "enable_language", "enable_testing",
+      "endblock", "endforeach", "endfunction", "endif", "endmacro", "endwhile",
+      "execute_process", "export", "file", "find_file", "find_library",
+      "find_package", "find_path", "find_program", "foreach", "function",
+      "get_filename_component", "get_property", "get_target_property", "if",
+      "include", "include_directories", "install", "link_directories",
+      "link_libraries", "list", "macro", "math", "message", "option", "project",
+      "return", "set", "set_property", "set_target_properties", "string",
+      "target_compile_definitions", "target_compile_features",
+      "target_compile_options", "target_include_directories",
+      "target_link_directories", "target_link_libraries", "target_link_options",
+      "target_precompile_headers", "target_sources", "unset", "while"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "ALIAS", "AND", "CACHE", "COMPONENTS", "DEFINED", "EQUAL", "EXISTS",
+      "FALSE", "FORCE", "GREATER", "IMPORTED", "IN", "IN_LIST", "INTERFACE",
+      "LANGUAGES", "LESS", "MATCHES", "MODULE", "NO", "NOT", "OFF", "ON", "OR",
+      "PARENT_SCOPE", "PRIVATE", "PUBLIC", "QUIET", "REQUIRED", "SHARED",
+      "STATIC", "STREQUAL", "SYSTEM", "TARGET", "TRUE", "VERSION", "YES"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "CMAKE_BINARY_DIR", "CMAKE_BUILD_TYPE", "CMAKE_C_STANDARD",
+      "CMAKE_CURRENT_BINARY_DIR", "CMAKE_CURRENT_LIST_DIR",
+      "CMAKE_CURRENT_SOURCE_DIR", "CMAKE_CXX_STANDARD", "CMAKE_INSTALL_PREFIX",
+      "CMAKE_MODULE_PATH", "CMAKE_SOURCE_DIR", "CMAKE_VERSION",
+      "PROJECT_BINARY_DIR", "PROJECT_NAME", "PROJECT_SOURCE_DIR",
+      "PROJECT_VERSION"
+    ]}
+  ]
+}

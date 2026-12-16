@@ -1,0 +1,52 @@
+{
+  "name": "zig",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "HEXADECIMALMARK": "0x",
+    "KEYWORDPREFIX": "@",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "MULTILINESTRINGCONSTANT": "NO",
+    "ESCAPECHAR": "\\",
+    "LINECOMMENT": "//"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "addrspace", "align", "allowzero", "and", "anyframe", "anytype", "asm",
+      "async", "await", "break", "callconv", "catch", "comptime", "const",
+      "continue", "defer", "else", "enum", "errdefer", "error", "export",
+      "extern", "fn", "for", "if", "inline", "linksection", "noalias",
+      "noinline", "nosuspend", "opaque", "or", "orelse", "packed", "pub",
+      "resume", "return", "struct", "suspend", "switch", "test",
+      "threadlocal", "try", "union", "unreachable", "var", "volatile", "while"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "anyerror", "anyopaque", "bool", "c_char", "c_int", "c_long",
+      "c_longdouble", "c_longlong", "c_short", "c_uint", "c_ulong",
+      "c_ulonglong", "c_ushort", "comptime_float", "comptime_int", "f16",
+      "f32", "f64", "f80", "f128", "i1", "i8", "i16", "i32", "i64", "i128",
+      "isize", "noreturn", "type", "u1", "u2", "u3", "u4", "u5", "u6", "u7",
+      "u8", "u16", "u32", "u64", "u128", "usize", "void"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "false", "true", "null", "undefined", "@This", "@Type", "@TypeOf",
+      "@Vector", "@abs", "@addWithOverflow", "@alignCast", "@alignOf", "@as",
+      "@bitCast", "@bitOffsetOf", "@bitSizeOf", "@branchHint", "@breakpoint",
+      "@byteSwap", "@cDefine", "@cImport", "@cInclude", "@cUndef", "@call",
+      "@ceil", "@clz", "@compileError", "@compileLog", "@constCast", "@cos",
+      "@ctz", "@divExact", "@divFloor", "@divTrunc", "@embedFile",
+      "@enumFromInt", "@errorCast", "@errorFromInt", "@errorName", "@exp",
+      "@export", "@extern", "@field", "@fieldParentPtr", "@floatCast",
+      "@floatFromInt", "@floor", "@hasDecl", "@hasField", "@import",
+      "@inComptime", "@intCast", "@intFromBool", "@intFromEnum",
+      "@intFromError", "@intFromFloat", "@intFromPtr", "@log", "@max",
+      "@memcpy", "@memset", "@min", "@mod", "@mulAdd", "@mulWithOverflow",
+      "@offsetOf", "@panic", "@popCount", "@ptrCast", "@ptrFromInt",
+      "@reduce", "@rem", "@round", "@select", "@setEvalBranchQuota",
+      "@setRuntimeSafety", "@shuffle", "@sin", "@sizeOf", "@splat", "@sqrt",
+      "@src", "@subWithOverflow", "@tagName", "@trap", "@trunc", "@truncate",
+      "@typeInfo", "@typeName", "@unionInit", "@volatileCast"
+    ]}
+  ]
+}

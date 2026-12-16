@@ -1,0 +1,64 @@
+{
+  "name": "wgsl",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "HEXADECIMALMARK": "0x",
+    "KEYWORDPREFIX": "@",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "alias", "break", "case", "const", "const_assert", "continue",
+      "continuing", "default", "diagnostic", "discard", "else", "enable",
+      "fn", "for", "if", "let", "loop", "override", "requires", "return",
+      "struct", "switch", "var", "while", "function", "private", "workgroup",
+      "uniform", "storage", "read", "write", "read_write", "@align",
+      "@binding", "@blend_src", "@builtin", "@compute", "@diagnostic",
+      "@fragment", "@group", "@id", "@interpolate", "@invariant", "@location",
+      "@must_use", "@size", "@vertex", "@workgroup_size"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "array", "atomic", "bool", "f16", "f32", "i32", "ptr", "u32", "vec2",
+      "vec3", "vec4", "vec2f", "vec3f", "vec4f", "vec2h", "vec3h", "vec4h",
+      "vec2i", "vec3i", "vec4i", "vec2u", "vec3u", "vec4u", "mat2x2",
+      "mat2x3", "mat2x4", "mat3x2", "mat3x3", "mat3x4", "mat4x2", "mat4x3",
+      "mat4x4", "mat2x2f", "mat2x3f", "mat2x4f", "mat3x2f", "mat3x3f",
+      "mat3x4f", "mat4x2f", "mat4x3f", "mat4x4f", "mat2x2h", "mat2x3h",
+      "mat2x4h", "mat3x2h", "mat3x3h", "mat3x4h", "mat4x2h", "mat4x3h",
+      "mat4x4h", "sampler", "sampler_comparison", "texture_1d", "texture_2d",
+      "texture_2d_array", "texture_3d", "texture_cube", "texture_cube_array",
+      "texture_multisampled_2d", "texture_storage_1d", "texture_storage_2d",
+      "texture_storage_2d_array", "texture_storage_3d", "texture_depth_2d",
+      "texture_depth_2d_array", "texture_depth_cube",
+      "texture_depth_cube_array", "texture_depth_multisampled_2d",
+      "texture_external"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "false", "true", "abs", "acos", "acosh", "all", "any", "arrayLength",
+      "asin", "asinh", "atan", "atan2", "atanh", "atomicAdd", "atomicAnd",
+      "atomicCompareExchangeWeak", "atomicExchange", "atomicLoad",
+      "atomicMax", "atomicMin", "atomicOr", "atomicStore", "atomicSub",
+      "atomicXor", "bitcast", "ceil", "clamp", "cos", "cosh",
+      "countLeadingZeros", "countOneBits", "countTrailingZeros", "cross",
+      "degrees", "determinant", "distance", "dot", "dpdx", "dpdxCoarse",
+      "dpdxFine", "dpdy", "dpdyCoarse", "dpdyFine", "exp", "exp2",
+      "extractBits", "faceForward", "firstLeadingBit", "firstTrailingBit",
+      "floor", "fma", "fract", "frexp", "fwidth", "fwidthCoarse",
+      "fwidthFine", "insertBits", "inverseSqrt", "ldexp", "length", "log",
+      "log2", "max", "min", "mix", "modf", "normalize", "pow",
+      "quantizeToF16", "radians", "reflect", "refract", "reverseBits",
+      "round", "saturate", "select", "sign", "sin", "sinh", "smoothstep",
+      "sqrt", "step", "storageBarrier", "tan", "tanh", "textureBarrier",
+      "textureDimensions", "textureGather", "textureGatherCompare",
+      "textureLoad", "textureNumLayers", "textureNumLevels",
+      "textureNumSamples", "textureSample", "textureSampleBaseClampToEdge",
+      "textureSampleBias", "textureSampleCompare",
+      "textureSampleCompareLevel", "textureSampleGrad", "textureSampleLevel",
+      "textureStore", "transpose", "trunc", "workgroupBarrier",
+      "workgroupUniformLoad"
+    ]}
+  ]
+}

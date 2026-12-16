@@ -1,0 +1,63 @@
+{
+  "name": "less",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "~`!@#$%^&*()+=|\\{}[]:;\"',.<>/?",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "ESCAPECHAR": "\\",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "KEYWORDPREFIX": "@!",
+    "HEXADECIMALMARK": "#",
+    "VARIABLEPREFIX": "@.$",
+    "VARIABLEENCLOSEDBY": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "@charset", "@container", "@font-face", "@import", "@keyframes", "@layer",
+      "@media", "@namespace", "@page", "@scope", "@supports", "!important",
+      "@plugin", "@arguments", "@rest", "and", "extend", "false", "or", "when",
+      "true"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "calc", "clamp", "hsl", "hsla", "max", "min", "rgb", "rgba", "url", "var",
+      "darken", "lighten", "mix", "saturate", "desaturate", "round", "ceil",
+      "floor", "percentage", "contrast", "default", "escape", "extract", "fade",
+      "fadein", "fadeout", "if", "iscolor", "isnumber", "length", "range",
+      "replace", "spin", "tint", "shade", "unit"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "active", "after", "before", "disabled", "first-child", "focus",
+      "focus-visible", "hover", "last-child", "not", "nth-child", "root",
+      "visited"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "align-items", "background", "background-color", "border",
+      "border-radius", "bottom", "box-shadow", "color", "cursor", "display",
+      "flex", "flex-direction", "font", "font-family", "font-size",
+      "font-weight", "gap", "grid", "grid-template-columns", "height",
+      "justify-content", "left", "line-height", "margin", "margin-bottom",
+      "margin-left", "margin-right", "margin-top", "max-width", "min-height",
+      "min-width", "opacity", "overflow", "padding", "padding-bottom",
+      "padding-left", "padding-right", "padding-top", "position", "right",
+      "text-align", "top", "transform", "transition", "width", "z-index",
+      "animation", "background-image", "border-bottom", "border-color",
+      "border-left", "border-right", "border-style", "border-top",
+      "border-width", "box-sizing", "content", "fill", "flex-grow",
+      "flex-shrink", "flex-wrap", "font-style", "grid-column", "grid-row",
+      "letter-spacing", "list-style", "max-height", "order", "outline",
+      "overflow-x", "overflow-y", "pointer-events", "stroke", "text-decoration",
+      "text-transform", "transform-origin", "user-select", "vertical-align",
+      "visibility", "white-space"
+    ]},
+    {"group": 7, "range": "GLOBAL", "words": [
+      "absolute", "auto", "block", "bold", "border-box", "center", "column",
+      "fixed", "flex-end", "flex-start", "hidden", "inherit", "initial",
+      "inline", "inline-block", "none", "normal", "pointer", "relative", "row",
+      "solid", "space-between", "sticky", "transparent", "unset", "visible",
+      "wrap"
+    ]}
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "julia",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "HEXADECIMALMARK": "0x",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "MULTILINEQUOTATIONMARK": "\"\"\"",
+    "MULTILINESTRINGCONSTANT": "NO",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK3": "`",
+    "LINECOMMENT": "#",
+    "BLOCKCOMMENTON": "#=",
+    "BLOCKCOMMENTOFF": "=#",
+    "KEYWORDPREFIX": "@",
+    "VARIABLEPREFIX": "$",
+    "VARIABLEENCLOSEDBY": "()",
+    "VARIABLEHIGHLIGHTINSTRING": "YES"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "abstract", "baremodule", "begin", "break", "catch", "const", "continue",
+      "do", "else", "elseif", "end", "export", "false", "finally", "for",
+      "function", "global", "if", "import", "in", "isa", "let", "local",
+      "macro", "module", "mutable", "primitive", "public", "quote", "return",
+      "struct", "true", "try", "type", "using", "where", "while"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "AbstractArray", "AbstractFloat", "AbstractMatrix", "AbstractRange",
+      "AbstractString", "AbstractVector", "Any", "Array", "Bool", "Char",
+      "Complex", "Dict", "Float16", "Float32", "Float64", "Function", "IO",
+      "Int", "Int8", "Int16", "Int32", "Int64", "Int128", "Integer", "Matrix",
+      "Missing", "NamedTuple", "Nothing", "Number", "Pair", "Rational", "Real",
+      "Set", "String", "Symbol", "Tuple", "Type", "UInt", "UInt8", "UInt16",
+      "UInt32", "UInt64", "UInt128", "Vector"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "@assert", "@async", "@inbounds", "@inline", "@show", "@simd", "@sync",
+      "@time", "Inf", "NaN", "collect", "eachindex", "enumerate", "error",
+      "fill", "first", "include", "last", "length", "map", "maximum",
+      "minimum", "missing", "nothing", "ones", "pi", "print", "println",
+      "rand", "range", "read", "reduce", "show", "size", "sort", "sum",
+      "throw", "typeof", "undef", "write", "zeros"
+    ]}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "swift",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "HEXADECIMALMARK": "0x",
+    "KEYWORDPREFIX": "#@",
+    "QUOTATIONMARK1": "\"",
+    "MULTILINEQUOTATIONMARK": "\"\"\"",
+    "MULTILINESTRINGCONSTANT": "NO",
+    "ESCAPECHAR": "\\",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "actor", "any", "as", "associatedtype", "async", "await", "borrowing",
+      "break", "case", "catch", "class", "consuming", "continue",
+      "convenience", "default", "defer", "deinit", "didSet", "do", "dynamic",
+      "each", "else", "enum", "extension", "fallthrough", "fileprivate",
+      "final", "for", "func", "get", "guard", "if", "import", "in",
+      "indirect", "infix", "init", "inout", "internal", "is", "isolated",
+      "lazy", "let", "mutating", "nonisolated", "nonmutating", "open",
+      "operator", "optional", "override", "package", "postfix",
+      "precedencegroup", "prefix", "private", "protocol", "public", "repeat",
+      "required", "rethrows", "return", "self", "Self", "set", "some",
+      "static", "struct", "subscript", "super", "switch", "throw", "throws",
+      "try", "typealias", "unowned", "var", "weak", "where", "while",
+      "willSet", "yield", "#available", "#else", "#elseif", "#endif",
+      "#error", "#if", "#selector", "#unavailable", "#warning"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "Any", "AnyObject", "Array", "Bool", "Character", "Codable",
+      "Collection", "Data", "Date", "Decodable", "Dictionary", "Double",
+      "Encodable", "Equatable", "Error", "Float", "Hashable", "Identifiable",
+      "Int", "Int8", "Int16", "Int32", "Int64", "Never", "NSObject",
+      "Optional", "Range", "Result", "Sendable", "Sequence", "Set", "String",
+      "Substring", "Task", "UInt", "UInt8", "UInt16", "UInt32", "UInt64",
+      "URL", "UUID", "Void"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "false", "true", "nil", "assert", "assertionFailure", "debugPrint",
+      "dump", "fatalError", "max", "min", "precondition",
+      "preconditionFailure", "print", "readLine", "stride", "swap", "type",
+      "zip", "#column", "#file", "#fileID", "#filePath", "#function", "#line",
+      "@Binding", "@Environment", "@MainActor", "@Observable", "@Published",
+      "@Sendable", "@State", "@ViewBuilder", "@autoclosure", "@available",
+      "@discardableResult", "@escaping", "@inlinable", "@main", "@objc",
+      "@propertyWrapper"
+    ]}
+  ]
+}

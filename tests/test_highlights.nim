@@ -1,8 +1,6 @@
 import
-  std/[os, random, strutils, unicode],
-  ../src/eddy/[highlights, languages, lexers]
-
-const Definitions = currentSourcePath.parentDir.parentDir / "data" / "languages"
+  std/[random, strutils, unicode],
+  ../src/eddy/[catalogs, highlights, lexers]
 
 proc replace(
   cache: var Highlights,
@@ -16,7 +14,7 @@ proc replace(
   cache.update(text, first, oldEnd, first + inserted.len)
 
 block:
-  let cpp = compileLexer(loadLanguage(Definitions / "cplusplus.json"))
+  let cpp = compileLexer(definition("cplusplus"))
   echo "Testing local edits in a large document"
   const
     Row = "int x = 0;\n"
@@ -70,14 +68,33 @@ block:
   doAssert cache.lineColumn(text.len) == (3, 1)
 
 block:
+  echo "Testing propagation to the matching Markdown fence"
+  const
+    Intro = "# Notes\n\n"
+    Code = "```nim\n# A\n# B\n````\n"
+    Middle = Intro.len + "```nim\n# ".len
+  var
+    cache: Highlights
+    text = (Intro & Code & "# Next\n").toRunes()
+  cache.reset(compileLexer(definition("markdown")), text)
+  cache.replace(text, Middle, Middle + 1, "C")
+  doAssert cache.scanned == 1 and cache.tokens[Middle] == StringLiteral
+  cache.replace(text, Intro.len, Intro.len, "`")
+  doAssert cache.scanned == 4
+  doAssert cache.tokens[Intro.len + Code.len + 1] == Keyword0
+  cache.replace(text, Intro.len, Intro.len, "`")
+  doAssert cache.tokens[Intro.len + Code.len + 2] == StringLiteral
+
+block:
   echo "Testing incremental highlighting against fresh scans"
   const Fragments = [
     "", "\n", "\n\n", "int", " ", "/*", "*/", "//", "'", "\"",
-    "π", "🍎", "\\", "42", "猫\n", "\nreturn ", "<tag>", ">", "\n/*\n"
+    "π", "🍎", "\\", "42", "猫\n", "\nreturn ", "<tag>", ">", "\n/*\n",
+    "```", "\n~~~\n", "# ", " _", "*", "(", ")", "](", "[", "**"
   ]
   var random = initRand(1701)
-  for name in ["cplusplus", "html", "python"]:
-    let lexer = compileLexer(loadLanguage(Definitions / name & ".json"))
+  for name in ["cplusplus", "html", "python", "markdown", "diff", "vue"]:
+    let lexer = compileLexer(definition(name))
     var
       cache, fresh: Highlights
       text: seq[Rune]

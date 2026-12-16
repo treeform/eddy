@@ -1,0 +1,53 @@
+{
+  "name": "powershell",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "~`!@#$%^&*()+=|\\{}[]:;\"',.<>/?",
+    "HEXADECIMALMARK": "0x",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "MULTILINESTRINGCONSTANT": "YES",
+    "ESCAPECHAR": "`",
+    "LINECOMMENT": "#",
+    "BLOCKCOMMENTON": "<#",
+    "BLOCKCOMMENTOFF": "#>",
+    "KEYWORDPREFIX": "$",
+    "VARIABLEPREFIX": "$",
+    "VARIABLEENCLOSEDBY": "{}",
+    "VARIABLEHIGHLIGHTINSTRING": "YES",
+    "SPECIALVARIABLECHARS": "?^$"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "begin", "break", "catch", "class", "clean", "configuration", "continue",
+      "data", "define", "do", "dynamicparam", "else", "elseif", "end", "enum",
+      "exit", "filter", "finally", "for", "foreach", "from", "function",
+      "hidden", "if", "in", "inlinescript", "parallel", "param", "process",
+      "return", "sequence", "static", "switch", "throw",
+      "trap", "try", "until", "using", "var", "while", "workflow", "-and",
+      "-as", "-band", "-bnot", "-bor", "-bxor", "-contains", "-eq", "-ge",
+      "-gt", "-in", "-is", "-isnot", "-join", "-le", "-like", "-lt", "-match",
+      "-ne", "-not", "-notcontains", "-notin", "-notlike", "-notmatch", "-or",
+      "-replace", "-split", "-xor"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "array", "bool", "byte", "char", "datetime", "decimal", "double",
+      "float", "hashtable", "int", "int16", "int32", "int64", "long", "object",
+      "ordered", "pscustomobject", "regex", "scriptblock", "string",
+      "switchparameter", "type", "uint", "uint16", "uint32", "uint64", "void"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "$false", "$null", "$true", "Add-Content", "ConvertFrom-Json",
+      "ConvertTo-Json", "Copy-Item", "ForEach-Object", "Get-ChildItem",
+      "Get-Command", "Get-Content", "Get-Date", "Get-Help", "Get-Item",
+      "Get-Location", "Get-Member", "Get-Process", "Get-Service",
+      "Import-Module", "Invoke-Command", "Invoke-RestMethod",
+      "Invoke-WebRequest", "Join-Path", "Measure-Object", "Move-Item",
+      "New-Item", "New-Object", "Out-File", "Out-Null", "Read-Host",
+      "Remove-Item", "Select-Object", "Select-String", "Set-Content",
+      "Set-Location", "Sort-Object", "Split-Path", "Start-Process",
+      "Start-Sleep", "Test-Path", "Where-Object", "Write-Debug", "Write-Error",
+      "Write-Host", "Write-Output", "Write-Verbose", "Write-Warning"
+    ]}
+  ]
+}

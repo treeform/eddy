@@ -1,0 +1,46 @@
+{
+  "name": "groovy",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "HEXADECIMALMARK": "0x",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "MULTILINEQUOTATIONMARK": "\"\"\"",
+    "MULTILINESTRINGCONSTANT": "NO",
+    "ESCAPECHAR": "\\",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "LINECOMMENTONFIRSTPOSITION": "#!",
+    "KEYWORDPREFIX": "@",
+    "VARIABLEPREFIX": "$",
+    "VARIABLEENCLOSEDBY": "{}",
+    "VARIABLEHIGHLIGHTINSTRING": "YES"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "abstract", "as", "assert", "break", "case", "catch", "class", "const",
+      "continue", "def", "default", "do", "else", "enum", "extends", "false",
+      "final", "finally", "for", "goto", "if", "implements", "import", "in",
+      "instanceof", "interface", "native", "new", "null", "package", "permits",
+      "private", "protected", "public", "record", "return", "sealed", "static",
+      "strictfp", "super", "switch", "synchronized", "this", "throw", "throws",
+      "trait", "transient", "true", "try", "var", "void", "volatile", "while",
+      "yield"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "BigDecimal", "BigInteger", "Boolean", "Byte", "Character", "Class",
+      "Closure", "Date", "Double", "Exception", "File", "Float", "GString",
+      "Integer", "List", "Long", "Map", "Number", "Object", "Range", "Set",
+      "Short", "String", "StringBuilder", "Throwable", "URL", "boolean",
+      "byte", "char", "double", "float", "int", "long", "short"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "@Canonical", "@CompileStatic", "@Grab", "@Immutable", "@Override",
+      "@ToString", "@TypeChecked", "binding", "collect", "each",
+      "eachWithIndex", "find", "findAll", "inject", "print", "printf",
+      "println", "size"
+    ]}
+  ]
+}

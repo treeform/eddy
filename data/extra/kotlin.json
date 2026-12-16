@@ -1,0 +1,54 @@
+{
+  "name": "kotlin",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "HEXADECIMALMARK": "0x",
+    "KEYWORDPREFIX": "@",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "MULTILINEQUOTATIONMARK": "\"\"\"",
+    "MULTILINESTRINGCONSTANT": "NO",
+    "ESCAPECHAR": "\\",
+    "VARIABLEPREFIX": "$",
+    "VARIABLEENCLOSEDBY": "{}",
+    "VARIABLEHIGHLIGHTINSTRING": "YES",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "abstract", "actual", "annotation", "as", "break", "by", "catch",
+      "class", "companion", "const", "constructor", "continue", "crossinline",
+      "data", "delegate", "do", "dynamic", "else", "enum", "expect",
+      "external", "field", "file", "final", "finally", "for", "fun", "get",
+      "if", "import", "in", "infix", "init", "inline", "inner", "interface",
+      "internal", "is", "lateinit", "noinline", "object", "open", "operator",
+      "out", "override", "package", "param", "private", "property",
+      "protected", "public", "receiver", "reified", "return", "sealed", "set",
+      "setparam", "super", "suspend", "tailrec", "this", "throw", "try",
+      "typealias", "typeof", "val", "value", "var", "vararg", "when", "where",
+      "while"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "Any", "Array", "Boolean", "BooleanArray", "Byte", "ByteArray", "Char",
+      "CharArray", "CharSequence", "Collection", "Comparable", "Double",
+      "DoubleArray", "Enum", "Exception", "Float", "FloatArray", "Int",
+      "IntArray", "Iterable", "Iterator", "List", "Long", "LongArray", "Map",
+      "MutableList", "MutableMap", "MutableSet", "Nothing", "Number", "Pair",
+      "Result", "Sequence", "Set", "Short", "ShortArray", "String",
+      "StringBuilder", "Throwable", "Triple", "UByte", "UInt", "ULong",
+      "UShort", "Unit"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "false", "true", "null", "TODO", "also", "apply", "arrayOf", "assert",
+      "check", "checkNotNull", "emptyList", "emptyMap", "emptySet", "error",
+      "lazy", "let", "listOf", "mapOf", "mutableListOf", "mutableMapOf",
+      "mutableSetOf", "print", "println", "readLine", "readln", "repeat",
+      "require", "requireNotNull", "run", "runCatching", "sequenceOf",
+      "setOf", "with", "@Deprecated", "@JvmField", "@JvmOverloads",
+      "@JvmStatic", "@OptIn", "@Suppress", "@Test"
+    ]}
+  ]
+}

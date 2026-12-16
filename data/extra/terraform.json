@@ -1,0 +1,43 @@
+{
+  "name": "terraform",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()+=|\\{}[]:;\"',.<>/?",
+    "QUOTATIONMARK1": "\"",
+    "ESCAPECHAR": "\\",
+    "LINECOMMENT": "#",
+    "LINECOMMENT2": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "VARIABLEPREFIX": "$",
+    "VARIABLEENCLOSEDBY": "{}",
+    "VARIABLEHIGHLIGHTINSTRING": "YES"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "backend", "check", "connection", "count", "data", "depends_on",
+      "dynamic", "each", "ephemeral", "for", "for_each", "if", "import", "in",
+      "lifecycle", "local", "locals", "module", "moved", "output", "path",
+      "provider", "providers", "provisioner", "removed", "required_providers",
+      "required_version", "resource", "terraform", "validation", "var",
+      "variable"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "any", "bool", "list", "map", "number", "object", "optional", "set",
+      "string", "tuple"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "false", "null", "true"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "alltrue", "anytrue", "base64decode", "base64encode", "can", "coalesce",
+      "compact", "concat", "contains", "distinct", "element", "file",
+      "fileexists", "fileset", "flatten", "format", "join", "jsondecode",
+      "jsonencode", "keys", "length", "lookup", "lower", "merge", "range",
+      "regex", "replace", "sensitive", "slice", "sort", "split", "templatefile",
+      "tobool", "tolist", "tomap", "tonumber", "toset", "tostring", "trim",
+      "trimspace", "try", "upper", "values", "yamldecode", "yamlencode",
+      "zipmap"
+    ]}
+  ]
+}

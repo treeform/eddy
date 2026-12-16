@@ -1,0 +1,29 @@
+{
+  "name": "dockerfile",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "~`!@#$%^&*()+=|\\{}[]:;\"',.<>/?",
+    "QUOTATIONMARK1": "\"",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "#",
+    "VARIABLEPREFIX": "$",
+    "VARIABLEENCLOSEDBY": "{}",
+    "VARIABLEHIGHLIGHTINSTRING": "YES"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "ADD", "ARG", "CMD", "COPY", "ENTRYPOINT", "ENV", "EXPOSE", "FROM",
+      "HEALTHCHECK", "LABEL", "MAINTAINER", "ONBUILD", "RUN", "SHELL",
+      "STOPSIGNAL", "USER", "VOLUME", "WORKDIR"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "AS", "NONE"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "--chown", "--chmod", "--exclude", "--from", "--interval", "--link",
+      "--mount", "--network", "--platform", "--retries", "--security",
+      "--start-interval", "--start-period", "--timeout"
+    ]}
+  ]
+}

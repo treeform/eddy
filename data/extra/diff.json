@@ -1,0 +1,14 @@
+{
+  "name": "diff",
+  "rules": {"MARKUP": "LINES"},
+  "keywords": [
+    {"group": 2, "range": "LINE", "words": [
+      "diff ", "index ", "--- ", "+++ ", "rename from ", "rename to ",
+      "new file mode ", "deleted file mode ", "Binary files "
+    ]},
+    {"group": 0, "range": "LINE", "words": ["@@"]},
+    {"group": 7, "range": "LINE", "words": ["+"]},
+    {"group": 4, "range": "LINE", "words": ["-"]},
+    {"group": 9, "range": "LINE", "words": ["\\ No newline"]}
+  ]
+}

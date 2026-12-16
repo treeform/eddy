@@ -7,6 +7,28 @@ before loading its keywords.
 The definitions come from [Crimson Editor at 75d3567](https://github.com/igkang00/CrimsonEditor/tree/75d3567202d97e0fee3585a944c965e33623e2e8/runtime).
 The [original MIT license](../data/languages/LICENSE.txt) accompanies the data.
 
+## Eddy additions
+
+Eddy bundles [additional definitions](../data/extra) alongside the converted
+ones. Regenerating the Crimson files leaves these additions intact. To add a
+language, put its JSON file in that directory, give it the same name as the
+file stem, and add a match in [associations.nim](../src/eddy/associations.nim).
+Rebuild the app to include the new definition.
+
+Click the language in the status bar to see alternatives or turn colors off.
+For example, `.mdx` defaults to database MDX and also offers MDX (Markdown)
+and Markdown. The `.ex` list starts with Euphoria and includes Elixir.
+
+For text formats, the optional `MARKUP` rule selects `MARKDOWN`, `RST`, or
+`LINES`. Keyword groups with the range `LINE` color the whole line when a
+literal prefix matches. The first match wins. Put specific prefixes such as
+`+++ ` before `+` as in [diff.json](../data/extra/diff.json). The `LINES`
+mode checks column one. Markdown and reStructuredText skip indentation.
+
+Markdown tracks the character and width of each opening code fence.
+Fenced code uses one color regardless of the language tag. Inline spans
+and links are matched within a single line.
+
 ## Regenerate
 
 Run these commands from the Eddy repository.
