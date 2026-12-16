@@ -2,7 +2,11 @@ import
   std/[os, strutils, tables],
   languages
 
-const ExtraNames* = ["json", "nim", "toml", "typescript", "yaml"]
+const
+  ExtraNames* = ["json", "nim", "toml", "typescript", "yaml"]
+  ConfigFormats = @[
+    "ini", "apache-conf", "xml", "toml", "yaml", "json", "tidy-conf"
+  ]
 
 proc displayName*(id: string): string {.raises: [].} =
   ## Formats the language ID without changing its data filename.
@@ -55,8 +59,8 @@ proc extraMatches(extension: string): seq[string] {.raises: [].} =
   of "toml": @["toml"]
   of "ts", "tsx", "mts", "cts": @["typescript"]
   of "yaml", "yml": @["yaml"]
-  of "cfg", "config", "conf":
-    @["ini", "apache-conf", "xml", "toml", "yaml", "json", "tidy-conf"]
+  of "cfg": @["nim"] & ConfigFormats
+  of "config", "conf": ConfigFormats
   of "editorconfig", "gitconfig", "gitmodules", "properties": @["ini"]
   of "env", "bashrc", "bash_profile", "zshrc", "profile": @["bash"]
   of "m": @["objective-c", "octave"]

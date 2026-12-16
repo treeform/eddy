@@ -18,7 +18,7 @@ block:
   doAssert index.candidates("sample.sql", "") ==
     @["plsql", "mysql", "tsql", "teradata-sql"]
   doAssert index.candidates("app.conf", "")[0 .. 1] == @["apache-conf", "ini"]
-  for path in ["app.config", "local.CFG", ".config", "config"]:
+  for path in ["app.config", ".config", "config"]:
     let matches = index.candidates(path, "")
     doAssert matches[0] == "ini"
     doAssert "xml" in matches and "toml" in matches and "yaml" in matches
@@ -37,8 +37,15 @@ block:
   for id in ExtraNames:
     let definition = loadLanguage(Data / "extra" / id & ".json")
     doAssert definition.name == id and definition.keywords.len > 0
-  doAssert index.candidates("project.nimble", "") == @["nim"]
   doAssert index.candidates("input.tsx", "") == @["typescript"]
   doAssert index.candidates("build.yml", "") == @["yaml"]
   doAssert index.candidates("events.JSONL", "") == @["json"]
   doAssert index.candidates("settings.toml", "") == @["toml"]
+
+  echo "Testing Nim scripts and configuration files"
+  for path in ["main.nim", "config.nims", "build.NIMS", "project.nimble"]:
+    doAssert index.candidates(path, "") == @["nim"]
+  let formats = index.candidates("app.config", "")
+  for path in ["nim.cfg", "app.nim.cfg", "local.CFG", ".cfg"]:
+    doAssert index.candidates(path, "") == @["nim"] & formats
+  doAssert index.candidates("project" / "nim.cfg", "--path:src")[0] == "nim"
