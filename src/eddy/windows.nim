@@ -8,20 +8,21 @@ when defined(macosx):
 
 const
   AppName = "Eddy"
-  Usage = "Usage: eddy [--hidden] [--screenshot output.png] [file]"
+  Usage = "Usage: eddy [-r|--read-only] [--hidden] [--screenshot output.png] " &
+    "[file]\n  -r, --read-only  Open all files in this session read-only."
 
 type Options = object
   path, screenshot: string
-  hidden: bool
+  hidden, readOnly: bool
 
 proc options(): Options =
-  ## Accepts an optional document and an offscreen capture destination.
+  ## Accepts a session mode, optional document and screenshot destination.
   var
     literal = false
     nextPath = false
   for arg in commandLineParams():
     if nextPath:
-      if arg.len == 0 or arg.startsWith("--"):
+      if arg.len == 0 or arg.startsWith("--") or arg == "-r":
         raise newException(EddyError, Usage)
       result.screenshot = arg
       nextPath = false
@@ -30,6 +31,8 @@ proc options(): Options =
     elif not literal and arg in ["-h", "--help"]:
       echo Usage
       quit(QuitSuccess)
+    elif not literal and arg in ["-r", "--read-only", "--readonly"]:
+      result.readOnly = true
     elif not literal and arg == "--hidden":
       result.hidden = true
     elif not literal and arg == "--screenshot":
@@ -70,7 +73,7 @@ proc run*() =
   ## Opens one editor or renders the same view to an offscreen PNG.
   let
     args = options()
-    editor = newEditor()
+    editor = newEditor(readOnly = args.readOnly)
   defer:
     editor.close()
   if args.path.len > 0:

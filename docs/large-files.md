@@ -2,8 +2,12 @@
 
 Eddy checks the file size before opening it. Files over 2 MiB open in a
 read-only memory map. Smaller files and files exactly at the threshold
-remain editable. To change the threshold at build time, set
+remain editable by default. To change the threshold at build time, set
 `-d:LargeFileThreshold=8388608` for 8 MiB, for example.
+
+To open files of any size read-only, run `eddy --read-only file.txt` or
+`eddy -r file.txt`. This applies to every file opened in that session.
+Small files keep syntax highlighting, word wrap, search and copy.
 
 ## Navigation
 

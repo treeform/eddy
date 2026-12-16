@@ -107,7 +107,7 @@ proc key(editor: Editor, state: TextBoxState, event: InputEvent) =
 proc process(editor: Editor, state: TextBoxState, event: InputEvent) =
   ## Supplies precise edit boundaries before Silky replaces the selection.
   if event.kind == NativeEdit:
-    if editor.active != Body:
+    if editor.active != Body or editor.readOnly:
       return
     let first = clamp(event.edit.start, 0, state.runes.len)
     state.selector = first
@@ -367,7 +367,7 @@ proc page*(editor: Editor, sk: Silky, window: Window, outer: Rect) =
   if sk.mousePos.overlaps(outer) and window.scrollDelta.y != 0:
     state.scrollBy(window.scrollDelta.y * ScrollSpeed, area.h)
   state.pointer(sk, window, area)
-  sk.textInputs.submitInput(window, $Body, state.focused, not mapped)
+  sk.textInputs.submitInput(window, $Body, state.focused, state.enabled)
   if state.focused:
     let events = sk.textInputs.takeInput()
     for event in events:
@@ -380,7 +380,8 @@ proc page*(editor: Editor, sk: Silky, window: Window, outer: Rect) =
     if not mapped and events.len > 0:
       if state.dirty:
         layout()
-      editor.values[Body] = state.getText()
+      if state.enabled:
+        editor.values[Body] = state.getText()
       state.scrollToCursor()
   if mapped:
     if editor.viewer.placement != Stationary:
@@ -425,7 +426,8 @@ proc page*(editor: Editor, sk: Silky, window: Window, outer: Rect) =
     if state.cursorVisible:
       sk.drawRect(caret.xy, caret.wh, Colors[Plain])
     sk.requestCursorFrame(window, state, area)
-    editor.publish(sk, area, caret, rows)
+    if state.enabled:
+      editor.publish(sk, area, caret, rows)
   sk.popClipRect()
   if mapped:
     return

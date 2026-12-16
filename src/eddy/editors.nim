@@ -29,6 +29,7 @@ type
     query*: string
 
   Editor* = ref object
+    sessionReadOnly: bool
     doc*: Document
     viewer*: Viewer
     syntax*: Syntax
@@ -47,20 +48,23 @@ proc box*(field: Field): TextBoxState =
   ## Returns the Silky input named for this field.
   textBoxStates[$field]
 
+proc readOnly*(editor: Editor): bool =
+  ## Applies the launch flag to every document, including later opens.
+  editor.sessionReadOnly or editor.doc.large
+
 proc dirty*(editor: Editor): bool =
   ## Includes undo and redo when comparing the buffer with its last save.
-  not editor.doc.large and editor.values[Body] != editor.doc.text
+  not editor.readOnly and editor.values[Body] != editor.doc.text
 
 proc allowed*(editor: Editor, command: Command): bool =
-  ## Protects mapped data from editing commands while keeping Find editable.
-  if not editor.doc.large:
-    return true
+  ## Keeps Find editable and reserves layout restrictions for mapped files.
   case command
-  of SaveFile, SaveAs, ShowReplace, Replace, ReplaceAll, WordWrap,
-    ToggleSyntax, ChooseLanguage, ApplyLanguage:
-      false
+  of SaveFile, SaveAs, ShowReplace, Replace, ReplaceAll:
+    not editor.readOnly
   of Undo, Redo, Cut, Paste, Delete:
-    editor.active != Body
+    editor.active != Body or not editor.readOnly
+  of WordWrap, ToggleSyntax, ChooseLanguage, ApplyLanguage:
+    not editor.doc.large
   else:
     true
 
@@ -169,10 +173,15 @@ proc handle(
   if field != Body:
     state.limitHistory()
   let target = editor.active
+  if target == Body and editor.readOnly:
+    if event.kind in {TextInput, TextCommit, NativeEdit}:
+      return true
+    if event.kind == InputKind.KeyDown and event.button in {
+      KeyTab, KeyEnter, NumpadEnter, KeyBackspace, KeyDelete
+    }:
+      return true
   if target != field and event.kind in {TextInput, TextCommit}:
     # A shortcut and the first typed characters can share an input batch.
-    if target == Body and editor.doc.large:
-      return true
     let
       text = if event.kind == TextInput: $event.rune else: event.text
       selection = target.box.selection
@@ -236,15 +245,18 @@ proc handle(
 
 proc register(editor: Editor, field: Field) =
   ## Installs one input hook with a stable field identifier.
-  let state = TextBoxState(singleLine: field != Body)
+  let state = TextBoxState(
+    singleLine: field != Body,
+    enabled: field != Body or not editor.readOnly
+  )
   state.onInput = proc(state: TextBoxState, event: InputEvent): bool =
     ## Handles shortcuts for the field that received this event.
     editor.handle(field, state, event)
   textBoxStates[$field] = state
 
-proc newEditor*(): Editor =
+proc newEditor*(readOnly = false): Editor =
   ## Creates a blank document with its search and language fields.
-  result = Editor(syntax: newSyntax())
+  result = Editor(syntax: newSyntax(), sessionReadOnly: readOnly)
   for field in Field:
     result.register(field)
 
@@ -270,7 +282,6 @@ proc reset(editor: Editor, doc: Document) =
   editor.missed = false
   editor.register(Body)
   if doc.large:
-    Body.box.enabled = false
     Body.box.setText(editor.viewer.page.text)
     editor.syntax.associate("", "", [], true)
   else:
@@ -368,7 +379,7 @@ proc edit(editor: Editor, command: Command) =
     state.selectAll()
   else:
     discard
-  if editor.doc.large and editor.active == Body:
+  if editor.readOnly and editor.active == Body:
     return
   if editor.active == Body and count != state.undoStack.len:
     case command

@@ -142,13 +142,14 @@ proc menuBar(editor: Editor, sk: Silky): float32 =
       result = x
     sk.label(area, title, Ink, CenterAlign)
     x += w
-  if width > x + 80 and editor.dirty:
-    sk.label(
-      rect(x, 0, width - x - 15, Header),
-      "Modified",
-      Accent,
-      RightAlign
-    )
+  if width > x + 80 and not editor.doc.large and
+    (editor.readOnly or editor.dirty):
+      sk.label(
+        rect(x, 0, width - x - 15, Header),
+        if editor.readOnly: "Read-only" else: "Modified",
+        Accent,
+        RightAlign
+      )
 
 proc popup(editor: Editor, sk: Silky, x: float32) =
   ## Shows available commands and the keyboard equivalents for this platform.
