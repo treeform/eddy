@@ -6,7 +6,9 @@ import
 when defined(macosx):
   import macs
 
-const Usage = "Usage: eddy [--hidden] [--screenshot output.png] [file]"
+const
+  AppName = "Eddy"
+  Usage = "Usage: eddy [--hidden] [--screenshot output.png] [file]"
 
 type Options = object
   path, screenshot: string
@@ -79,8 +81,10 @@ proc run*() =
           raise newException(EddyError, "Choose a separate screenshot file.")
       except OSError as error:
         raise newException(EddyError, "Cannot check screenshot. " & error.msg)
+  when defined(macosx):
+    setAppName(AppName)
   let window = newWindow(
-    editor.title,
+    AppName,
     ivec2(860, 540),
     visible = not args.hidden,
     vsync = false
@@ -151,8 +155,6 @@ proc run*() =
       editor.dispatch(dropped)
       dropped = ""
       sk.requestFrame()
-    if window.title != editor.title:
-      window.title = editor.title
 
   while not editor.done:
     when defined(macosx):

@@ -6,8 +6,10 @@ bundle=bin/Eddy.app
 contents="$bundle/Contents"
 mkdir -p "$contents/MacOS" "$contents/Resources"
 nim c -d:release -o:bin/eddy src/eddy.nim
-cp bin/eddy "$contents/MacOS/eddy.new"
-mv "$contents/MacOS/eddy.new" "$contents/MacOS/eddy"
+cp bin/eddy "$contents/MacOS/Eddy.new"
+# Remove the old lowercase name even on case-insensitive volumes.
+rm -f "$contents/MacOS/eddy"
+mv "$contents/MacOS/Eddy.new" "$contents/MacOS/Eddy"
 cp LICENSE data/OFL-*.txt "$contents/Resources/"
 cat > "$contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -15,7 +17,8 @@ cat > "$contents/Info.plist" <<'PLIST'
 <dict>
   <key>CFBundleIdentifier</key><string>com.treeform.eddy</string>
   <key>CFBundleName</key><string>Eddy</string>
-  <key>CFBundleExecutable</key><string>eddy</string>
+  <key>CFBundleDisplayName</key><string>Eddy</string>
+  <key>CFBundleExecutable</key><string>Eddy</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleVersion</key><string>1</string>
   <key>NSHighResolutionCapable</key><true/>

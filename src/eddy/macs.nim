@@ -9,6 +9,13 @@ var quitRequested: bool
 objc:
   proc delegate(self: NSApplication): ID
     ## Returns the application delegate created by Windy.
+  proc setProcessName(self: NSProcessInfo, x: NSString)
+    ## Sets the name Windy uses for the application menu.
+
+proc setAppName*(name: string) =
+  ## Keeps the macOS menu name consistent when launched from the terminal.
+  autoreleasepool:
+    NSProcessInfo.processInfo().setProcessName(@name)
 
 proc shouldTerminate(self: ID, cmd: SEL, app: NSApplication): uint
     {.cdecl, raises: [].} =

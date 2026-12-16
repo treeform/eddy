@@ -38,15 +38,11 @@ proc dirty*(editor: Editor): bool =
   editor.values[Body] != editor.doc.text
 
 proc name*(editor: Editor): string =
-  ## Uses the filename alone for the window title and save prompt.
+  ## Identifies the document in the unsaved changes prompt.
   if editor.doc.path.len == 0:
     "Untitled"
   else:
     editor.doc.path.extractFilename()
-
-proc title*(editor: Editor): string =
-  ## Marks the window title as soon as the saved text changes.
-  (if editor.dirty: "*" else: "") & editor.name & " - Eddy"
 
 proc lineColumn*(state: TextBoxState): tuple[line, column: int] =
   ## Counts Unicode characters and hard line breaks from one.
