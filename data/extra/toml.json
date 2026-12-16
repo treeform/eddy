@@ -1,0 +1,18 @@
+{
+  "name": "toml",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "[]{}=,+.\"'#",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "MULTILINEQUOTATIONMARK": "\"\"\"",
+    "MULTILINESTRINGCONSTANT": "NO",
+    "ESCAPECHAR": "\\",
+    "LINECOMMENT": "#",
+    "HIGHLIGHTON": "[",
+    "HIGHLIGHTOFF": "]"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": ["true", "false", "inf", "nan"]}
+  ]
+}

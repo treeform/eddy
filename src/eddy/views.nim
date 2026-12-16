@@ -1,7 +1,7 @@
 import
   std/[math, unicode],
   bumpy, chroma, silky, vmath,
-  documents, editors
+  associations, documents, editors, highlights, pages, syntaxes
 
 from pixie import
   parseTtf, newImage, fill, HorizontalAlignment, VerticalAlignment
@@ -204,6 +204,13 @@ proc popup(editor: Editor, sk: Silky, x: float32) =
   of ViewMenu:
     let wrapKey = when defined(macosx): "Cmd+Option+Z" else: "Alt+Z"
     item(if editor.wrap: "✓  Word Wrap" else: "Word Wrap", wrapKey, WordWrap)
+    let toggle =
+      if editor.syntax.enabled:
+        "✓  Syntax Highlighting"
+      else:
+        "Syntax Highlighting"
+    item(toggle, "", ToggleSyntax)
+    item("Choose Language...", Modifier & "Shift+L", ChooseLanguage)
   of Closed:
     discard
   if sk.buttonPressed[MouseLeft] and sk.mousePos.y >= Header and
@@ -217,7 +224,7 @@ proc input(
   field: Field,
   area: Rect
 ) =
-  ## Draws the document and search inputs through the same Silky widget.
+  ## Shares focus and input routing between the document and search fields.
   let
     state = field.box
     body = field == Body
@@ -228,24 +235,30 @@ proc input(
     sk.cursor = Cursor(kind: IBeamCursor)
     if sk.buttonPressed[MouseLeft]:
       editor.active = field
-  if editor.pending != Idle or editor.error.len > 0 or not window.focused:
-    state.focused = false
+  if editor.pending != Idle or editor.error.len > 0 or not window.focused or
+    (editor.active == Filter and field != Filter):
+      state.focused = false
   elif editor.active == field and not state.focused:
     state.focus(sk, window, $field)
+  if body:
+    editor.page(sk, window, area)
+    state.limitHistory()
+    sk.textStyle = "Default"
+    return
   sk.at = area.xy
   sk.textBox(
     window,
     $field,
     editor.values[field],
     max(40.0'f, area.w),
-    max(if body: 40.0'f else: 28.0'f, area.h),
-    wrapWords = body and editor.wrap,
-    singleLine = not body,
-    centerVertically = not body
+    max(28.0'f, area.h),
+    wrapWords = false,
+    singleLine = true,
+    centerVertically = true
   )
-  if editor.missed and previous != editor.values[field]:
+  if field != Filter and editor.missed and previous != editor.values[field]:
     editor.missed = false
-  if not body and state.focused:
+  if state.focused:
     sk.paint(rect(area.x, area.y + area.h - 1, area.w, 1), Accent)
   state.limitHistory()
   sk.textStyle = "Default"
@@ -274,7 +287,11 @@ proc status(editor: Editor, sk: Silky) =
   ## Shows the logical cursor, character count, wrap mode and file format.
   let
     state = Body.box
-    (line, column) = state.lineColumn()
+    (line, column) =
+      if editor.syntax.active.len > 0:
+        editor.syntax.cache.lineColumn(state.cursor)
+      else:
+        state.lineColumn()
     width = sk.size.x
     y = sk.size.y - Footer
     selected = abs(state.cursor - state.selector)
@@ -292,16 +309,43 @@ proc status(editor: Editor, sk: Silky) =
         $state.runes.len & " characters"
   sk.paint(rect(0, y, width, Footer), Panel)
   sk.paint(rect(0, y, width, 1), Edge)
-  sk.label(rect(15, y, 160, Footer), position, Muted, font = "Small")
-  if width >= 455 or editor.missed:
-    let x = 37 + sk.getTextSize("Small", position).x
+  let
+    formatWidth = if width >= 480: 151.0'f else: 0.0'f
+    wrapWidth = if width >= 565: 78.0'f else: 0.0'f
+    right = width - formatWidth - wrapWidth
+    language = rect(max(0'f, right - 146), y, min(146'f, right), Footer)
+    title =
+      if not editor.syntax.enabled:
+        "Syntax off"
+      elif editor.syntax.active.len > 0:
+        displayName(editor.syntax.active)
+      else:
+        "Plain text"
+    color = if editor.syntax.active.len > 0: Accent else: Muted
+    x = 37 + sk.getTextSize("Small", position).x
+  if language.x > 32:
+    let positionArea = rect(15, y, language.x - 20, Footer)
+    sk.label(positionArea, position, Muted, font = "Small")
+  if x + sk.getTextSize("Small", count).x < language.x:
     sk.label(
-      rect(x, y, 165, Footer),
+      rect(x, y, language.x - x, Footer),
       count,
       if editor.missed: Accent else: Muted,
       font = "Small"
     )
-  if width >= 540:
+  if sk.hit(language):
+    sk.paint(language, Raised)
+    if sk.buttonPressed[MouseLeft]:
+      editor.command = ChooseLanguage
+  sk.label(
+    rect(language.x, y, language.w - 24, Footer),
+    title,
+    color,
+    RightAlign,
+    "Small"
+  )
+  sk.label(rect(right - 19, y, 16, Footer), "▾", color)
+  if wrapWidth > 0:
     let area = rect(width - 229, y, 74, Footer)
     if sk.hit(area):
       sk.paint(area, Raised)
@@ -309,7 +353,7 @@ proc status(editor: Editor, sk: Silky) =
         editor.command = WordWrap
     let color = if editor.wrap: Accent else: Muted
     sk.label(area, wrap, color, CenterAlign, "Small")
-  if width >= 350:
+  if formatWidth > 0:
     let area = rect(width - 151, y, 85, Footer)
     sk.label(area, encoding, Muted, CenterAlign, "Small")
     sk.paint(rect(width - 60, y + 8, 1, Footer - 16), Hover)
@@ -320,6 +364,103 @@ proc status(editor: Editor, sk: Silky) =
       CenterAlign,
       "Small"
     )
+
+proc drawPicker(editor: Editor, sk: Silky, window: Window) =
+  ## Puts file matches first and keeps the full language list searchable.
+  const
+    Height = 28.0'f
+    Top = 82.0'f
+  let
+    width = min(328.0'f, sk.size.x - 12)
+    length = clamp(int((sk.size.y - Footer - Top - 14) / Height), 1, 10)
+    height = Top + length.float32 * Height + 6
+    left = max(6.0'f, sk.size.x - width - 12)
+    top = max(4.0'f, sk.size.y - Footer - height - 4)
+    panel = rect(left, top, width, height)
+    search = rect(left + 12, top + 40, width - 24, 30)
+    list = rect(left + 6, top + Top, width - 12, Height * length.float32)
+  sk.paint(rect(panel.xy - vec2(1), panel.wh + vec2(2)), Hover)
+  sk.paint(panel, Panel)
+  sk.label(rect(left + 14, top, width - 58, 40), "Syntax highlighting")
+  sk.label(rect(left + width - 36, top, 32, 40), "Esc", Muted, font = "Small")
+  sk.paint(rect(search.xy - vec2(1), search.wh + vec2(2)), Edge)
+  editor.input(sk, window, Filter, search)
+  if editor.values[Filter].len == 0:
+    sk.label(
+      rect(search.x + 10, search.y, search.w - 12, search.h),
+      "Search languages",
+      Muted
+    )
+  if editor.picker.query != editor.values[Filter]:
+    editor.filterLanguages()
+  let
+    count = editor.picker.rows.len
+    limit = max(0, count - length)
+    current =
+      if not editor.syntax.enabled:
+        OffId
+      else:
+        editor.syntax.manual
+  if count == 0:
+    sk.label(rect(list.x + 8, list.y, list.w - 16, Height), "No matches", Muted)
+  if sk.mousePos.overlaps(list) and window.scrollDelta.y != 0:
+    let step = if window.scrollDelta.y * ScrollSpeed > 0: 3 else: -3
+    editor.picker.offset = clamp(editor.picker.offset + step, 0, limit)
+    editor.picker.selected = clamp(
+      editor.picker.selected,
+      editor.picker.offset,
+      editor.picker.offset + length - 1
+    )
+  let selected = editor.picker.selected
+  editor.picker.offset = clamp(
+    editor.picker.offset,
+    max(0, selected - length + 1),
+    min(selected, limit)
+  )
+  let start = editor.picker.offset
+  for i in start ..< min(start + length, count):
+    let
+      id = editor.picker.rows[i]
+      y = list.y + (i - start).float32 * Height
+      area = rect(list.x, y, list.w - 5, Height)
+      hover = sk.hit(area)
+      title =
+        case id
+        of "": "Automatic"
+        of OffId: "Off"
+        else: displayName(id)
+      hint =
+        if id == "":
+          if editor.syntax.detected.len > 0:
+            displayName(editor.syntax.detected)
+          else:
+            "Plain text"
+        elif id in editor.syntax.matches:
+          "File match"
+        else:
+          ""
+    if hover or selected == i:
+      sk.paint(area, if hover: Hover else: Raised)
+    if current == id:
+      sk.label(rect(area.x + 8, y, 18, Height), "✓", Accent)
+    sk.label(rect(area.x + 29, y, area.w - 35, Height), title)
+    sk.label(
+      rect(area.x + 117, y, area.w - 127, Height),
+      hint,
+      Muted,
+      RightAlign,
+      "Small"
+    )
+    if hover and sk.buttonPressed[MouseLeft]:
+      editor.picker.selected = i
+      editor.command = ApplyLanguage
+  if count > length:
+    let
+      size = max(18.0'f, list.h * length.float32 / count.float32)
+      y = list.y + (list.h - size) * start.float32 / limit.float32
+    sk.paint(rect(list.x + list.w - 2, y, 2, size), Muted)
+  if sk.buttonPressed[MouseLeft] and not sk.mousePos.overlaps(panel):
+    editor.command = Escape
 
 proc prompt(editor: Editor, sk: Silky, window: Window) =
   ## Protects unsaved text and keeps file errors visible until dismissed.
@@ -366,12 +507,13 @@ proc draw*(editor: Editor, sk: Silky, window: Window) =
   ## Routes pointer input to the topmost surface before drawing the text.
   let
     modal = editor.pending != Idle or editor.error.len > 0
+    choosing = editor.active == Filter
     mouse = sk.mousePos
   sk.clearScreen(Paper)
   for field in Field:
     if field != editor.active:
       field.box.focused = false
-  if modal:
+  if modal or choosing:
     sk.mousePos = vec2(-1)
   let left = editor.menuBar(sk)
   if editor.menu != Closed:
@@ -386,6 +528,8 @@ proc draw*(editor: Editor, sk: Silky, window: Window) =
   sk.mousePos = mouse
   if modal:
     editor.prompt(sk, window)
+  elif editor.active == Filter:
+    editor.drawPicker(sk, window)
   elif editor.menu != Closed:
     editor.popup(sk, left)
   if sk.buttonReleased[MouseLeft]:

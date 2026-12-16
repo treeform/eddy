@@ -11,6 +11,7 @@ cp bin/eddy "$contents/MacOS/Eddy.new"
 rm -f "$contents/MacOS/eddy"
 mv "$contents/MacOS/Eddy.new" "$contents/MacOS/Eddy"
 cp LICENSE data/OFL-*.txt "$contents/Resources/"
+cp data/languages/LICENSE.txt "$contents/Resources/CrimsonEditor-LICENSE.txt"
 cat > "$contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0">

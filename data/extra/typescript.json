@@ -1,0 +1,34 @@
+{
+  "name": "typescript",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "HEXADECIMALMARK": "0x",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "MULTILINEQUOTATIONMARK": "`",
+    "MULTILINESTRINGCONSTANT": "NO",
+    "ESCAPECHAR": "\\",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "abstract", "as", "asserts", "async", "await", "break", "case", "catch",
+      "class", "const", "constructor", "continue", "debugger", "declare",
+      "default", "delete", "do", "else", "enum", "export", "extends", "false",
+      "finally", "for", "from", "function", "get", "if", "implements", "import",
+      "in", "infer", "instanceof", "interface", "is", "keyof", "let", "module",
+      "namespace", "new", "null", "of", "override", "private", "protected",
+      "public", "readonly", "return", "satisfies", "set", "static", "super",
+      "switch", "this", "throw", "true", "try", "type", "typeof", "undefined",
+      "using", "var", "void", "while", "with", "yield"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "any", "bigint", "boolean", "never", "number", "object", "string",
+      "symbol", "unknown", "Array", "Date", "Error", "Map", "Promise",
+      "Readonly", "Record", "RegExp", "Set"
+    ]}
+  ]
+}

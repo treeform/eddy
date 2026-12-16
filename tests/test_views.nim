@@ -1,7 +1,7 @@
 import
-  std/strutils,
+  std/[os, strutils, tempfiles],
   silky, vmath,
-  ../src/eddy/[editors, views]
+  ../src/eddy/[catalogs, editors, highlights, lexers, syntaxes, views]
 
 block:
   let
@@ -130,3 +130,170 @@ block:
   doAssert Body.box.undoStack.len <= 256
   doAssert Body.box.lineColumn() == (1, 301)
   doAssert Body.box.cursorPos().y > 0
+
+  echo "Testing automatic and manual highlighting in the Silky editor"
+  let
+    directory = createTempDir("syntax-", "", currentSourcePath.parentDir)
+    source = directory / "sound.m"
+    config = directory / "app.config"
+    sample = "% Volume\nx = 1;\n"
+  defer:
+    removeDir(directory)
+  writeFile(source, sample)
+  editor.execute(OpenFile, source)
+  editor.execute(DiscardChanges)
+  frame()
+  doAssert editor.syntax.active == "matlab"
+  doAssert editor.syntax.cache.tokens[0] == Comment
+  doAssert not editor.dirty
+  press(KeyA, KeyLeftControl)
+  click(590, 526)
+  doAssert editor.active == Filter and window.textInput.id == $Filter
+  doAssert editor.picker.rows.len == 202
+  doAssert editor.picker.rows[0 .. 4] ==
+    @["", OffId, "matlab", "objective-c", "octave"]
+  click(611, 316)
+  doAssert editor.syntax.active == "objective-c"
+  doAssert editor.syntax.cache.tokens[0] != Comment
+  doAssert Body.box.copyText() == sample
+  doAssert not editor.dirty and Body.box.undoStack.len == 0
+  click(228, 18)
+  click(260, 79)
+  doAssert not editor.syntax.enabled
+  doAssert editor.syntax.cache.tokens.len == 0
+  editor.execute(ToggleSyntax)
+  doAssert editor.syntax.active == "objective-c"
+  editor.execute(SaveAs, config)
+  doAssert editor.syntax.active == "objective-c"
+  doAssert editor.syntax.detected == "ini"
+  editor.execute(ChooseLanguage)
+  editor.execute(ApplyLanguage)
+  doAssert editor.syntax.active == "ini"
+  doAssert "yaml" in editor.syntax.matches
+  doAssert readFile(config) == sample
+
+  echo "Testing language filter, shortcuts, focus and disabled colors"
+  frame()
+  window.pressButton(KeyLeftControl)
+  window.pressButton(KeyLeftShift)
+  window.pressButton(KeyL)
+  window.releaseButton(KeyL)
+  window.releaseButton(KeyLeftShift)
+  window.releaseButton(KeyLeftControl)
+  frame()
+  frame()
+  doAssert window.textInput.id == $Filter
+  window.typeText("PyThOn")
+  press(KeyEnter)
+  doAssert editor.syntax.active == "python"
+  doAssert window.textInput.id == $Body
+  doAssert Body.box.copyText() == sample
+  press(KeyF, KeyLeftControl)
+  click(604, 526)
+  window.typeText("unrecognized")
+  press(KeyEnter)
+  doAssert editor.active == Filter
+  press(KeyEscape)
+  doAssert editor.active == Query and window.textInput.id == $Query
+  press(KeyEscape)
+  click(604, 526)
+  press(KeyDown)
+  press(KeyEnter)
+  doAssert not editor.syntax.enabled
+  editor.execute(OpenFile, source)
+  doAssert editor.syntax.active == ""
+  doAssert editor.syntax.detected == "matlab"
+  frame()
+  window.typeText("x")
+  frame()
+  doAssert editor.syntax.cache.tokens.len == 0
+  editor.execute(ToggleSyntax)
+  doAssert editor.syntax.active == "matlab"
+  doAssert editor.syntax.cache.tokens.len == Body.box.runes.len
+  editor.execute(NewFile)
+  editor.execute(DiscardChanges)
+  frame()
+  doAssert editor.syntax.active == ""
+  click(604, 526)
+  window.typeText("C++")
+  press(KeyEnter)
+  doAssert editor.syntax.active == "cplusplus"
+  doAssert not editor.dirty
+
+  proc verifyColors() =
+    ## Compares actual Silky edits with a fresh whole-document scan.
+    var fresh: Highlights
+    fresh.reset(compileLexer(definition("cplusplus")), Body.box.runes)
+    doAssert editor.syntax.cache.tokens == fresh.tokens
+    doAssert $Body.box.runes == editor.values[Body]
+
+  echo "Testing editing commands with active syntax colors"
+  window.typeText("int first;\nint π;\nint last;\n")
+  frame()
+  verifyColors()
+  Body.box.cursor = 15
+  Body.box.selector = 15
+  window.typeText("half")
+  frame()
+  doAssert editor.syntax.cache.scanned == 1
+  verifyColors()
+  press(KeyBackspace)
+  verifyColors()
+  press(KeyDelete)
+  verifyColors()
+  press(KeyHome)
+  window.typeText("/*")
+  frame()
+  doAssert editor.syntax.cache.tokens[^3] == Comment
+  verifyColors()
+  press(KeyZ, KeyLeftControl)
+  verifyColors()
+  press(KeyY, KeyLeftControl)
+  verifyColors()
+  press(KeyTab)
+  press(KeyEnter)
+  verifyColors()
+  press(KeyA, KeyLeftControl)
+  press(KeyX, KeyLeftControl)
+  verifyColors()
+  press(KeyV, KeyLeftControl)
+  verifyColors()
+  editor.execute(ShowReplace)
+  Query.box.setText("int")
+  editor.values[Query] = "int"
+  Replacement.box.setText("auto")
+  editor.values[Replacement] = "auto"
+  editor.execute(FindNext)
+  editor.execute(Replace)
+  verifyColors()
+  editor.execute(ReplaceAll)
+  verifyColors()
+  editor.execute(Escape)
+  editor.execute(Undo)
+  verifyColors()
+
+  echo "Testing queued picker events and native replacements"
+  frame()
+  window.onTextEdit(TextInputEdit(
+    kind: ReplaceText,
+    start: 2,
+    length: 3,
+    text: "猫\n//"
+  ))
+  frame()
+  verifyColors()
+  press(KeyA, KeyLeftControl)
+  let before = Body.box.copyText()
+  window.pressButton(KeyLeftSuper)
+  window.pressButton(KeyLeftShift)
+  window.pressButton(KeyL)
+  window.releaseButton(KeyL)
+  window.releaseButton(KeyLeftShift)
+  window.releaseButton(KeyLeftSuper)
+  window.pressButton(KeyBackspace)
+  window.releaseButton(KeyBackspace)
+  window.typeText("YAML")
+  press(KeyEnter)
+  doAssert editor.syntax.active == "yaml"
+  doAssert editor.values[Body] == before
+  doAssert Body.box.copyText() == before

@@ -22,25 +22,40 @@ type
     names*: seq[string]
     extensions*, firstLines*, pathNames*: OrderedTable[string, string]
 
-proc loadJson(path: string, kind: typedesc): kind {.raises: [EddyError].} =
-  ## Reports file and JSON errors with the path of the offending definition.
+proc readJson(path: string): string {.raises: [EddyError].} =
+  ## Adds the filename to errors while reading external definitions.
   try:
-    result = fromJson(readFile(path), kind)
-  except IOError, OSError, ValueError:
+    result = readFile(path)
+  except IOError, OSError:
     raise newException(EddyError, path & ": " & getCurrentExceptionMsg())
 
-proc loadLanguage*(path: string): Language {.raises: [EddyError].} =
-  ## Reads one language without loading the rest of the keyword lists.
-  result = loadJson(path, Language)
+proc parseLanguage*(json, path: string): Language {.raises: [EddyError].} =
+  ## Decodes the same rules from disk or the standalone binary.
+  try:
+    result = fromJson(json, Language)
+  except ValueError:
+    raise newException(EddyError, path & ": " & getCurrentExceptionMsg())
   if result.name.len == 0 or result.rules.len == 0:
     raise newException(EddyError, path & ": Missing language name or rules.")
   for keywords in result.keywords:
     if keywords.group notin 0 .. 9 or keywords.range.len == 0:
       raise newException(EddyError, path & ": Invalid keyword group.")
 
-proc loadLanguageIndex*(path: string): LanguageIndex
+proc parseLanguageIndex*(json, path: string): LanguageIndex
     {.raises: [EddyError].} =
-  ## Reads the small file association index separately from the definitions.
-  result = loadJson(path, LanguageIndex)
+  ## Decodes the file association index separately from the definitions.
+  try:
+    result = fromJson(json, LanguageIndex)
+  except ValueError:
+    raise newException(EddyError, path & ": " & getCurrentExceptionMsg())
   if result.names.len == 0:
     raise newException(EddyError, path & ": Empty language index.")
+
+proc loadLanguage*(path: string): Language {.raises: [EddyError].} =
+  ## Reads one language without loading the rest of the keyword lists.
+  parseLanguage(readJson(path), path)
+
+proc loadLanguageIndex*(path: string): LanguageIndex
+    {.raises: [EddyError].} =
+  ## Reads only the file association index.
+  parseLanguageIndex(readJson(path), path)

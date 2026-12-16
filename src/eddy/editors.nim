@@ -1,27 +1,40 @@
 import
   std/[os, strutils, unicode],
   silky, silky/internal/inputs,
-  documents
+  documents, syntaxes
 
 const
+  OffId* = "-off"
   MaxUndoSteps = 256
   MaxUndoRunes = 8 * 1024 * 1024
 
 type
   Field* = enum
-    Body, Query, Replacement
+    Body, Query, Replacement, Filter
 
   Command* = enum
     Idle, NewFile, OpenFile, SaveFile, SaveAs, Quit,
     Undo, Redo, Cut, Copy, Paste, Delete, SelectAll,
     Find, FindNext, FindPrevious, ShowReplace, Replace, ReplaceAll,
-    WordWrap, Escape, DiscardChanges
+    WordWrap, ToggleSyntax, ChooseLanguage, ApplyLanguage, Escape,
+    DiscardChanges
 
   Menu* = enum
     Closed, FileMenu, EditMenu, SearchMenu, ViewMenu
 
+  Picker* = object
+    previous*: Field
+    rows*: seq[string]
+    selected*, offset*: int
+    query*: string
+
   Editor* = ref object
     doc*: Document
+    syntax*: Syntax
+    picker*: Picker
+    pageFont*: FontAtlas
+    pageWidth*: float32
+    pageWrap*: bool
     values*: array[Field, string]
     active*: Field
     menu*: Menu
@@ -81,6 +94,9 @@ proc shortcut(event: InputEvent, field: Field): Command =
       return WordWrap
   if event.super or (event.control and not event.alt):
     case event.button
+    of KeyL:
+      if event.shift:
+        return ChooseLanguage
     of KeyN:
       return NewFile
     of KeyO:
@@ -98,6 +114,34 @@ proc shortcut(event: InputEvent, field: Field): Command =
     else:
       discard
 
+proc filterLanguages*(editor: Editor) =
+  ## Searches all labels and places suggested languages above the others.
+  let query = editor.values[Filter].toLowerAscii()
+  editor.picker.query = editor.values[Filter]
+  editor.picker.offset = 0
+  editor.picker.selected = 0
+  editor.picker.rows.setLen(0)
+  if "automatic".startsWith(query):
+    editor.picker.rows.add("")
+  if "off".startsWith(query):
+    editor.picker.rows.add(OffId)
+  editor.picker.rows.add(editor.syntax.choices(query))
+
+proc openPicker(editor: Editor) =
+  ## Captures the filter without changing the document or search selection.
+  editor.picker = Picker(previous: editor.active)
+  editor.active = Filter
+  editor.values[Filter] = ""
+  Filter.box.setText("")
+  Filter.box.undoStack.setLen(0)
+  Filter.box.redoStack.setLen(0)
+  editor.filterLanguages()
+
+proc closePicker(editor: Editor) =
+  ## Restores focus to the field used before the picker opened.
+  editor.active = editor.picker.previous
+  Filter.box.focused = false
+
 proc execute*(editor: Editor, command: Command, path = "")
   ## Runs a command with a resolved filename, leaving canceled dialogs alone.
 
@@ -108,18 +152,45 @@ proc handle(
   event: InputEvent
 ): bool =
   ## Preserves event order and defers file dialogs until after the frame.
-  state.limitHistory()
+  if field != Body:
+    state.limitHistory()
   let target = editor.active
   if target != field and event.kind in {TextInput, TextCommit}:
     # A shortcut and the first typed characters can share an input batch.
-    let text = if event.kind == TextInput: $event.rune else: event.text
+    let
+      text = if event.kind == TextInput: $event.rune else: event.text
+      selection = target.box.selection
     target.box.pasteText(normalizeLineEndings(text))
+    if target == Body:
+      editor.syntax.edited(target.box.runes, selection, target.box.cursor)
     editor.values[target] = target.box.getText()
     return true
   case event.kind
   of InputKind.KeyDown:
+    if target == Filter:
+      if event.button in {KeyEnter, NumpadEnter, KeyUp, KeyDown}:
+        editor.values[Filter] = Filter.box.getText()
+        if editor.picker.query != editor.values[Filter]:
+          editor.filterLanguages()
+      case event.button
+      of KeyEscape:
+        editor.command = Escape
+      of KeyEnter, NumpadEnter:
+        editor.command = ApplyLanguage
+      of KeyUp, KeyDown:
+        let delta = if event.button == KeyUp: -1 else: 1
+        editor.picker.selected = clamp(
+          editor.picker.selected + delta,
+          0,
+          max(0, editor.picker.rows.high)
+        )
+      else:
+        return field != Filter
+      return true
+    if target != field:
+      return true
     let command = shortcut(event, target)
-    if command in {Find, ShowReplace, Escape}:
+    if command in {Find, ShowReplace, Escape, ChooseLanguage}:
       editor.execute(command)
       return true
     if command != Idle:
@@ -136,6 +207,8 @@ proc handle(
     if event.button == NumpadEnter and field == Body:
       state.typeCharacter(Rune(10))
       return true
+  of NativeEdit:
+    return target != field
   of TextCommit:
     if '\r' in event.text:
       state.pasteText(normalizeLineEndings(event.text))
@@ -152,8 +225,8 @@ proc register(editor: Editor, field: Field) =
   textBoxStates[$field] = state
 
 proc newEditor*(): Editor =
-  ## Creates one blank document and its two single-line search fields.
-  result = Editor()
+  ## Creates a blank document with its search and language fields.
+  result = Editor(syntax: newSyntax())
   for field in Field:
     result.register(field)
 
@@ -174,6 +247,7 @@ proc reset(editor: Editor, doc: Document) =
   Body.box.setText(doc.text)
   Body.box.cursor = 0
   Body.box.selector = 0
+  editor.syntax.associate(doc.path, doc.text, Body.box.runes, true)
 
 proc search(editor: Editor, backwards = false) =
   ## Finds a literal match in either direction, wrapping once at the ends.
@@ -224,16 +298,22 @@ proc changeMatches(editor: Editor, all: bool) =
       state.undoSave()
       state.setText(text.replace(query, replacement), preserveSelection = true)
       state.selector = state.cursor
+      editor.syntax.restored(state.undoStack[^1][0], state.runes)
       editor.values[Body] = state.getText()
   else:
     if state.copyText() == query:
+      let selection = state.selection
       state.typeCharacters(replacement)
+      editor.syntax.edited(state.runes, selection, state.cursor)
       editor.values[Body] = state.getText()
     editor.search()
 
 proc edit(editor: Editor, command: Command) =
   ## Uses Silky's editing operations for the active field's menu commands.
-  let state = editor.active.box
+  let
+    state = editor.active.box
+    count = state.undoStack.len
+    selection = state.selection
   case command
   of Undo:
     state.undo()
@@ -254,6 +334,14 @@ proc edit(editor: Editor, command: Command) =
     state.selectAll()
   else:
     discard
+  if editor.active == Body and count != state.undoStack.len:
+    case command
+    of Undo:
+      editor.syntax.restored(state.redoStack[^1][0], state.runes)
+    of Redo:
+      editor.syntax.restored(state.undoStack[^1][0], state.runes)
+    else:
+      editor.syntax.edited(state.runes, selection, state.cursor)
   editor.values[editor.active] = state.getText()
   state.scrollToCursor()
   state.resetBlink()
@@ -274,6 +362,19 @@ proc execute*(editor: Editor, command: Command, path = "") =
   ## Guards pending changes before updating the editor or its file.
   let menu = editor.menu
   editor.menu = Closed
+  if editor.active == Filter:
+    if command == ApplyLanguage:
+      if editor.picker.rows.len == 0:
+        return
+      let id = editor.picker.rows[editor.picker.selected]
+      if id == OffId:
+        if editor.syntax.enabled:
+          editor.syntax.toggle(Body.box.runes)
+      else:
+        editor.syntax.choose(id, Body.box.runes)
+    editor.closePicker()
+    if command in {Escape, ApplyLanguage, ChooseLanguage}:
+      return
   if command == Escape:
     if menu == Closed:
       if editor.pending != Idle or editor.error.len > 0:
@@ -311,6 +412,7 @@ proc execute*(editor: Editor, command: Command, path = "") =
         if target.len == 0:
           return
         editor.doc.save(target, editor.values[Body])
+        editor.syntax.associate(target, editor.doc.text, Body.box.runes, false)
       editor.finish(pending)
     of Undo .. SelectAll:
       editor.edit(command)
@@ -330,7 +432,11 @@ proc execute*(editor: Editor, command: Command, path = "") =
       editor.changeMatches(command == ReplaceAll)
     of WordWrap:
       editor.wrap = not editor.wrap
-    of Idle, Escape:
+    of ChooseLanguage:
+      editor.openPicker()
+    of ToggleSyntax:
+      editor.syntax.toggle(Body.box.runes)
+    of Idle, Escape, ApplyLanguage:
       discard
   except EddyError as error:
     editor.error = error.msg

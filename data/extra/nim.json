@@ -1,0 +1,43 @@
+{
+  "name": "nim",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "HEXADECIMALMARK": "0x",
+    "NUMBERSUFFIX": "'",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "MULTILINEQUOTATIONMARK": "\"\"\"",
+    "MULTILINESTRINGCONSTANT": "NO",
+    "ESCAPECHAR": "\\",
+    "LINECOMMENT": "#",
+    "BLOCKCOMMENTON": "#[",
+    "BLOCKCOMMENTOFF": "]#",
+    "BLOCKCOMMENT2ON": "##[",
+    "BLOCKCOMMENT2OFF": "]##"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "addr", "and", "as", "asm", "bind", "block", "break", "case", "cast",
+      "concept", "const", "continue", "converter", "defer", "discard",
+      "distinct", "div", "do", "elif", "else", "end", "enum", "except",
+      "export", "finally", "for", "from", "func", "if", "import", "in",
+      "include", "interface", "is", "isnot", "iterator", "let", "macro",
+      "method", "mixin", "mod", "nil", "not", "notin", "object", "of", "or",
+      "out", "proc", "ptr", "raise", "ref", "return", "shl", "shr", "static",
+      "template", "try", "tuple", "type", "using", "var", "when", "while",
+      "with", "without", "xor", "yield"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "array", "auto", "bool", "byte", "char", "cstring", "float", "float32",
+      "float64", "int", "int8", "int16", "int32", "int64", "openArray",
+      "pointer", "range", "seq", "set", "sink", "string", "typed", "typedesc",
+      "uint", "uint8", "uint16", "uint32", "uint64", "untyped", "varargs",
+      "void"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "false", "true", "result", "defined", "doAssert", "echo", "high",
+      "len", "low", "new", "ord", "sizeof"
+    ]}
+  ]
+}
