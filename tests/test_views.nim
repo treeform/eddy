@@ -297,3 +297,17 @@ block:
   doAssert editor.syntax.active == "yaml"
   doAssert editor.values[Body] == before
   doAssert Body.box.copyText() == before
+
+  echo "Testing Save from the File menu and keyboard only"
+  let draft = directory / "notes.yaml"
+  editor.execute(SaveAs, draft)
+  window.typeText("enabled: true")
+  frame()
+  click(817, 20)
+  doAssert editor.dirty and readFile(draft) == before
+  click(65, 20)
+  click(100, 108)
+  doAssert not editor.dirty and readFile(draft) == "enabled: true"
+  window.typeText("\n")
+  press(KeyS, KeyLeftControl)
+  doAssert not editor.dirty and readFile(draft) == "enabled: true\n"
