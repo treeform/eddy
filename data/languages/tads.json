@@ -1,0 +1,57 @@
+{
+  "name": "tads",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "MULTILINESTRINGCONSTANT": "YES",
+    "DELIMITERS": "(){}[]<>+-*/%=\"'~!@#&$^&|\\?:;,.",
+    "KEYWORDPREFIX": "&",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "break", "continue", "do", "elif", "else", "exit", "exitobj", "for",
+      "from", "goto", "if", "import", "or", "pass", "reload", "return", "while",
+      "and", "adjective", "addword", "addweight", "addbulk", "adesc", "buffer",
+      "car", "cdr", "cvtnum", "cvtstr", "chr", "class", "delword", "execfile",
+      "endCommand", "find", "firstobj", "float", "function", "getattr",
+      "global", "input", "inputdialog", "inputevent", "inputkey", "intersect",
+      "isclass", "itemcnt", "incscore", "isThem", "isListed", "ldesc", "length",
+      "location", "listcont", "listfixedcontcont", "listcontcont", "map", "max",
+      "min", "morePrompt", "nextobj", "not", "noun", "notify", "outhide",
+      "objwords", "outcapture", "parserGetMe", "postAction", "print", "plural",
+      "quit", "rand", "restart", "restore", "rundaemons", "runfuses", "sdesc",
+      "self", "say", "setdaemon", "setfuse", "setit", "setscore", "setversion",
+      "scoreStatus", "scoreFormat", "timeDelay", "turncount", "thedesc", "undo",
+      "unnotify", "upper", "vars", "version", "yorn"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": []},
+    {"group": 2, "range": "GLOBAL", "words": []},
+    {"group": 3, "range": "GLOBAL", "words": []},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "nestedroom", "chairitem", "beditem", "thing", "item", "lightsource",
+      "hiddenItem", "hider", "underHider", "behindHider", "searchHider",
+      "fixeditem", "floatingItem", "distantItem", "readable", "fooditem",
+      "dialItem", "switchItem", "room", "darkroom", "Actor", "movableActor",
+      "follower", "basicMe", "decoration", "buttonitem", "clothingItem",
+      "obstacle", "doorway", "lockableDoorway", "vehicle", "surface",
+      "container", "qcontainer", "openable", "lockable", "keyedLockable",
+      "keyItem", "seethruItem", "transparentItem", "basicNumObj", "basicStrObj",
+      "deepverb", "Prep", "darkverb", "sysverb"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "RANGE1", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": [
+      "switch", "case"
+    ]}
+  ]
+}

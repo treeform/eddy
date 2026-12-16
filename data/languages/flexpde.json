@@ -1,0 +1,54 @@
+{
+  "name": "flexpde",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "(){}[]-+*/=\"'~!&|\\<>?:;#^,",
+    "HEXADECIMALMARK": "-",
+    "KEYWORDPREFIX": "#",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "!",
+    "BLOCKCOMMENTON": "{",
+    "BLOCKCOMMENTOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "ALIAS", "AND", "ANGLE", "ARC", "ARCCOS", "AS", "AT", "BY", "CDF",
+      "CENTER", "CONIC", "CONTOUR", "CROSS", "DEBUG", "DEGREES", "DELTAT",
+      "DIFF", "DIR", "DIRECTION", "DOT", "ELEVATION", "ELSE", "ENDTIME",
+      "EXCLUDE", "EXPINT", "EXPORT", "EXTRUSION", "FEATURE", "FILE", "FINISH",
+      "FIT", "FIXED", "FOR", "FROM", "GLOBALMAX", "GLOBALMIN", "GRID",
+      "HISTORY", "IF", "INITIAL", "INTEGRATE", "JACOBIAN", "LAMBDA", "LAYER",
+      "LAYERED", "LINE", "LIST", "LOAD", "MAGNITUDE", "MAX", "MIN", "MOD",
+      "NOT", "OFF", "ON", "PI", "POINT", "PRINT", "PRINTONLY", "RADIANS",
+      "RADIUS", "RANGE", "REGION", "REPORT", "RESOLVE", "SHEAR", "SIMPLEX",
+      "SPLINE", "STAGE", "STAGED", "STAGES", "START", "SUM", "SUMMARY",
+      "SURFACE", "TABLE", "TANGENTIAL", "TANH", "TECPLOT", "THEN", "TO",
+      "UPULSE", "URAMP", "USTEP", "VAL", "VALUE", "VALUES", "VECTOR",
+      "VIEWPOINT", "XCOMP", "XSHEAR", "YCOMP", "YSHEAR", "ZCOMP", "ZOOM",
+      "INTEGRAL", "BINTEGRAL", "LINE_INTEGRAL", "VOL_INTEGRAL", "AREA_INTEGRAL",
+      "TINTEGRAL", "TIME_INTEGRAL", "SINTEGRAL", "SURF_INTEGRAL", "CARTESIAN",
+      "CARTESIAN3", "XCYLINDER", "YCYLINDER", "DEL2", "DIV", "GRAD", "CURL",
+      "NATURAL", "NORMAL", "NEUMANN", "DNORMAL", "DTANGENTIAL"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "TITLE", "SELECT", "VARIABLES", "DEFINITIONS", "INITIAL", "VALUES",
+      "EQUATIONS", "CONSTRAINTS", "BOUNDARIES", "TIME", "MONITORS", "PLOTS",
+      "HISTORIES", "END", "ABS", "ARCCOS", "ARCSIN", "ARCTAN", "ATAN2", "BESSJ",
+      "BESSY", "COS", "COSH", "ERF", "ERFC", "EXP", "EXPINT", "EXPINT",
+      "GAMMAF", "GAMMAF", "LOG10", "LN", "SIN", "SINH", "SQRT", "TAN", "TANH"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": []},
+    {"group": 3, "range": "GLOBAL", "words": []},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

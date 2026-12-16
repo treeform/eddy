@@ -1,0 +1,48 @@
+{
+  "name": "asn1",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "{}<>,.()[]-:=\"';@|!^",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "--",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "SHADOWON": "[",
+    "SHADOWOFF": "]",
+    "HIGHLIGHTON": "(",
+    "HIGHLIGHTOFF": ")",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "ABSENT", "ENCODED", "INTEGER", "RELATIVE-OID", "ABSTRACT-SYNTAX", "END",
+      "INTERSECTION", "SEQUENCE", "ALL", "ENUMERATED", "ISO646String", "SET",
+      "APPLICATION", "EXCEPT", "MAX", "SIZE", "AUTOMATIC", "EXPLICIT", "MIN",
+      "STRING", "BEGIN", "EXPORTS", "MINUS-INFINITY", "SYNTAX", "BIT",
+      "EXTENSIBILITY", "NULL", "T61String", "BMPString", "EXTERNAL",
+      "NumericString", "TAGS", "BOOLEAN", "FALSE", "OBJECT", "TeletexString",
+      "BY", "FROM", "ObjectDescriptor", "TRUE", "CHARACTER", "GeneralizedTime",
+      "OCTET", "TYPE-IDENTIFIER", "CHOICE", "GeneralString", "OF", "UNION",
+      "CLASS", "GraphicString", "OPTIONAL", "UNIQUE", "COMPONENT", "IA5String",
+      "PATTERN", "UNIVERSAL", "COMPONENTS", "IDENTIFIER", "PDV",
+      "UniversalString", "CONSTRAINED", "IMPLICIT", "PLUS-INFINITY", "UTCTime",
+      "CONTAINING", "IMPLIED", "PRESENT", "UTF8String", "DEFAULT", "IMPORTS",
+      "PrintableString", "VideotexString", "DEFINITIONS", "INCLUDES", "PRIVATE",
+      "VisibleString", "EMBEDDED", "INSTANCE", "REAL", "WITH"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": []},
+    {"group": 2, "range": "GLOBAL", "words": []},
+    {"group": 3, "range": "GLOBAL", "words": []},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

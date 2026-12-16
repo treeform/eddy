@@ -1,0 +1,34 @@
+{
+  "name": "rwx",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "#",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "#"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": []},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "triangle", "quad", "polygon", "Triangle", "Quad", "Polygon"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "ModelBegin", "ModelEnd", "modelbegin", "modelend"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "Color", "Surface", "LightSampling", "Texture", "TextureModes",
+      "Texturemode", "TransformBegin", "TransformEnd", "Translate",
+      "protoinstance", "Tag", "color", "surface", "lightsampling", "texture",
+      "texturemodes", "texturemode", "transformbegin", "transformend",
+      "translate", "ProtoInstance", "tag"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "ClumpBegin", "ClumpEnd", "clumpbegin", "clumpend", "protobegin",
+      "protoend", "ProtoBegin", "ProtoEnd"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "vertex", "Vertex", "VertexExt", "vertext", "UV", "uv"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": []}
+  ]
+}

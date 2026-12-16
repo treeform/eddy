@@ -1,0 +1,35 @@
+{
+  "name": "lc2-asm",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": ",()#:\"-",
+    "HEXADECIMALMARK": "$ 0x x X",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "LINECOMMENT": ";",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "ADD", "AND", "BR", "BRn", "BRz", "BRp", "BRnz", "BRnp", "BRzp", "BRnzp",
+      "JSR", "JMP", "JSRR", "JMPR", "LD", "LDI", "LDR", "LEA", "NOT", "RET",
+      "RTI", "ST", "STI", "STR", "TRAP"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      ".", ".ORIG", ".FILL", ".STRINGZ", ".BLKW", ".END"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": []},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "R0", "R1", "R2", "R3", "R4", "R5", "R6", "R7", "r0", "r1", "r2", "r3",
+      "r4", "r5", "r6", "r7"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

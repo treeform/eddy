@@ -1,0 +1,103 @@
+{
+  "name": "rebol",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "~`!@#$%^&*()=\\{}[]:;\",/",
+    "KEYWORDPREFIX": "#",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "LINECOMMENT": ";",
+    "BLOCKCOMMENTON": "{",
+    "BLOCKCOMMENTOFF": "}",
+    "INDENTATIONON": " [",
+    "INDENTATIONOFF": "]",
+    "PAIRS1": "[]",
+    "PAIRS2": "()",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "all", "any", "attempt", "break", "catch", "compose", "disarm",
+      "dispatch", "do", "do-events", "does", "either", "else", "exit", "for",
+      "forall", "foreach", "forever", "forskip", "func", "function", "halt",
+      "has", "if", "launch", "loop", "next", "quit", "reduce", "remove-each",
+      "repeat", "return", "secure", "switch", "throw", "try", "until", "wait",
+      "while"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "REBOL", "abs", "absolute", "add", "alias", "alter", "and", "append",
+      "arccosine", "arcsine", "arctangent", "array", "ask", "back", "bind",
+      "browse", "build-tag", "change", "change-dir", "charset", "checksum",
+      "clean-path", "clear", "close", "complement", "component?", "compress",
+      "confirm", "connected?", "context", "copy", "cosine", "debase",
+      "decode-cgi", "decompress", "dehex", "delete", "detab", "difference",
+      "dir?", "dirize", "divide", "echo", "empty?", "enbase", "entab", "equal?",
+      "even?", "exclude", "exists?", "exp", "extract", "fifth", "find", "first",
+      "form", "found?", "fourth", "free", "get", "get-modes",
+      "greater-or-equal?", "greater?", "head", "head?", "help", "import-email",
+      "in", "index?", "info?", "input", "input?", "insert", "intersect", "join",
+      "last", "length?", "lesser-or-equal?", "lesser?", "list-dir",
+      "load-prefs", "load-thru", "log-10", "log-2", "log-e", "lowercase",
+      "make", "make-dir", "max", "maximum", "maximum-of", "min", "minimum",
+      "minimum-of", "modified?", "mold", "multiply", "negate", "negative?",
+      "not", "not-equal?", "now", "odd?", "offset?", "open", "or", "parse",
+      "parse-email-addrs", "parse-header", "parse-header-date", "parse-xml",
+      "pick", "poke", "positive?", "power", "prin", "print", "protect",
+      "protect-system", "query", "random", "read", "read-io", "read-net",
+      "read-thru", "recycle", "reform", "rejoin", "remainder", "remold",
+      "remove", "rename", "repend", "replace", "resend", "reverse", "same?",
+      "save", "script?", "second", "select", "send", "set", "set-modes",
+      "set-net", "sine", "sign?", "size?", "skip", "sort", "split-path",
+      "square-root", "strict-equal?", "strict-not-equal?", "subtract", "tail",
+      "tail?", "tangent", "third", "throw-on-error", "to-event", "to-none",
+      "trim", "union", "unique", "unprotect", "unset", "update", "upgrade",
+      "uppercase", "usage", "use", "value?", "what-dir", "write", "write-io",
+      "xor", "zero?"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "about", "comment", "dump-face", "dump-obj", "help", "license", "probe",
+      "source", "trace", "usage", "what"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "any-block?", "any-function?", "any-string?", "any-type?", "any-word?",
+      "as-pair", "binary?", "bitset?", "block?", "char?", "construct",
+      "datatype?", "date?", "decimal?", "email?", "error?", "event?", "file?",
+      "function?", "get-word?", "hash?", "image?", "integer?", "issue?",
+      "library?", "list?", "lit-path?", "lit-word?", "logic?", "money?",
+      "native?", "none?", "number?", "object?", "op?", "pair?", "paren?",
+      "path?", "port?", "refinement?", "routine?", "series?", "set-path?",
+      "set-word?", "string?", "struct?", "tag?", "time?", "to", "to-binary",
+      "to-bitset", "to-block", "to-char", "to-date", "to-decimal", "to-email",
+      "to-file", "to-get-word", "to-hash", "to-hex", "to-idate", "to-image",
+      "to-integer", "to-issue", "to-list", "to-lit-path", "to-lit-word",
+      "to-local-file", "to-logic", "to-money", "to-pair", "to-paren", "to-path",
+      "to-rebol-file", "to-refinement", "to-set-path", "to-set-word",
+      "to-string", "to-tag", "to-time", "to-tuple", "to-url", "to-word",
+      "tuple?", "type?", "unset?", "url?", "word?"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "alert", "as-pair", "brightness?", "caret-to-offset", "center-face",
+      "choose", "clear-fields", "do-events", "flash", "focus", "hide",
+      "hide-popup", "in-window?", "inform", "layout", "link?", "load-image",
+      "make-face", "offset-to-caret", "request", "request-color",
+      "request-date", "request-download", "request-file", "request-list",
+      "request-pass", "request-text", "show", "show-popup", "size-text",
+      "span?", "stylize", "unfocus", "unview", "view", "viewed?", "within?"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "across", "at", "backcolor", "below", "do", "guide", "indent", "offset",
+      "origin", "pad", "return", "style", "styles", "size", "space", "tabs",
+      "tab", "title", "h1", "h2", "h3", "h4", "h5", "banner", "vh1", "vh2",
+      "vh3", "text", "txt", "vtext", "tt", "code", "label", "field", "info",
+      "area", "sensor", "image", "box", "backdrop", "backtile", "icon", "led",
+      "anim", "button", "toggle", "rotary", "choice", "check", "radio", "arrow",
+      "progress", "slider", "panel", "list", "text-list", "key"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "true", "false", "none"
+    ]},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

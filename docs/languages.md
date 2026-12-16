@@ -1,0 +1,68 @@
+# Crimson Editor language files
+
+Eddy keeps one JSON file per language in [data/languages](../data/languages).
+The [index](../data/languages/index.json) lets an editor choose a language
+before loading its keywords.
+
+The definitions come from [Crimson Editor at 75d3567](https://github.com/igkang00/CrimsonEditor/tree/75d3567202d97e0fee3585a944c965e33623e2e8/runtime).
+The [original MIT license](../data/languages/LICENSE.txt) accompanies the data.
+
+## Regenerate
+
+Run these commands from the Eddy repository.
+
+```sh
+git clone https://github.com/igkang00/CrimsonEditor.git tmp/CrimsonEditor
+git -C tmp/CrimsonEditor checkout 75d3567202d97e0fee3585a944c965e33623e2e8
+nim r tools/gen_languages.nim tmp/CrimsonEditor
+nim r tests/tests.nim
+```
+
+The converter also accepts a runtime directory or a folder of matching
+`.spc` and `.key` files. Pass a second path to write to a different folder.
+It reads UTF-8 and falls back to Latin-1 for legacy files.
+
+## Format
+
+A small example shows how [Python](../data/languages/python.json) is stored.
+
+```json
+{
+  "name": "python",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "LINECOMMENT": "#",
+    "QUOTATIONMARK1": "\""
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": ["def", "if", "return"]}
+  ]
+}
+```
+
+- Rules come from `$NAME=value` at the start of a line. Names are uppercase.
+  The last nonempty value wins. Spaces, tabs, backslashes and additional
+  equals signs are literal. Omitted rules use Crimson defaults at highlight time.
+- Each `[KEYWORDS0:GLOBAL]` section keeps its group number, range and words.
+  Groups can repeat. Keep their order when building a lookup table. Only a
+  `#` in the first column starts a comment, so indented `#define` survives.
+  The optional `ignoreCase` and `noEmbolden` flags default to false.
+- Range names are preserved verbatim in uppercase. Crimson treats keyword
+  ranges other than `RANGE1` and `RANGE2` as global.
+- The index lists all languages, including ones with no links. Try a lowercase
+  extension without its dot first. Then check the first line and path for
+  case-insensitive substrings, in order. The upstream `firstline.gui4cli`
+  references missing `G4C` files. Eddy maps that pattern to `gui4cli`.
+
+## Read a definition
+
+```nim
+import std/tables, eddy
+
+let
+  index = loadLanguageIndex("data/languages/index.json")
+  name = index.extensions["py"]
+  language = loadLanguage("data/languages/" & name & ".json")
+
+doAssert language.rules["LINECOMMENT"] == "#"
+```

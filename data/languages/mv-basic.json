@@ -1,0 +1,67 @@
+{
+  "name": "mv-basic",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "+-*/()[]{}|^&<>%~:,\"'",
+    "KEYWORDPREFIX": "%:",
+    "SPECIALVARIABLECHARS": "~",
+    "HEXADECIMALMARK": "0x",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "*",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "abort", "aux", "begin", "break", "call", "capturing", "case", "casing",
+      "chain", "chain", "chap", "clear", "$cleardata", "clearfile",
+      "clearselect", "close", "com", "commit", "common", "compare", "convert",
+      "crt", "data", "del", "delete", "dim", "dimension", "do", "echo", "else",
+      "end", "enter", "equ", "equate", "error", "execute", "file", "filelock",
+      "fileunlock", "footing", "for", "get", "gosub", "goto", "heading", "hush",
+      "if", "ifr", "in", "include", "$include", "input", "inputclear",
+      "inputerr", "inputnull", "inputparity", "inputtrap", "ins", "insert",
+      "$insert", "key", "let", "locate", "lock", "loop", "mat", "matbuild",
+      "matparse", "matread", "matreadu", "matwrite", "matwriteu", "next",
+      "null", "on", "open", "$options", "out", "page", "perform", "precision",
+      "print", "printchar", "printer", "procread", "procwrite", "prompt",
+      "read", "readnext", "readt", "readtl", "readtx", "readu", "readv",
+      "readvu", "release", "rem", "remove", "repeat", "replace", "return",
+      "rewind", "rollback", "root", "rqm", "select", "send", "sleep", "spoolq",
+      "stop", "subroutine", "ta", "tcl", "tclread", "then", "transaction",
+      "unlock", "until", "weof", "while", "write", "writet", "writeu", "writev",
+      "writevu"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "abs", "access", "alpha", "ASCII", "assigned", "change", "char", "col1",
+      "col2", "convert", "cos", "count", "date", "dcount", "delete", "dquote",
+      "dtx", "ebcdic", "ereplace", "error", "exchange", "exp", "extract",
+      "field", "fmt", "fold", "iconv", "index", "inmat", "insert", "int", "len",
+      "ln", "maximum", "minimum", "mod", "not", "num", "occurs", "oconv", "pwr",
+      "rem", "replace", "rnd", "scan", "sentence", "seq", "sin", "sort",
+      "soundex", "space", "spooler", "sqrt", "squote", "status", "str", "sum",
+      "summation", "swap", "system", "tan", "time", "timedate", "trim", "trimb",
+      "trimf", "xtd"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "%accept", "%alarm", "%bind", "%chdir", "%chmod", "%chown", "%close",
+      "%connect", "%creat", "%dup", "%fclose", "%fdopen", "%fgetc", "%fgets",
+      "%fopen", "%fprintf", "%fputc", "%fputs", "%free", "%freopen", "%fsize",
+      "%getenv", "%gethostid", "%getpgrp", "%getpid", "%getppid", "%ioctl",
+      "%kill", "%listen", "%lseek", "%malloc", "%memccpy", "%memcpy",
+      "%memxcpy", "%open", "%open", "%pause", "%pclose", "%pgetpid", "%popen",
+      "%putenv", "%rdhex", "%read", "%semctl", "%semget", "%semop", "%setflush",
+      "%shmat", "%shmdt", "%shmget", "%socket", "%ttyname", "%unlink", "%wait",
+      "%whex", "%write"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": []},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

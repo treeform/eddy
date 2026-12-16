@@ -1,0 +1,47 @@
+{
+  "name": "haskell",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~@#()[];\"'`,?",
+    "KEYWORDPREFIX": "#",
+    "HEXADECIMALMARK": "0x",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "LINECOMMENT": "--",
+    "PAIRS1": "()",
+    "PAIRS2": "[]"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "as", "case", "class", "data", "default", "deriving", "do", "else",
+      "hiding", "if", "import", "in", "infix", "infixl", "infixr", "instance",
+      "let", "module", "newtype", "of", "primitive", "qualified", "then",
+      "type", "where"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "otherwise", "True", "False", "GT", "LT", "EQ", "Nothing", "Just", "Left",
+      "Right"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      ".", "!!", "^^", "^", "**", "`", "quot", "rem", "div", "mod", ":%", "%",
+      "==", "/=", "<", "<=", ">=", ">", "elem", "notElem", "&&", "||", ">>",
+      ">>=", "=<<", "$!", "$", "seq", "..", ":", "::", "=", "\\", "|", "<-",
+      "->", "@", "~", "=>", "+", "++", "-", "*", "/", "and", "not", "or", "!",
+      "compare", "min", "max"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "Real", "Integral", "Rational", "Fractional", "Floating", "RealFrac",
+      "RealFloat", "Monad", "Functor", "Enum", "Bool", "Char", "String", "Int",
+      "Integer", "Float", "Double", "IO", "Ix", "Read", "Show", "Eq", "Num",
+      "Ord", "Ordering", "Maybe", "Either", "Bounded", "ReadS", "ShowS", "Addr",
+      "Word", "ForeignObj", "StablePtr", "Obj", "IOResult", "IOFinished",
+      "HugsException", "IOError", "IOErrorKind", "FilePath"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

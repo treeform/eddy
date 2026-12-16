@@ -1,0 +1,68 @@
+{
+  "name": "xsd",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "KEYWORDPREFIX": "&",
+    "HEXADECIMALMARK": "#",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "QUOTATIONMARKRANGE": "RANGE2",
+    "BLOCKCOMMENTON": "<!--",
+    "BLOCKCOMMENTOFF": "-->",
+    "RANGE2BEG": "<",
+    "RANGE2END": ">",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}",
+    "HIGHLIGHTON": "<?",
+    "HIGHLIGHTOFF": "?>"
+  },
+  "keywords": [
+    {"group": 0, "range": "RANGE1", "words": [
+      "?xml", "?xml-stylesheet", "version", "encoding", "standalone",
+      "!DOCTYPE", "!ENTITY", "!ELEMENT", "!ATTLIST", "!NOTATION", "!", "?", "@",
+      "$", "<", "/", ">"
+    ]},
+    {"group": 1, "range": "RANGE2", "words": [
+      "schema", "import", "include"
+    ]},
+    {"group": 2, "range": "RANGE2", "words": [
+      "namespace", "targetNamespace", "elementFormDefault",
+      "attributeFormDefault", "schemaLocation", "xmlns"
+    ]},
+    {"group": 3, "range": "RANGE2", "words": [
+      "element", "complexType", "complexContent", "attribute", "simpleContent",
+      "group", "extension", "unique", "key", "keyref", "selector", "field",
+      "any", "anyAttribute", "attribute", "attributeGroup", "redefine",
+      "notation"
+    ]},
+    {"group": 4, "range": "RANGE2", "words": [
+      "name", "id", "ref", "type", "minOccurs", "maxOccurs", "nillable",
+      "substitutionGroup", "abstract", "final", "block", "default", "fixed",
+      "form", "use", "xpath", "public", "system", "source", "base"
+    ]},
+    {"group": 5, "range": "RANGE2", "words": [
+      "simpleType", "restriction", "list", "union", "enumeration", "pattern"
+    ]},
+    {"group": 6, "range": "RANGE2", "words": [
+      "value", "minLength", "maxLength", "maxExclusive", "minExclusive",
+      "maxInclusive", "minInclusive", "totalDigits", "fractionDigits", "length",
+      "whiteSpace"
+    ]},
+    {"group": 7, "range": "RANGE2", "words": [
+      "choice", "all", "sequence"
+    ]},
+    {"group": 8, "range": "GLOBAL", "words": [
+      "&aacute", "&agrave", "&acirc", "&amp", "&atilde", "&aring", "&auml",
+      "&aelig", "&ccedil", "&copy", "&eacute", "&egrave", "&ecirc", "&euml",
+      "&iacute", "&igrave", "&icirc", "&iuml", "&eth", "&gt", "&lt", "&nbsp",
+      "&ntilde", "&oacute", "&ograve", "&ocirc", "&otilde", "&ouml", "&oslash",
+      "&quot", "&reg", "&szlig", "&uacute", "&ugrave", "&ucirc", "&uuml",
+      "&yacute", "&thorn", "&trade", "&yuml"
+    ]},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

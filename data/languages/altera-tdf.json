@@ -1,0 +1,63 @@
+{
+  "name": "altera-tdf",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "&'()*+,-./:;<=>|[]",
+    "KEYWORDPREFIX": ".",
+    "VARIABLEPREFIX": "?",
+    "ESCAPECHAR": "\\",
+    "HEXADECIMALMARK": "16#",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "--",
+    "LINECOMMENT2": "%",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "INDENTATIONON": "begin",
+    "INDENTATIONOFF": "end"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "and", "assert", "bdir", "begin", "bits", "buried", "case", "clique",
+      "connected_pins", "constant", "defaults", "define", "design", "device",
+      "div", "else", "elsif", "end", "for", "function", "generate", "gnd",
+      "help_id", "if", "include", "input", "is", "log2", "machine", "mod",
+      "nand", "node", "nor", "not", "of", "options", "or", "others", "output",
+      "parameters", "report", "returns", "segments", "severity", "states",
+      "subdesign", "table", "then", "title", "to", "tri_state_node", "variable",
+      "vcc", "when", "with", "xnor", "xor"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": []},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "carry", "cascade", "ceil", "dff", "dffe", "exp", "floor", "global",
+      "jkff", "jkffe", "latch", "lcell", "mcell", "memory", "opndrn", "soft",
+      "srff", "srffe", "tff", "tffe", "tri", "wire", "x", ".clk", ".clrn", ".d",
+      ".ena", ".in", ".j", ".k", ".oe", ".out", ".prn", ".q", ".r", ".reset",
+      ".s", ".t"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "LPM", "LPM_COMPONENTS", "LPM_CONSTANT", "LPM_INV", "LPM_AND", "LPM_OR",
+      "LPM_XOR", "LPM_BUSTRI", "LPM_MUX", "LPM_DECODE", "LPM_CLSHIFT",
+      "LPM_ADD_SUB", "LPM_COMPARE", "LPM_MULT", "LPM_DIVIDE", "LPM_ABS",
+      "LPM_COUNTER", "LPM_LATCH", "LPM_FF", "LPM_SHIFTREG", "LPM_RAM_DQ",
+      "LPM_RAM_DP", "LPM_RAM_IO", "LPM_ROM", "LPM_FIFO", "LPM_FIFO_DC",
+      "LPM_TTABLE", "LPM_FSM", "LPM_INPAD", "LPM_OUTPAD", "LPM_BIPAD",
+      "LPM_ADDRESS_CONTROL", "LPM_AVALUE", "LPM_CVALUE", "LPM_DECODES",
+      "LPM_DIRECTION", "LPM_DIRECTION", "LPM_DREPRESENTATION", "LPM_FFTYPE",
+      "LPM_FILE", "LPM_HINT", "LPM_INDATA", "LPM_MODULUS",
+      "LPM_NREPRESENTATION", "LPM_NUMWORDS", "LPM_OUTDATA", "LPM_PIPELINE",
+      "LPM_PVALUE", "LPM_RDADDRESS_CONTROL", "LPM_REPRESENTATION",
+      "LPM_SHIFTTYPE", "LPM_SHOWAHEAD", "LPM_SIZE", "LPM_STRENGTH",
+      "LPM_SVALUE", "LPM_TRUTHTYPE", "LPM_TYPE", "LPM_WIDTH", "LPM_WIDTHA",
+      "LPM_WIDTHAD", "LPM_WIDTHB", "LPM_WIDTHD", "LPM_WIDTHDIST", "LPM_WIDTHIN",
+      "LPM_WIDTHN", "LPM_WIDTHOUT", "LPM_WIDTHP", "LPM_WIDTHS", "LPM_WIDTHS",
+      "LPM_WIDTHU", "LPM_WRADDRESS_CONTROL"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

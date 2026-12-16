@@ -1,0 +1,59 @@
+{
+  "name": "dataflex",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "<>~=+-*/#&()[];{}.!,",
+    "HEXADECIMALMARK": "$",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "'",
+    "QUOTATIONMARK2": "\"",
+    "LINECOMMENT": "//",
+    "PAIRS1": "()",
+    "PAIRS2": "[]"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "BEGIN", "END", "FOR", "LOOP", "WHILE", "IF", "ELSE", "PROCEDURE",
+      "END_PROCEDURE", "FUNCTION", "END_FUNCTION", "OBJECT", "END_OBJECT",
+      "CLASS", "END_CLASS", "FOR_ALL", "END_FOR_ALL", "ITEM_LIST",
+      "END_ITEM_LIST", "BEGIN_ROW", "END_ROW", "BEGIN_CONSTRAINTS",
+      "END_CONSTRAINTS", "CONSTRAIN", "ENTRY_ITEM", "ON_ITEM", "SAVE",
+      "SAVERECORD", "INKEY", "GETDSKINFO", "DIRECT_OUTPUT", "CLOSE_OUTPUT",
+      "CHANNEL", "WRITE", "WRITELN", "FILELIST", "DELEGATE", "REPLACE",
+      "REGISTER_OBJECT", "SET_DEFAULT_MAP_MODE", "GET_DEFAULT_MAP_MODE"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "LOCK", "UNLOCK", "REREAD", "PROCEDURE_RETURN", "FUNCTION_RETURN", "SEND",
+      "CHAIN", "WAIT", "RUNPROGRAM", "IS", "AN", "A", "TO", "INTEGER", "LOCAL",
+      "STRING", "NUMBER", "DATE", "SET", "GET", "ITEM", "RETURNS", "FORWARD",
+      "NOT", "STATUS", "MOVE", "CLEAR", "FIND", "EQ", "BY", "NE", "GT", "LT",
+      "GE", "LE", "OPEN", "UI_ACCEPT", "START_UI", "POPUP", "INDEX",
+      "MAIN_FILE", "USING", "IN", "EXTERNAL_FUNCTION", "DWORD", "SHORT",
+      "HANDLE", "CHAR", "TYPE", "END_TYPE", "FIELD", "PUT", "GETBUFF",
+      "FILLTYPE", "GET_ATTRIBUTE", "SET_ATTRIBUTE", "REGISTER_PROCEDURE",
+      "REGISTER_FUNCTION"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "USE", "ERROR", "INCLUDE", "INHERIT_SCREEN", "NAME_OBJECT", "CREATE_MENU",
+      "END_MENU", "ON_KEY", "PRIVATE", "PUBLIC", "UPDATING", "TRUE", "FALSE",
+      "ABSOLUTE", "RELATIVE", "RING", "ACTION_BAR", "NO_IMAGE", "OF", "COMMAND",
+      "ENDCOMMAND", "IFDEF", "ENDIF", "CURRENT_OBJECT", "DESKTOP", "PROPERTY",
+      "MEMORY", "REPEAT", "UNTIL", "INCREMENT", "AND", "OR", "BROADCAST", "LOW",
+      "HI"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "CAPSLOCK", "AUTOFIND", "FINDREQ", "CHECK", "NOPUT", "DISPLAYONLY",
+      "IPROMPT", "IVALIDATE", "IEXIT", "IENTRY", "IZOOM", "AUTOBACK",
+      "AUTORETURN", "AUTOCLEAR", "REQUIRED", "SKIPFOUND", "RETAIN", "DECREMENT",
+      "RELATE", "ATTACH", "APPEND", "BEGIN_PULL_DOWN", "END_PULL_DOWN", "FROM",
+      "DIRECT_INPUT", "CLOSE", "CLOSE_INPUT", "SHOWLN", "READLN", "ABORT",
+      "PASSING"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "rsi-idl",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": ",(){}[]-+*%/=\"'~!&|\\<>?:#",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "ESCAPECHAR": "\\",
+    "LINECOMMENT": ";",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "COMMON", "FUNCTION", "PRO", "RETURN", "END", "DO", "BEGIN", "THEN", "OF",
+      "UNTIL", "BREAK", "STOP", "CONTINUE", "GOTO", "IF", "ENDIF", "ELSE",
+      "ENDELSE", "FOR", "ENDFOR", "WHILE", "ENDWHILE", "CASE", "ENDCASE",
+      "SWITCH", "ENDSWITCH", "REPEAT", "ENDREP", "ON_IOERROR"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "HELP", "TEMPORARY", "SYSTIME", "BYTE", "FIX", "UINT", "LONG", "ULONG",
+      "LONG64", "ULONG64", "FLOAT", "DOUBLE", "COMPLEX", "DCOMPLEX", "STRING",
+      "BYTARR", "INTARR", "UINTARR", "LONARR", "ULONARR", "LON64ARR",
+      "ULON64ARR", "FLTARR", "DBLARR", "COMPLEXARR", "DCOMPLEXARR", "STRARR",
+      "BINDGEN", "INDGEN", "UINDGEN", "LINDGEN", "ULINDGEN", "L64INDGEN",
+      "UL64INDGEN", "FINDGEN", "DINDGEN", "CINDGEN", "DCINDGEN", "SINDGEN",
+      "DIST", "N_ELEMENTS", "SIZE", "MIN", "MAX", "MEAN", "VARIANCE", "STDDEV",
+      "MOMENT", "TOTAL", "WHERE", "REFORM", "REVERSE", "ROTATE", "TRANSPOSE",
+      "SHIFT", "SORT", "UNIQ", "REBIN", "CONGRID", "INTERPOLATE",
+      "CREATE_STRUCT", "REPLICATE", "N_TAGS", "TAG_NAMES", "PTR_NEW", "PTRARR",
+      "PTR_FREE", "PTR_VALID", "N_PARAMS", "ARG_PRESENT", "MESSAGE",
+      "KEYWORD_SET", "PRINT", "READ", "READS", "#", "STRING", "OPENR", "OPENW",
+      "OPENU", "FINDFILE", "DIALOG_PICKFILE", "FSTAT", "EOF", "CLOSE",
+      "FREE_LUN", "READF", "PRINTF", "READU", "POINT_LUN", "WRITEU", "ASSOC",
+      "SAVE", "RESTORE", "QUERY_DICOM", "READ_DICOM", "WINDOW", "WSET",
+      "WDELETE", "WSHOW", "ERASE", "TVLCT", "LOADCT", "XLOADCT", "XPALETTE",
+      "PLOT", "OPLOT", "PLOTS", "AXIS", "CONTOUR", "SURFACE", "SHADE_SURF",
+      "TV", "TVSCL", "BYTSCL", "HIST_EQUAL", "TVRD"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "AND", "OR", "XOR", "NOT", "EQ", "NE", "GE", "GT", "LE", "LT", "MOD"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": []},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

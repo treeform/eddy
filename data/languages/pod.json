@@ -1,0 +1,30 @@
+{
+  "name": "pod",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "<>\t",
+    "LINECOMMENT": "\t",
+    "LINECOMMENTONFIRSTPOSITION": "\t",
+    "PAIRS1": "<>"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "=head1", "=head2", "=head3", "=head4"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "=pod", "=cut"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "E", "C", "L", "I", "B", "U"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "=item", "=over"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

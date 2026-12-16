@@ -1,0 +1,89 @@
+{
+  "name": "jbase",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": ",(){}[]-+*%/=\"'~!&|\\<>?:;#",
+    "QUOTATIONMARK1": "'",
+    "QUOTATIONMARK2": "\"",
+    "LINECOMMENT1ONFIRSTPOSITION": "!",
+    "LINECOMMENT2ONFIRSTPOSITION": "*",
+    "LINECOMMENT": ";*",
+    "PAIRS1": "()",
+    "PAIRS2": "[]"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "ABS", "ACOS", "ADDS", "ALPHA", "ANDS", "APPEND", "APPENDING", "ARG",
+      "ASCII", "ASIN", "ASSIGNED", "AT", "ATAN", "ATKEY", "ATVAR", "BEFORE",
+      "BFUNC", "BITAND", "BITCHANGE", "BITCHECK", "BITLOAD", "BITNOT", "BITOR",
+      "BITRESET", "BITSET", "BITXOR", "BLOB", "BY", "CAPTURING", "CATS", "CE",
+      "CFUNC", "CHAIN", "CHANGE", "CHAR", "CHARS", "CHDIR", "CHECKSUM", "CLEAR",
+      "CLEARCOMMON", "COL1", "COL2", "COLLECTDATA", "COMPARE", "CONVERT", "COS",
+      "COUNT", "CRC", "CTYPE", "DATA", "DATE", "DCOUNT", "DE", "DECLARE",
+      "DECRYPT", "DEFB", "DEFC", "DEFCPP", "DEFFUN", "DEL", "DICT", "DIR",
+      "DIVS", "DOWNCASE", "DQUOTE", "DTX", "EBCDIC", "ECHO", "EDYN", "ENCRYPT",
+      "ENTER", "ENVFUNC", "EOL", "ERROR", "ERRTEXT", "EXISTING", "EXP",
+      "EXTRACT", "FADD", "FCMP", "FDIV", "FFIX", "FFLT", "FIELD", "FIELDS",
+      "FILELOCK", "FIND", "FINDSTR", "FLOAT", "FMT", "FMUL", "FOLD", "FOOTING",
+      "FORMLIST", "FROM", "FSUB", "FUNCTION", "GES", "GET", "GETCWD", "GETENV",
+      "GETLIST", "GETX", "GROUP", "GROUPSTORE", "HEADING", "ICONV", "IN",
+      "INDEX", "INDICES", "INMAT", "INS", "INSERT", "INT", "IOCTL", "ITYPE",
+      "KEY", "LE", "LEN", "LN", "LOCATE", "LOCK", "LOCKED", "LOC_SDYN",
+      "LOWCASE", "LOWER", "LP", "MATCHES", "MATCHFIELD", "MAXIMUM", "ME",
+      "MINIMUM", "MM", "MOD", "MSG", "MSLEEP", "MULS", "NEG", "NEGS", "NULL",
+      "NUM", "OBJEXCALLBACK", "OCONV", "OFF", "ON", "ORS", "OUT", "PAGE",
+      "PASSDATA", "PASSLIST", "PAUSE", "PE", "PERROR", "POSCUR", "PP",
+      "PRECISION", "PRINTER", "PRINTERR", "PROCREAD", "PROCWRITE", "PROGRAM",
+      "PROMPT", "PUTENV", "PWR", "QUOTE", "RAISE", "REGEXP", "RELEASE", "REM",
+      "REMOVE", "REPEAT", "REPLACE", "RETURN", "REUSE", "REWIND", "RND",
+      "RTNDATA", "RTNLIST", "SADD", "SCMP", "SDIV", "SDYN", "SECTION", "SELECT",
+      "SELECTE", "SELECTINDEX", "SELECTINFO", "SEND", "SENDX", "SENTENCE",
+      "SEQ", "SETTING", "SIN", "SLEEP", "SMUL", "SORT", "SOUNDEX", "SPACE",
+      "SPLICE", "SPOOLER", "SQL", "SQRT", "SQUOTE", "SSUB", "STATIC", "STATUS",
+      "STEP", "STR", "STRING", "SUBS", "SUBSTRINGS", "SUM", "SUMMATION", "SWAP",
+      "SYNC", "SYSTEM", "TA", "TABLE", "TAN", "TE", "TIME", "TIMEDATE", "TO",
+      "TRANS", "TRANSABORT", "TRANSEND", "TRANSQUERY", "TRANSTART", "TRIM",
+      "TRIMB", "TRIMF", "UNASSIGNED", "UNFILTERED", "UNLOCK", "UPCASE", "USING",
+      "VAR", "VARCHAR", "WAITING", "WAKE", "WEOF", "WEOFSEQ", "WHILE", "WITH",
+      "XLATE", "XTD"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "BEGIN", "CASE", "DO", "EXEC", "EXECUTE", "FOR", "LOOP", "NEXT",
+      "PERFORM", "UNTIL"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "INPUT", "INPUTCLEAR", "INPUTERR", "INPUTNULL", "INPUTTRAP"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "ABORT", "BREAK", "CONTINUE", "END", "EXIT", "STOP"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "AND", "ELSE", "EQ", "GE", "GT", "IF", "LT", "NE", "NOT", "OR", "THEN"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "CLEARFILE", "CLEARDATA", "CLEARSELECT", "CLOSE", "CLOSESEQ", "DELETE",
+      "DELETELIST", "DELETESEQ", "MATPARSE", "MATREAD", "MATREADU", "MATVAR",
+      "MATWRITE", "MATWRITEU", "OPEN", "OPENDEV", "OPENINDEX", "OPENPATH",
+      "OPENSEQ", "OPENSER", "READ", "READLIST", "READNEXT", "READONLY",
+      "READPREV", "READSEQ", "READT", "READTX", "READU", "READV", "READVU",
+      "READX", "READXU", "RECORDLOCKE", "RECORDLOCKU", "WRITE", "WRITEBLK",
+      "WRITELIST", "WRITEP", "WRITEPU", "WRITESEQ", "WRITESEQF", "WRITET",
+      "WRITETX", "WRITEU", "WRITEV", "WRITEVU", "WRITEX", "WRITEXU"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "SUBR", "SUBROUTINE"
+    ]},
+    {"group": 7, "range": "GLOBAL", "words": [
+      "DEBUG"
+    ]},
+    {"group": 8, "range": "GLOBAL", "words": [
+      "CRT", "DISPLAY", "PRINT"
+    ]},
+    {"group": 9, "range": "GLOBAL", "words": [
+      "COMMON", "DIM", "EQU", "EQUATE", "MAT", "MATBUILD"
+    ]},
+    {"group": 0, "range": "GLOBAL", "words": [
+      "CALL", "CALLC", "CALLJ", "GO", "GOSUB", "GOTO", "ONGOSUB", "ONGOTO"
+    ]}
+  ]
+}

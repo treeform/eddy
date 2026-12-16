@@ -1,0 +1,19 @@
+{
+  "name": "cedt-project",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARKRANGE": "RANGE2",
+    "RANGE2BEG": "<",
+    "RANGE2END": ">"
+  },
+  "keywords": [
+    {"group": 5, "range": "RANGE2", "words": [
+      "project", "category", "localfile", "remotefile", "workspace"
+    ]},
+    {"group": 6, "range": "RANGE2", "words": [
+      "version", "name", "account", "path", "filesize", "linenum"
+    ]}
+  ]
+}

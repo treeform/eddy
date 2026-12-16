@@ -1,0 +1,20 @@
+{
+  "name": "keywords",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "~`@#$%^*()+=|\\{}[]:;\"',.<>/?",
+    "LINECOMMENTONFIRSTPOSITION": "#",
+    "RANGE1BEG": "[",
+    "RANGE1END": "]"
+  },
+  "keywords": [
+    {"group": 0, "range": "RANGE1", "words": [
+      "-COMMENT-", "KEYWORDS0", "KEYWORDS1", "KEYWORDS2", "KEYWORDS3",
+      "KEYWORDS4", "KEYWORDS5", "KEYWORDS6", "KEYWORDS7", "KEYWORDS8",
+      "KEYWORDS9"
+    ]},
+    {"group": 1, "range": "RANGE1", "words": [
+      "GLOBAL", "RANGE1", "RANGE2", "!RNGE1", "!R1&R2"
+    ]}
+  ]
+}

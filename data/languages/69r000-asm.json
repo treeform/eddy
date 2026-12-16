@@ -1,0 +1,44 @@
+{
+  "name": "69r000-asm",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "+-*!,()%~\":^=';<>",
+    "KEYWORDPREFIX": "%",
+    "VARIABLEPREFIX": "%",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": ";",
+    "LINECOMMENT2": "%;;",
+    "PAIRS1": "()"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "%if", "%not", "%else", "%endif", "%include", "%macro", "%endmacro",
+      "%endm", "%error", "%local", "%set", "%concat"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "equate", "equ", "org", "extern", "pub", "public", "section", "end", "db",
+      "dw", "ds", "dup", "code", "mod", "module", "proc", "procedure", "data",
+      "label", "START_CHK", "START_CHKSUM", "STOP_CHK", "STOP_CHKSUM"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "R0", "R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11",
+      "R12", "R13", "R14", "R15", "R16", "R17", "R18", "R19", "XR0", "XR2",
+      "XR4", "XR6", "XR8", "XR10", "XR12", "XR14", "XR16", "XR18"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "X", "C", "NC", "V", "NV", "LT", "EQ", "GT", "LE", "GE", "NE", "NCV",
+      "VC", "CLT", "CEQ", "CGT", "CLE", "CGE", "CNE", "VLT", "VEQ", "VGT",
+      "VLE", "VGE", "VNE", "VCLT", "VCEQ", "VCGT", "VCLE", "VCGE", "VCNE", "J",
+      "ACC", "CCOFF", "CCON", "DSBL", "ENBL", "FT", "IC", "IR", "ICS", "IRL",
+      "IRS", "IRD", "MK", "PIPE", "PI", "RCVR", "RFT", "RPI", "STATUS", "SP",
+      "SW", "TB", "TA", "TAH", "TBH", "TAS", "TBS", "TXMT"
+    ]},
+    {"group": 9, "range": "GLOBAL", "words": [
+      "AB", "ADD", "ADDC", "ADDU", "AND", "BR", "BRK", "BREAK", "CALL", "CMP",
+      "DIVS", "INR", "JC", "LR", "LRI", "MOV", "MOVB", "MOVC", "MULS", "NOP",
+      "NOT", "OR", "OTR", "POP", "PUSH", "RBR", "SAR", "SB", "SBR", "SCR",
+      "SLR", "STR", "STRI", "SUB", "SUBB", "SWAB", "TBR", "XOR"
+    ]}
+  ]
+}

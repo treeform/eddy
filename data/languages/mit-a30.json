@@ -1,0 +1,60 @@
+{
+  "name": "mit-a30",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',<>/?",
+    "KEYWORDPREFIX": "#%",
+    "HEXADECIMALMARK": "H",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": ";",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "#define", "#elif", "#else", "#endif", "#error", "#if", "#ifdef",
+      "#ifndef", "#include", "#line", "#pragma", "#printf", "#undef", "defined"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": []},
+    {"group": 2, "range": "GLOBAL", "words": [
+      ".globl", ".global", ".text", ".data", ".byte", ".word", ".hword",
+      ".short", ".int", ".long", ".align", ".balign", ".p2align", ".rept",
+      ".irp", ".irpc", ".endr", ".ascii", ".asciz", ".set", ".space", ".skip",
+      ".comm", ".lcomm", ".file", ".even", ".code16", ".code32", ".def",
+      ".endef", ".if", ".ifdef", ".ifndef", ".ifnotdef", ".else", ".endif",
+      ".fill", ".float", ".single", ".double", ".quad", ".include", ".string",
+      ".EQU", ".BLKB", ".SECTION", ".ORG", ".END"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": []},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "ABS.B", "ABS.W", "ADC.B", "ADC.W", "ADCF.B", "ADCF.W", "ADD.B", "ADD.W",
+      "ADJNZ.W", "AND.B", "AND.B:G", "AND.B:S", "BAND", "BCLR", "BMN", "BMZ",
+      "BNAND", "BNOR", "BNOT", "BNTST", "BNXOR", "BOR", "BRK", "BSET", "BTST",
+      "BTSTC", "BTSTS", "BXOR", "CMP.B", "CMP.B:S", "CMP.B:G", "CMP.W",
+      "DADC.B", "DADC.W", "DADD.B", "DADD.W", "DEC.W", "DEC.B", "DIV.B",
+      "DIV.W", "DIVU.B", "DIVU.W", "DIVX.B", "DIVX.W", "DSBB.B", "DSBB.W",
+      "DSUB.B", "DSUB.W", "ENTER", "EXITD", "EXTS.B", "EXTS.W", "FCLR", "FSET",
+      "INC.W", "INC.B", "INT", "INTO", "JEQ", "JNE", "JMP", "JMPI.A", "JMPI.W",
+      "JMPS", "JSR.W", "JSR.A", "JSRI.A", "JSRI.W", "JSRS", "JNZ", "JSR", "LDC",
+      "LDCTX", "LDE.W", "LDE.B", "LDINTB", "LDIPL", "MOV.B:S", "MOV.W", "MOVA",
+      "MOVHH", "MOVHL", "MUL.B", "MUL.W", "MULU.B", "MULU.W", "MOV.B", "NEG.B",
+      "NEG.W", "NOP", "NOT.B", "NOT.W", "OR.B", "OR.B:G", "OR.B:S", "POP.B",
+      "POP.W", "POPC", "POPM", "PUSH.B", "PUSH.W", "PUSHA", "PUSHC", "PUSHM",
+      "REIT", "RMPA.B", "ROLC.B", "ROLC.W", "RORC.B", "RORC.W", "ROT.B",
+      "ROT.W", "RTS", "SBB.B", "SBB.W", "SBJNZ.W", "SHA.B", "SHA.L", "SHL.B",
+      "SHL.L", "SMOVB.B", "SMOVF.W", "SSTR.B", "STC", "STCTX", "STE.B", "STE.W",
+      "STNZ", "STZ", "STZX", "SUB.B", "SUB.W", "TST.B", "UND", "WAIT", "XCHG.B",
+      "XCHG.W", "XOR.B", "XOR.W"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

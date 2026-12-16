@@ -1,0 +1,96 @@
+{
+  "name": "vbscript",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "\"',()[]{}",
+    "HEXADECIMALMARK": "#",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "LINECOMMENT": "'",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "Call", "Case", "Const", "Dim", "Do", "Else", "End", "Erase", "Exit",
+      "For", "For", "Each", "Function", "If", "Loop", "Next", "On", "Error",
+      "Option", "Explicit", "Private", "Public", "Randomize", "ReDim", "Rem",
+      "Select", "Set", "Sub", "Then", "Wend", "While", "Abs", "Array", "Asc",
+      "Atn", "CBool", "CByte", "CCur", "CDate", "CDbl", "Chr", "CInt", "CLng",
+      "Cos", "CreateObject", "CSng", "CStr", "Date", "DateAddFunction",
+      "DateDiff", "DatePart", "DateSerial", "DateValue", "Day", "Exp", "Filter",
+      "Fix", "FormatCurrency", "FormatDateTime", "FormatNumber",
+      "FormatPercent", "GetObject", "Hex", "Hour", "InputBox", "InStr",
+      "InStrRev", "Int", "IsArray", "IsDate", "IsEmpty", "IsNull", "IsNumeric",
+      "IsObject", "Join", "LBound", "LCase", "Left", "Len", "LoadPicture",
+      "Log", "LTrim", "Mid", "Minute", "Month", "MonthName", "MsgBox", "Now",
+      "Oct", "Replace", "RGB", "Right", "Rnd", "Round", "RTrim", "ScriptEngine",
+      "ScriptEngineBuildVersion", "ScriptEngineMajorVersion",
+      "ScriptEngineMinorVersion", "Second", "Sgn", "Sin", "Space", "Split",
+      "Sqr", "StrComp", "String", "StrReverse", "Tan", "Time", "TimeSerial",
+      "TimeValue", "Trim", "TypeName", "UBound", "UCase", "VarType", "Weekday",
+      "WeekdayName", "Year"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "Alias", "Archive", "CDROM", "Compressed", "Directory", "Fixed",
+      "ForAppending", "ForReading", "ForWriting", "Hidden", "Normal", "RAMDisk",
+      "ReadOnly", "Remote", "Removable", "System", "SystemFolder",
+      "TemporaryFolder", "TristateFalse", "TristateTrue", "TristateUseDefault",
+      "Unknown", "vbAbort", "vbAbortRetryIgnore", "vbApplicationModal",
+      "vbArray", "vbBinaryCompare", "vbBlack", "vbBlue", "vbBoolean", "vbByte",
+      "vbCancel", "vbCr", "vbCritical", "vbCrLf", "vbCurrency", "vbCyan",
+      "vbDataObject", "vbDate", "vbDecimal", "vbDefaultButton1",
+      "vbDefaultButton2", "vbDefaultButton3", "vbDefaultButton4", "vbEmpty",
+      "vbError", "vbExclamation", "vbFirstFourDays", "vbFirstFullWeek",
+      "vbFirstJan1", "vbFormFeed", "vbFriday", "vbGeneralDate", "vbGreen",
+      "vbIgnore", "vbInformation", "vbInteger", "vbLf", "vbLong", "vbLongDate",
+      "vbLongTime", "vbMagenta", "vbMonday", "vbNewLine", "vbNo", "vbNull",
+      "vbNullChar", "vbNullString", "vbObject", "vbObjectError", "vbOK",
+      "vbOKCancel", "vbOKOnly", "vbQuestion", "vbRed", "vbRetry",
+      "vbRetryCancel", "vbSaturday", "vbShortDate", "vbShortTime", "vbSingle",
+      "vbSingle", "vbString", "vbSunday", "vbSystemModal", "vbTab",
+      "vbTextCompare", "vbThursday", "vbTuesday", "vbUseSystem",
+      "vbUseSystemDayOfWeek", "vbVariant", "vbVerticalTab", "vbWednesday",
+      "vbWhite", "vbYellow", "vbYes", "vbYesNo", "vbYesNoCancel", "Volume",
+      "WindowsFolder"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": []},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "AtEndOfLine", "AtEndOfStream", "Attributes", "AvailableSpace", "Column",
+      "CompareMode", "Count", "DateCreated", "DateLastAccessed",
+      "DateLastModified", "Description", "Drive", "DriveLetter", "Drives",
+      "DriveType", "Files", "FileSystem", "FreeSpace", "HelpContext",
+      "HelpFile", "IsReady", "IsRootFolder", "Item", "Line", "Name", "Number",
+      "ParentFolder", "Path", "RootFolder", "SerialNumber", "ShareName",
+      "ShortName", "ShortPath", "Size", "Source", "SubFolders", "TotalSize",
+      "Type", "VolumeName"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "-", "-", "&", "*", "/", "\\", "^", "+", "=", "And", "Eqv", "Imp", "Is",
+      "Mod", "Not", "Operator", "Precedence", "Or", "Xor"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "Dictionary", "Drive", "Err", "File", "FileSystemObject", "Folder",
+      "TextStream"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "Drives", "Files", "Folders"
+    ]},
+    {"group": 7, "range": "GLOBAL", "words": [
+      "Add", "BuildPath", "Clear", "Close", "Copy", "CopyFile", "CopyFolder",
+      "CreateFolder", "CreateTextFile", "Delete", "DeleteFile", "DeleteFolder",
+      "DriveExists", "Exists", "FileExists", "FolderExists",
+      "GetAbsolutePathName", "GetBaseName", "GetDrive", "GetDriveName",
+      "GetExtensionName", "GetFile", "GetFileName", "GetFolder",
+      "GetParentFolderName", "GetSpecialFolder", "GetTempName", "Items", "Keys",
+      "Move", "MoveFile", "MoveFolder", "OpenAsTextStream", "OpenTextFile",
+      "Raise", "Read", "ReadAll", "ReadLine", "Remove", "RemoveAll", "Skip",
+      "SkipLine", "Write", "WriteBlankLines", "WriteLine"
+    ]},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

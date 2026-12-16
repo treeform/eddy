@@ -1,8 +1,8 @@
 ## Eddy edits one UTF-8 text file in a standalone Silky window.
 ## Import this module to read and save documents without opening a window.
-import eddy/documents
+import eddy/[documents, languages]
 
-export documents
+export documents, languages
 
 when isMainModule and not defined(nimdoc):
   import eddy/windows

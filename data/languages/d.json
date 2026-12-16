@@ -1,0 +1,47 @@
+{
+  "name": "d",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "KEYWORDPREFIX": "#",
+    "HEXADECIMALMARK": "0x",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "abstract", "alias", "align", "asm", "assert", "auto", "body", "bool",
+      "break", "byte", "case", "cast", "catch", "cdouble", "cent", "cfloat",
+      "char", "class", "const", "continue", "creal", "dchar", "debug",
+      "default", "delegate", "delete", "deprecated", "do", "double", "else",
+      "enum", "export", "extern", "false", "final", "finally", "float", "for",
+      "foreach", "foreach_reverse", "function", "goto", "idouble", "if",
+      "ifloat", "import", "in", "inout", "int", "interface", "invariant",
+      "ireal", "is", "lazy", "long", "macro", "mixin", "module", "new", "null",
+      "out", "override", "package", "pragma", "private", "protected", "public",
+      "real", "ref", "return", "scope", "short", "static", "struct", "super",
+      "switch", "synchronized", "template", "this", "throw", "true", "try",
+      "typedef", "typeid", "typeof", "ubyte", "ucent", "uint", "ulong", "union",
+      "unittest", "ushort", "version", "void", "volatile", "wchar", "while",
+      "with"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": []},
+    {"group": 2, "range": "GLOBAL", "words": []},
+    {"group": 3, "range": "GLOBAL", "words": []},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

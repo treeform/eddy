@@ -1,0 +1,83 @@
+{
+  "name": "siod",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "()+-*/<>='\"?!;",
+    "KEYWORDPREFIX": "* ",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARKRANGE": "RANGE1",
+    "LINECOMMENT": ";",
+    "RANGE1BEG": "(",
+    "RANGE1END": ")"
+  },
+  "keywords": [
+    {"group": 0, "range": "RANGE1", "words": [
+      "%%%memref", "%%closure", "%%closure-code", "%%closure-env",
+      "%%stack-limit", "sdatref"
+    ]},
+    {"group": 1, "range": "RANGE1", "words": [
+      "and", "alarm", "apply", "apropos", "ash", "base64decode", "base64encode",
+      "benchmark-eval", "benchmark-funcall1", "benchmark-funcall2", "bit-and",
+      "bit-not", "bit-or", "bit-xor", "cpu-usage-limits", "crypt", "env-lookup",
+      "eq?", "equal?", "eqv?", "error", "eval", "exit", "fnmatch", "fork",
+      "get", "gmtime", "hexstr->bytes", "html-encode", "intern", "lambda",
+      "last-c-error", "length", "localtime", "md5-final", "md5-init",
+      "md5-update", "mkdatref", "mktime", "not", "null?", "number?", "pair?",
+      "prin1", "print", "print-to-string", "quit", "read-from-string",
+      "realtime", "set-eval-history", "siod-lib", "sleep", "strcmp", "strcpy",
+      "strcspn", "strftime", "string-append", "string-dimension",
+      "string-downcase", "string-length", "string-lessp", "string-search",
+      "string-trim", "string-trim-left", "string-trim-right", "string-upcase",
+      "string?", "strptime", "strspn", "strcat", "substring",
+      "substring-equal?", "sxhash", "trace", "typeof", "type", "unix-ctime",
+      "unix-time", "unix-time->strtime", "untrace", "url-decode", "url-encode",
+      "verbose"
+    ]},
+    {"group": 2, "range": "RANGE1", "words": [
+      "append", "aref", "array->hexstr", "aset", "ass", "assoc", "assq", "assv",
+      "butlast", "bytes-append", "caaar", "caadr", "caar", "cadar", "caddr",
+      "cadr", "car", "cdaar", "cdadr", "cdar", "cddarr", "cdddr", "cddr", "cdr",
+      "cons", "cons-array", "copy-list", "datlength", "datref", "delq", "first",
+      "href", "hset", "larg-default", "last", "list", "lkey-default",
+      "lref-default", "make-list", "mapcar", "member", "memq", "memv", "nconc",
+      "nreverse", "nth", "putprop", "qsort", "rest", "reverse", "setprop",
+      "strbreakup", "subset", "unbreakupstr"
+    ]},
+    {"group": 3, "range": "RANGE1", "words": [
+      "allocate-heap", "current-resource-useage", "gc", "gc-info", "gc-status",
+      "runtime"
+    ]},
+    {"group": 4, "range": "RANGE1", "words": [
+      "F_GETLK", "F_SETLK", "F_SETLKW", "access-problem?", "chdir", "chmod",
+      "chown", "closedir", "decode-file-mode", "delete-file",
+      "encode-file-mode", "encode-open-flags", "endpwent", "eof-val", "exec",
+      "fast-load", "fast-print", "fast-read", "fast-save", "fchmod", "fclose",
+      "fflush", "file-times", "fmod", "fopen", "fread", "fseek", "fstat",
+      "ftell", "fwrite", "getc", "getcwd", "getenv", "getgid", "getgrgid",
+      "getpass", "getpgrp", "getpid", "getppid", "getpwent", "getpwnam",
+      "getpwuid", "gets", "getuid", "kill", "lchown", "link", "load", "load-so",
+      "lstat", "mkdir", "nice", "opendir", "pclose", "popen", "putc", "putenv",
+      "puts", "read", "readdir", "readline", "readlink", "rename", "require",
+      "require-so", "rld-pathnames", "rmdir", "save-forms", "set-symbol-value!",
+      "set-pwent", "so-ext", "stat", "swrite", "symbol-bound?", "symbol-value",
+      "symbol?", "symbolconc", "symlink", "system", "ungetc", "unlink", "utime",
+      "wait", "writes"
+    ]},
+    {"group": 5, "range": "RANGE1", "words": [
+      "abs", "acos", "asin", "atan", "atan2", "cos", "exp", "log", "max", "min",
+      "number->string", "parse-number", "pow", "rand", "random",
+      "string->number", "sin", "sqrt", "srand", "srandom", "tan", "trunc"
+    ]},
+    {"group": 6, "range": "RANGE1", "words": []},
+    {"group": 7, "range": "RANGE1", "words": []},
+    {"group": 8, "range": "RANGE1", "words": [
+      "errobj", "nil", "t"
+    ]},
+    {"group": 9, "range": "RANGE1", "words": [
+      "*catch", "*throw", "begin", "cond", "define", "if", "let", "let*",
+      "letrec", "or", "prog1", "quote", "set!", "set-car!", "set-cdr!",
+      "the-environment", "while"
+    ]}
+  ]
+}

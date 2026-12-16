@@ -1,0 +1,54 @@
+{
+  "name": "unrealscript",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~!@%^&*()-+=|\\/{}[]:;\"'<> ,\t.?",
+    "KEYWORDPREFIX": "#",
+    "HEXADECIMALMARK": "0x",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "INDENTATIONON": "{:",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "abstract", "array", "assert", "auto", "begin", "break", "case", "class",
+      "collapsecategories", "const", "continue", "default", "defaultproperties",
+      "delegate", "dependson", "do", "dontcollapsecategories", "editinlinenew",
+      "else", "end", "enum", "event", "exec", "extends", "final", "for",
+      "foreach", "from", "function", "global", "goto", "hidecategories", "if",
+      "ignores", "instanced", "intrinsic", "invariant", "iterator", "latent",
+      "local", "map", "native", "nativereplication", "noexport",
+      "noteditinlinenew", "notplaceable", "operator", "outer", "package",
+      "perobjectconfig", "placeable", "postoperator", "preoperator", "reliable",
+      "replication", "return", "self", "showcategories", "simulated",
+      "singular", "spawn", "state", "static", "stop", "super", "switch",
+      "transient", "unreliable", "until", "var", "while", "within"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "bool", "boundingbox", "box", "byte", "color", "compressedposition",
+      "coords", "float", "guid", "int", "interpcurve", "interpcurvepoint",
+      "name", "plane", "quat", "range", "rangevector", "rotator", "scale",
+      "string", "struct", "vector"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "Actor", "KActor", "Object", "Pawn"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "MaxInt", "Pi", "false", "true"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

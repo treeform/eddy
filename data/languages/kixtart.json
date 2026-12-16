@@ -1,0 +1,76 @@
+{
+  "name": "kixtart",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "(){}[]<>+-*/%=\"'~@!#&$^&|\\?:;,.",
+    "KEYWORDPREFIX": "@",
+    "VARIABLEPREFIX": "$",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": ";",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "BEEP", "BIG", "BREAK", "CALL", "CASE", "CD", "CLS", "COLOR", "COOKIE1",
+      "COPY", "DEBUG", "DEL", "DIM", "DISPLAY", "DO", "EACH", "ELSE",
+      "ENDFUNCTION", "ENDIF", "ENDSELECT", "EXIT", "FILE", "FLUSHKB", "FOR",
+      "FUNCTION", "GET", "GETS", "GLOBAL", "GO", "GOSUB", "GOTO", "IF", "IN",
+      "LIST", "LOOP", "MD", "MOD", "NEXT", "OFF", "ON", "OPTIONAL", "PASSWORD",
+      "PLAY", "PRESERVE", "QUIT", "RD", "REDIM", "RETURN", "RUN", "SELECT",
+      "SET", "SETL", "SETM", "SETTIME", "SHELL", "SLEEP", "SMALL", "STEP", "TO",
+      "UNTIL", "USE", "WHILE"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "AND", "NOT", "OR"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "Abs", "AddKey", "AddPrinterConnection", "AddProgramGroup",
+      "AddProgramItem", "Asc", "At", "BackupEventLog", "Box", "CDbl", "Chr",
+      "CInt", "ClearEventLog", "Close", "CompareFileTimes", "CreateObject",
+      "CStr", "DecToHex", "DelKey", "DelPrinterConnection", "DelProgramGroup",
+      "DelProgramItem", "DelTree", "DelValue", "Dir", "EnumGroup", "EnumIPInfo",
+      "EnumKey", "EnumLocalGroup", "EnumValue", "Execute", "Exist", "ExistKey",
+      "ExpandEnvironmentVars", "Fix", "FormatNumber", "GetDiskSpace",
+      "GetFileAttr", "GetFileSize", "GetFileTime", "GetFileVersion",
+      "GetObject", "InGroup", "InStr", "InStrRev", "Int", "KbHit", "KeyExist",
+      "Lcase", "Left", "Len", "LoadHive", "LoadKey", "LogEvent", "LogOff",
+      "Ltrim", "MemorySize", "MessageBox", "Open", "ReadLine",
+      "ReadProfileString", "ReadType", "ReadValue", "RedirectOutput", "Right",
+      "Rnd", "Round", "Rtrim", "SaveKey", "SendKeys", "SendMessage", "SetAscii",
+      "SetConsole", "SetDefaultPrinter", "SetFileAttr", "SetFocus", "SetOption",
+      "SetSystemState", "SetTitle", "SetWallPaper", "ShowProgramGroup",
+      "Shutdown", "SidToName", "Split", "Srnd", "Substr", "Trim", "UBound",
+      "Ucase", "UnloadHive", "Val", "VarType", "VarTypeName", "WriteLine",
+      "WriteProfileString", "WriteValue"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "@address", "@build", "@comment", "@cpu", "@crlf", "@csd", "@curdir",
+      "@date", "@day", "@domain", "@dos", "@error", "@fullname", "@homedir",
+      "@homedrive", "@homeshr", "@hostname", "@inwin", "@ipaddress0",
+      "@ipaddress1", "@ipaddress2", "@ipaddress3", "@kix", "@lanroot",
+      "@ldomain", "@ldrive", "@lm", "@logonmode", "@longhomedir", "@lserver",
+      "@maxpwage", "@mdayno", "@mhz", "@month", "@monthno", "@msecs",
+      "@primarygroup", "@priv", "@productsuite", "@producttype", "@pwage",
+      "@ras", "@rserver", "@scriptdir", "@scriptname", "@serror", "@sid",
+      "@site", "@startdir", "@syslang", "@ticks", "@time", "@userid",
+      "@userlang", "@wdayno", "@wksta", "@wuserid", "@ydayno", "@year"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "REG_NONE", "REG_SZ", "REG_EXPAND_SZ", "REG_BINARY", "REG_DWORD",
+      "REG_DWORD_LITTLE_ENDIAN", "REG_DWORD_BIG_ENDIAN", "REG_LINK",
+      "REG_MULTI_SZ", "REG_RESOURCE_LIST", "REG_FULL_RESOURCE_DESCRIPTOR"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "ExistKey", "OleCallFunc", "OleCallProc", "OleCreateObject",
+      "OleEnumObject", "OleGetObject", "OleGetProperty", "OleGetSubObject",
+      "OlePutProperty", "OleReleaseObject"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

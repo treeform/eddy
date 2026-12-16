@@ -1,0 +1,33 @@
+{
+  "name": "zzt",
+  "rules": {
+    "CASESENSITIVE": "NO"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "become", "bind", "change", "char", "clear", "cycle", "die", "end",
+      "endgame", "give", "go", "idle", "if", "lock", "play", "put", "restore",
+      "send", "set", "shoot", "take", "then", "throwstar", "try", "unlock",
+      "walk", "zap"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "alligned", "any", "blocked", "contact", "energized", "not"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "n", "s", "e", "w", "i", "seek", "flow", "rndns", "rndne", "rnd", "cw",
+      "opp", "ccw", "rndp"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "all", "others"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "bombed", "energize", "shot", "thud", "touch"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "ammo", "gems", "health", "score", "time", "torches"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "blue", "green", "cyan", "red", "purple", "yellow", "white"
+    ]}
+  ]
+}

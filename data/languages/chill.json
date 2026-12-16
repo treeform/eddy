@@ -1,0 +1,72 @@
+{
+  "name": "chill",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "HEXADECIMALMARK": "H'",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "/*",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "INDENTATIONON": "BEGIN",
+    "INDENTATIONOFF": "END",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "ACCESS", "AFTER", "ALL", "AND", "ANDIF", "ARRAY", "ASSERT", "AT", "BIN",
+      "BOOLS", "BUFFER", "BY", "CASE", "CAUSE", "CHARS", "CONTEXT", "CONTINUE",
+      "CYCLE", "DELAY", "DO", "DOWN", "DYNAMIC", "ELSE", "ELSIF", "ESAC",
+      "EVENT", "EVER", "EXIT", "FI", "FOR", "FORBID", "GENERAL", "GOTO",
+      "GRANT", "IF", "IN", "INIT", "INLINE", "INOUT", "LOC", "MOD", "NONREF",
+      "NOPACK", "NOT", "OD", "OF", "OR", "ORIF", "OUT", "PACK", "PERVASIVE",
+      "POS", "POWERSET", "PREFIXED", "PRIORITY", "RANGE", "READ", "RECEIVE",
+      "REF", "REM", "REMOTE", "RESULT", "RETURN", "ROW", "SEIZE", "SEND", "SET",
+      "SIMPLE", "SPEC", "START", "STATIC", "STEP", "STOP", "STRUCT", "TEXT",
+      "THEN", "THIS", "TIMEOUT", "TO", "UP", "VARYING", "WHILE", "WITH", "XOR"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "DCL", "SYN", "SYNMODE", "SIGNAL", "NEWMODE", "SID", "SIN", "SQRT",
+      "STACKSIZE", "PROGID", "PROGIDN", "PID", "PIDN", "TAN", "ADDRESS",
+      "ARCCOS", "ARCSIN", "ARCTAN", "COS", "EXP", "EXTRA", "INSTANCES",
+      "INTCALL", "INTERRUPT", "LOG", "LN", "VERSION"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "CODE", "DISPATCH", "GETF", "GETFLN", "IN_LINE", "PUTF", "PUTFLN", "TTY"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "ABS", "ABSTIME", "ALLOCATE", "CARD", "CHAR", "CREATE", "DAYS",
+      "EXISTING", "EXPIRED", "FALSE", "FIRST", "FLOAT", "EOLN",
+      "GETASSOCIATION", "GETSTACK", "GETTEXTACCESS", "GETTEXTINDEX",
+      "GETTEXTRECORD", "GETUSAGE", "DELETE", "DURATION", "HOURS", "INDEXABLE",
+      "INSTANCE", "INT", "INTTIME", "ISASSOCIATED", "LAST", "LENGTH",
+      "LONG_CARDINAL", "LONG_FLOAT", "LONG_INT", "LOWER", "MAX", "MILLISECS",
+      "MIN", "MINUTES", "MODIFY", "NULL", "NUM", "OUTOFFILE", "PRED", "PTR",
+      "READABLE", "READTEXT", "SAME", "SECS", "SEQUENCIBLE", "SETTEXTACCESS",
+      "SETTEXTINDEX", "SETTEXTRECORD", "SIZE", "SUCC", "TERMINATE", "TIME",
+      "UPPER", "USAGE", "VARIABLE", "WAIT", "WHERE", "WRITEABLE", "WRITETEXT",
+      "ASSOCIATE", "ASSOCIATION", "BOOL", "CARDINAL", "CONNECT", "DISCONNECT",
+      "DISSOCIATE", "READWRITE", "READONLY", "READRECORD", "WRITEONLY",
+      "WRITERECORD", "SHORT_CARDINAL", "SHORT_FLOAT", "SHORT_INT", "TRUE"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "ASSERTFAIL", "ALLOCATEFAIL", "ASSOCIATEFAIL", "CONNECTFAIL",
+      "CREATEFAIL", "DELAYFAIL", "DELETEFAIL", "EMPTY", "MODIFYFAIL",
+      "NOTASSOCIATED", "NOTCONNECTED", "OVERFLOW", "RANGEFAIL", "READFAIL",
+      "SENDFAIL", "SPACEFAIL", "STARTFAIL", "TAGFAIL", "TEXTFAIL", "TIMERFAIL",
+      "UNDERFLOW", "WRITEFAIL"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "BEGIN", "BODY", "END", "EXCEPTIONS", "MODULE", "ON", "PROC", "PROCESS",
+      "REGION", "RETURNS"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

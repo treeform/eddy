@@ -1,0 +1,81 @@
+{
+  "name": "renderman",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "KEYWORDPREFIX": "#",
+    "HEXADECIMALMARK": "0x",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": []},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "RiArchiveRecord", "RiFrameEnd", "RiPixelVariance", "RiAreaLightSource",
+      "RiGeneralPolygon", "RiPointsGeneralPolygons", "RiAtmosphere",
+      "RiGeometricApproximation", "RiPointsPolygons", "RiAttribute",
+      "RiGeometry", "RiPolygon", "RiAttributeBegin", "RiHider", "RiProcedural",
+      "RiAttributeEnd", "RiHyperboloid", "RiProjection", "RiBasis",
+      "RiIdentity", "RiQuantize", "RiBegin", "RiIlluminate", "RiRelativeDetail",
+      "RiBound", "RiImager", "RiReverseOrientation", "RiClipping", "RiInterior",
+      "RiRotate", "RiColor", "RiLightSource", "RiScale", "RiColorSamples",
+      "RiMakeBump", "RiScreenWindow", "RiConcatTransform",
+      "RiMakeCubeFaceEnvironment", "RiShadingInterpolation", "RiCone",
+      "RiMakeLatLongEnvironment", "RiShadingRate", "RiCoordinateSystem",
+      "RiMakeShadow", "RiShutter", "RiCropWindow", "RiMakeTexture", "RiSides",
+      "RiCylinder", "RiMatte", "RiSkew", "RiDeclare", "RiMotionBegin",
+      "RiSolidBegin", "RiDeformation", "RiMotionEnd", "RiSolidEnd",
+      "RiDepthOfField", "RiNuPatch", "RiSphere", "RiDetail", "RiObjectBegin",
+      "RiSurface", "RiDetailRange", "RiObjectEnd", "RiTextureCoordinates",
+      "RiDisk", "RiObjectInstance", "RiTorus", "RiDisplacement", "RiOpacity",
+      "RiTransform", "RiDisplay", "RiOption", "RiTransformBegin", "RiEnd",
+      "RiOrientation", "RiTransformEnd", "RiErrorHandler", "RiParaboloid",
+      "RiTransformPoints", "RiExposure", "RiPatch", "RiTranslate", "RiExterior",
+      "RiPatchMesh", "RiTrimCurve", "RiFormat", "RiPerspective", "RiWorldBegin",
+      "RiFrameAspectRatio", "RiPixelFilter", "RiWorldEnd", "RiFrameBegin",
+      "RiPixelSamples"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "null", "surface", "light", "source", "volume", "displacement",
+      "transformation", "imager"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "point", "color", "float", "normal", "varying", "uniform", "string",
+      "vector"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "return", "if", "else", "while", "for", "solar", "illuminate",
+      "illuminance", "printf", "break", "continue"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "texture", "environment", "bump", "shadow"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "abs", "acos", "asin", "atan", "ceil", "clamp", "cos", "degrees", "Du",
+      "exp", "floor", "log", "max", "min", "mod", "noise", "pow", "radians",
+      "random", "round", "sign", "sin", "smoothstep", "spline", "sqrt", "step",
+      "tan"
+    ]},
+    {"group": 7, "range": "GLOBAL", "words": [
+      "area", "calculatenormal", "depth", "distance", "faceforward", "fresnel",
+      "length", "normalize", "transform", "reflect", "refract", "setxcomp",
+      "setycomp", "setzcomp", "xcomp", "ycomp", "zcomp"
+    ]},
+    {"group": 8, "range": "GLOBAL", "words": [
+      "ambient", "diffuse", "phong", "specular", "trace", "incidence",
+      "opposite"
+    ]},
+    {"group": 9, "range": "GLOBAL", "words": [
+      "Colour", "functions", "comp", "mix", "setcomp"
+    ]}
+  ]
+}

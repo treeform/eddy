@@ -1,0 +1,42 @@
+{
+  "name": "8051-asm",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "VARIABLEPREFIX": "#",
+    "DELIMITERS": "~`!@#$^&*()-+=|\\{}[]:;\",.<>/?",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": ";",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "mov", "movx", "add", "addc", "subb", "inc", "dec", "anl", "orl", "xrl",
+      "rl", "rr", "rrc", "rlc", "cpl", "jmp", "ljmp", "ajmp", "sjmp", "djnz",
+      "cjne", "jz", "jnz", "jb", "jnb", "jbc", "jc", "jnc", "acall", "lcall",
+      "call", "ret", "reti", "nop", "push", "pop", "setb", "clr", "movc", "xch",
+      "xchd", "mul", "div", "da", "swap"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "bit", "bseg", "code", "cseg", "data", "db", "dbit", "ds", "dseg", "dw",
+      "end", "equ", "extrn", "idata", "iseg", "name", "org", "public", "rseg",
+      "segment", "set", "using", "xdata", "xseg", "at"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "$include", "$case"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "%metachar", "%set", "%eval", "%if", "%while", "%repeat", "%exit", "%len",
+      "%substr", "%match", "%in", "%out", "%define"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "low", "high", "mod", "shr", "shl", "+", "-", "eq", "ne", "le", "lt",
+      "ge", "gt", "not", "and", "or", "xor"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "a", "dptr"
+    ]}
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "name": "batch",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "(){}[]<>+-*/%=\"'~!@#&$^&|\\?:;,.",
+    "KEYWORDPREFIX": "@",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "REM",
+    "LINECOMMENT2": "::",
+    "RANGE2BEG": "<",
+    "RANGE2END": ">",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "accdate", "append", "break", "buffers", "call", "cd", "chdir", "chcp",
+      "copy", "country", "ctty", "date", "dblspace", "del", "device",
+      "devicehigh", "dir", "diskcomp", "do", "dos", "dosshell", "drivparm",
+      "erase", "exist", "exit", "expand", "fasthelp", "fastopen", "fcbs",
+      "files", "for", "goto", "graphics", "help", "if", "in", "include",
+      "input", "install", "interlnk", "intersvr", "keyb", "lastdrive", "lfnfor",
+      "lh", "loadfix", "loadhigh", "lock", "md", "mkdir", "memmaker",
+      "menucolor", "menudefault", "menuitem", "msav", "msbackup", "msd",
+      "nlsfunc", "not", "numlock", "off", "on", "path", "pause", "popd",
+      "power", "print", "prompt", "pushd", "qbasic", "ramdrive", "rd", "rmdir",
+      "ren", "rename", "replace", "restore", "rmdir", "set", "share", "shell",
+      "shift", "stacks", "strings", "submenu", "switches", "time", "tree",
+      "truename", "type", "undelete", "unformat", "unlock", "ver", "verify",
+      "vol", "vsafe", "wait"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "COMSPEC", "WINDIR", "TEMP"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "errorlevel", "nul"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "choice", "cls", "echo"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "rem"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "com", "exe"
+    ]},
+    {"group": 7, "range": "GLOBAL", "words": [
+      "80x30", "aaplay", "access", "allfiles", "ansianim", "ansichk",
+      "ansidraw", "ansiex", "answer", "apm", "ascreen", "ask", "automove",
+      "avitxt", "banner", "bat2exec", "batlite", "berkfind", "bigfont",
+      "bigtitle", "blanks", "boing", "box", "capture", "choice", "choix",
+      "cldown", "clin", "clup", "clz", "cmos", "colors", "colour", "compact",
+      "compid", "comtool", "core", "count", "cpypst", "crc32", "crlf",
+      "cscript", "csound", "cwsdpmi", "ddraw", "delage", "diff", "dir2web",
+      "djpeg32", "dmpeg", "dos4gw", "doslfn", "dpath", "dpic", "dready",
+      "dskready", "dtest", "ecoh", "emsdsk", "emsdsk86", "emstat", "epppd",
+      "espace", "etime", "every", "examine", "fakedos", "fakey", "ff",
+      "findhide", "flicex", "flicit", "fpath", "f-prot", "fwizard", "geewiz",
+      "getkey", "global", "greet", "hide", "hold", "inp", "input", "insight",
+      "install", "iovl", "isansi", "isdate", "k3plus", "kpush", "lcd", "lchk",
+      "lcopy", "ldel", "ldir", "lfndos", "linex", "listmod", "lmd", "lmod",
+      "loadfntv", "loadfont", "locate", "logecho", "login", "logtrim", "lowdma",
+      "lptstat", "lrd", "lren", "math", "mbrwork", "med", "miniterm", "mklink",
+      "more", "moremem", "move", "ndir16", "ndir32", "now", "nset", "numoff",
+      "object", "onday", "paco", "pcheck", "pclick", "pedit", "pklite",
+      "pkunzip", "pkzip", "plany", "png2bmp", "pretzel", "printer", "pwrmenu",
+      "qecho", "random", "readkey", "re-boot", "recyclenow", "rendir", "reply",
+      "rept", "restpath", "sats", "say", "screen", "scrn", "scrninfo", "sd",
+      "sequence", "serial", "setup", "setxmsto", "show", "space", "stime",
+      "target", "task", "tdraw", "termin", "tfind", "thisdate", "timenow",
+      "tstamp", "tune", "unhide", "unzip", "upx", "uudecode", "uuencode",
+      "valet", "validate", "value", "varget", "vernum", "vfd", "view", "wait",
+      "wait4", "wbat", "wclip", "what", "wipelog", "wndir", "wwwman", "xcode",
+      "xfind", "xmsdsk", "xmstat", "xren", "zip", "zip2exe"
+    ]},
+    {"group": 8, "range": "GLOBAL", "words": [
+      "bat", "reg", "txt", "cab", "fli", "avi", "wav", "mp3", "mid", "mov",
+      "mpg"
+    ]},
+    {"group": 9, "range": "GLOBAL", "words": [
+      "arp", "atmadm", "calc", "cdplayer", "charmap", "cleanmgr", "clipbrd",
+      "clspack", "command", "control", "cvtaplog", "defrag", "directcc",
+      "drvspace", "drwatson", "dvdplay", "dvdrgn", "emm386", "explorer",
+      "extrac32", "ftp", "grpconv", "hh", "hwinfo", "ipconfig", "jview",
+      "mm2ent", "mplayer", "nbtstat", "net", "netconn", "netdde", "netstat",
+      "netwatch", "notepad", "packager", "pbrush", "pidset", "ping", "pmres",
+      "pmts", "progman", "regedit", "rg2catdb", "route", "rundll", "rundll32",
+      "scandskw", "scanregw", "setdebug", "setver", "sigverif", "sndrec32",
+      "sndvol32", "smartdrv", "taskman", "taskmon", "telnet", "tracert",
+      "tuneup", "twunk_16", "twunk_32", "upwizun", "win", "wincool", "winfile",
+      "winhelp", "winhlp32", "wininit", "winipcfg", "winpopup", "winver",
+      "wjview", "write", "wscript", "wuauboot", "wuauclt", "wupdmgr",
+      "actmovie", "addreg", "autochk", "awfxex32", "carddrv", "cfgwiz32",
+      "cliconfg", "cmdl32", "cmdninst", "cmmgr32", "cmmon32", "cmstp",
+      "conagent", "dllhost", "fontreg", "gdi", "hidserv", "icsmgr", "ieshwiz",
+      "internat", "irftp", "irmon", "jdbgmgr", "krnl386", "lmscript",
+      "locproxy", "locprxy2", "mprexe", "msconfig", "msgsrv32", "mstask",
+      "mstinit", "odbcad32", "odbcconf", "printimg", "protman", "pstores",
+      "redir32", "regenv32", "regsvr32", "regwiz", "rnaapp", "rpcss", "rsvp",
+      "runonce", "sage", "spool32", "ssdpsrv", "stimon", "sucatreg", "systray",
+      "tapi16", "tapiini", "tapisrv", "tapiupr", "tcmsetup", "tlocmgr", "user",
+      "walign", "wiaacmgr", "wmiexe", "wsasrv", "cabbit", "rstrlfn", "rstrui",
+      "statemgr", "stmgr", "mofcomp", "smbdpmi", "unsecapp", "wbemcntl",
+      "wbemtest", "winmgmt", "attrib", "chkdsk", "cscript", "cvt", "debug",
+      "deltree", "diskcopy", "doskey", "edit", "extract", "fc", "fdisk", "find",
+      "format", "iextract", "label", "mem", "mode", "more", "move", "mscdex",
+      "scandisk", "scanreg", "sort", "start", "subst", "sulfnbk", "sys",
+      "xcopy", "xcopy32"
+    ]}
+  ]
+}

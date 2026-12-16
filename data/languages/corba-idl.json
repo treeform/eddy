@@ -1,0 +1,42 @@
+{
+  "name": "corba-idl",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": ";{}:,=+-()<>[]'\"\\|^&~",
+    "KEYWORDPREFIX": "#",
+    "HEXADECIMALMARK": "0x",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "abstract", "any", "attribute", "boolean", "case", "char", "const",
+      "context", "custom", "default", "double", "exception", "enum", "factory",
+      "FALSE", "fixed", "float", "in", "inout", "interface", "local", "long",
+      "module", "native", "Object", "octet", "oneway", "out", "private",
+      "public", "raises", "readonly", "sequence", "short", "string", "struct",
+      "supports", "switch", "TRUE", "truncatable", "typedef", "unsigned",
+      "union", "ValueBase", "valuetype", "void", "wchar", "wstring", "#define",
+      "#elif", "#else", "#endif", "#error", "#if", "#ifdef", "#ifndef",
+      "#include", "#line", "#pragma", "#undef"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": []},
+    {"group": 2, "range": "GLOBAL", "words": []},
+    {"group": 3, "range": "GLOBAL", "words": []},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "name": "csl",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!#@$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "KEYWORDPREFIX": "#",
+    "HEXADECIMALMARK": "0x",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "#include", "#list", "#loadLibrary", "#loadScript", "#logFile", "#if",
+      "#else", "#endif", "#message", "#error", "#block"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "var", "const", "main", "extern", "static", "void", "sizeof", "exists"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "if", "else", "switch", "case", "default", "while", "do", "break", "for",
+      "trace", "#block", "try", "catch", "throw"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "true", "false", "PATHSEPARATOR", "MAXLONG"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "sysCommand", "sysDate", "sysDateFormat", "sysDateTime", "sysDirectory",
+      "sysElapsed", "sysEnvVar", "sysLoadScript", "sysLoadLibrary", "sysLog",
+      "sysLogFile", "sysLogLevel", "sysPrompt", "sysSleep", "sysSecondsSince",
+      "sysShow", "sysStartDate", "sysStartDateTime", "sysStartTime",
+      "sysStartTimeStamp", "sysTime", "sysTimeStamp", "sysTrace",
+      "sysDateFormatISO", "sysDateFormatEuro", "sysDateFormatUS",
+      "sysShowFunctions", "sysShowCallStack", "sysShowFullStack",
+      "sysShowGlobals", "sysShowLibraries", "fileClose", "fileCopy",
+      "fileDelete", "fileDelDir", "fileEof", "fileFlush", "fileInfo",
+      "fileLocate", "fileMakeDir", "fileOpen", "fileRead", "fileReadLine",
+      "fileReadPos", "fileRename", "fileTempName", "fileWrite", "fileWriteLine",
+      "filePos", "fileVersion", "fileCompiler", "fileBuilt", "fileLibtype",
+      "fileOpenRead", "fileOpenWrite", "fileOpenAppend", "fileOpenTrunc",
+      "fileOpenOld", "fileOpenNew", "fileOpenBinary", "fileStdIn", "fileStdOut",
+      "fileStdErr"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "strAscii", "strBuildRecord", "strCenter", "strChange", "strChar",
+      "strExport", "strFormatNumber", "strImport", "strIndexOf", "strIsInteger",
+      "strIsNumber", "strLastIndexOf", "strLeftJustify", "strLength",
+      "strLower", "strParseRecord", "strRemoveWords", "strRightJustify",
+      "strSplitConnectString", "strSplitPath", "strSpread", "strStrip",
+      "strStripExtension", "strStripLeading", "strStripTrailing",
+      "strSubString", "strUpper", "strWordCount", "strWords", "strVersion",
+      "strCompiler", "strBuilt", "strLibtype", "rexClose", "rexMAtch",
+      "rexOpen", "rexVersion", "rexCompiler", "rexBuilt", "rexLibType",
+      "rexMatchNotbol", "rexMAtchNoteol", "rexOpenExtended", "rexOpenIgnorcase",
+      "rexOpenNewline", "rexOpenNosubreps"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "abs", "acos", "asin", "atan", "ceil", "cos", "cosh", "exp", "floor",
+      "log", "log10", "max", "min", "pow", "sqrt", "sin", "sinh", "tan", "tanh",
+      "mathVersion", "mathCompiler", "mathBuilt", "mathLibtype"
+    ]},
+    {"group": 7, "range": "GLOBAL", "words": [
+      "fileClose", "fileCopy", "fileDelete", "fileDelDir", "fileEof",
+      "fileFlush", "fileInfo", "fileLocate", "fileMakeDir", "fileOpen",
+      "fileRead", "fileReadLine", "fileReadPos", "fileRename", "fileTempName",
+      "fileWrite", "fileWriteLine", "filePos", "fileVersion", "fileCompiler",
+      "fileBuilt", "fileLibtype", "fileOpenRead", "fileOpenWrite",
+      "fileOpenAppend", "fileOpenTrunc", "fileOpenOld", "fileOpenNew",
+      "fileOpenBinary", "fileStdIn", "fileStdOut", "fileStdErr"
+    ]},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": [
+      "winActivate", "winClose", "winCapsLock", "winFind", "winHide",
+      "winIsMaximized", "winIsMinimized", "winIsVisible", "winMAximize",
+      "winMinimize", "winNumLock", "winPostText", "winPostVKey",
+      "winPrintScreen", "winRestore", "winScrollLock", "winShow", "winVersion",
+      "winCompiler", "winBuilt", "winLibtype", "VK_MENU", "VK_LMENU",
+      "VK_RMENU", "VK_F1", "VK_F2", "VK_F3", "VK_F4", "VK_F5", "VK_F6", "VK_F7",
+      "VK_F8", "VK_F9", "VK_F10", "VK_F11", "VK_F12", "VK_F13", "VK_F14",
+      "VK_F15", "VK_F16", "VK_F17", "VK_F18", "VK_F19", "VK_F20", "VK_F21",
+      "VK_F22", "VK_F23", "VK_F24", "VK_SHIFT", "VK_LSHIFT", "VK_RSHIFT",
+      "VK_CONTROL", "VK_LCONTROL", "VK_RCONTROL", "VK_NUMPAD0", "VK_NUMPAD1",
+      "VK_NUMPAD2", "VK_NUMPAD3", "VK_NUMPAD4", "VK_NUMPAD5", "VK_NUMPAD6",
+      "VK_NUMPAD7", "VK_NUMPAD8", "VK_NUMPAD9", "VK_LEFT", "VK_UP", "VK_RIGHT",
+      "VK_DOWN", "VK_LBUTTON", "VK_RBUTTON", "VK_MBUTTON", "VK_CANCEL",
+      "VK_BACK", "VK_TAB", "VK_CLEAR", "VK_RETURN", "VK_PAUSE", "VK_CAPITAL",
+      "VK_ESCAPE", "VK_SPACE", "VK_PRIOR", "VK_NEXT", "VK_END", "VK_HOME",
+      "VK_SELECT", "VK_PRINT", "VK_EXECUTE", "VK_SNAPSHOT", "VK_INSERT",
+      "VK_DELETE", "VK_HELP", "VK_LWIN", "VK_RWIN", "VK_APPS", "VK_MULTIPLY",
+      "VK_ADD", "VK_SEPARATOR", "VK_SUBTRACT", "VK_DECIMAL", "VK_DIVIDE",
+      "VK_NUMLOCK", "VK_SCROLL", "VK_PROCESSKEY", "VK_ATTN", "VK_CRSEL",
+      "VK_EXSEL", "VK_EREOF", "VK_PLAY"
+    ]}
+  ]
+}

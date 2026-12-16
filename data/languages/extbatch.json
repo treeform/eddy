@@ -1,0 +1,44 @@
+{
+  "name": "extbatch",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "VARIABLEPREFIX": "&%",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "*",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "if", "then", "exit", "goto"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "ask", "call", "chdir", "cd", "copy", "delay", "del", "del_var",
+      "destroy_ind", "destroy_user_window", "disable_menu_exit",
+      "display_user_window", "drop_object", "drop_obj", "echo", "edm_add_inst",
+      "edm_copy", "edm_del_inst", "edm_delete", "edm_erase", "edm_move",
+      "edm_set_inst", "enable_menu_exit", "erase", "exist", "md", "mkdir",
+      "move", "release", "rem", "rename", "ren", "rmdir", "rd",
+      "set_abort_title", "set_abort_window", "set_cancel_title",
+      "set_cancel_window", "set_continue_title", "set_continue_window",
+      "set_decrypt_on", "set_decrypt_off", "set_echo_title", "set_echo_window",
+      "set_front_window", "set_ind_title", "set_process_name",
+      "set_user_background", "set_user_foreground", "set_user_title",
+      "set_user_window", "set_var", "setind", "single_step_on",
+      "single_step_off", "startind", "trap", "write_user_window"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "hide", "show", "wait", "nowait", "minimize", "fullscr", "inback"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": []},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

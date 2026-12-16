@@ -1,0 +1,16 @@
+{
+  "name": "ini",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "~`@#$%^*()+=|\\{}[]:;\"',.<>/?",
+    "LINECOMMENT": ";",
+    "LINECOMMENT2": "#",
+    "QUOTATIONMARK1": "[",
+    "QUOTATIONMARK2": "]",
+    "RANGE1BEG": "<",
+    "RANGE1END": ">"
+  },
+  "keywords": [
+    {"group": 0, "range": "RANGE1", "words": []}
+  ]
+}

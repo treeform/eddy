@@ -1,0 +1,56 @@
+{
+  "name": "form",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "KEYWORDPREFIX": "#.",
+    "LINECOMMENTONFIRSTPOSITION": "*",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "#ifndef", "#define", "#endif", "#else", "#if", "#ifdef", "#message",
+      "#procedure", "#call", "#endprocedure", "#switch", "#break", "#case",
+      "#endswitch", "#do", "#enddo", "if", "else", "elseif", "endif", "while",
+      "endwhile", "label", "set", "fill", "keep", "multiply", "Symbol",
+      "Symbols", "Function", "Functions", "CFunction", "CFunctions",
+      "Commuting", "Tensors", "Tensor", "CTensor", "NTensor", "Vector",
+      "Vectors", "Indices", "Index", "AutoDeclare"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "Local", "Global"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "Bracket", "AntiBracket", "Trace", "contract", "sum", "ToVector",
+      "ToTensor", "Print", "repeat", "endrepeat"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "end", ".sort", "clear", "store"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "symmetric", "antisymmetric", "cyclic", "rcyclic"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "abs_", "bernoulli_", "binom:", "delta_", "deltap_", "fac_", "invfac_",
+      "max_", "min_", "mod_", "root_", "sig_", "sign_", "theta_", "thetap_",
+      "acos_", "asin_", "atan_", "atan2_", "acosh_", "asinh_", "atanh_", "cos_",
+      "sin_", "tan_", "li2_", "lin_", "ln_", "sqrt_", "i_", "hbar"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "sum_", "sump_"
+    ]},
+    {"group": 7, "range": "GLOBAL", "words": [
+      "id", "identify"
+    ]},
+    {"group": 8, "range": "GLOBAL", "words": [
+      "Dimension"
+    ]},
+    {"group": 9, "range": "GLOBAL", "words": [
+      "Off", "statistics"
+    ]}
+  ]
+}

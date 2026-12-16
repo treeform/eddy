@@ -1,0 +1,94 @@
+{
+  "name": "autoit",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "$%^&*()-+={}[]:;\"',<>",
+    "VARIABLEPREFIX": "$",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": ";",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "AdlibDisable", "AdlibEnable", "Asc", "AutoItWinGetTitle",
+      "AutoItWinSetTitle", "BitAND", "BitOR", "BlockInput", "Break", "CDTray",
+      "Chr", "ClipGet", "ClipPut", "ControlCommand", "ControlDisable",
+      "ControlEnable", "ControlFocus", "ControlGetPos", "ControlGetText",
+      "ControlHide", "ControlLeftClick", "ControlMove", "ControlSend",
+      "ControlSetText", "ControlShow", "DirCreate", "DirRemove",
+      "DriveGetDrive", "DriveGetFileSystem", "DriveGetLabel", "DriveGetSerial",
+      "DriveGetType", "DriveSetLabel", "DriveSpaceFree", "DriveSpaceTotal",
+      "DriveStatus", "EnvGet", "EnvSet", "EnvUpdate", "FileClose", "FileCopy",
+      "FileCreateShortcut", "FileDelete", "FileExists", "FileFindFirstFile",
+      "FileFindNextFile", "FileGetAttrib", "FileGetLongName",
+      "FileGetShortName", "FileGetSize", "FileGetTime", "FileGetVersion",
+      "FileInstall", "FileMove", "FileOpen", "FileOpenDialog", "FileReadLine",
+      "FileRecycle", "FileSaveDialog", "FileSelectFolder", "FileWriteLine",
+      "Hex", "IniDelete", "IniRead", "IniWrite", "InputBox", "Int", "IsAdmin",
+      "IsArray", "IsFloat", "IsInt", "IsString", "Mod", "MouseClick",
+      "MouseClickDrag", "MouseDown", "MouseGetCursor", "MouseGetPos",
+      "MouseMove", "MouseUp", "MsgBox", "Number", "PixelGetColor",
+      "PixelSearch", "ProcessClose", "ProcessExists", "ProcessWait",
+      "ProcessWaitClose", "ProgressOff", "ProgressOn", "ProgressSet", "Random",
+      "RegDelete", "RegRead", "RegWrite", "Run", "RunAsSet", "RunWait", "Send",
+      "SendSetCapslockState", "SetError", "Shutdown", "Sleep", "SoundPlay",
+      "SoundSetWaveVolume", "SplashImageOn", "SplashOff", "SplashTextOn",
+      "StatusbarGetText", "String", "StringAddCR", "StringInStr",
+      "StringIsAlNum", "StringIsAlpha", "StringIsASCII", "StringIsDigit",
+      "StringIsFloat", "StringIsInt", "StringIsLower", "StringIsSpace",
+      "StringIsUpper", "StringIsXDigit", "StringLeft", "StringLen",
+      "StringLower", "StringMid", "StringReplace", "StringRight", "StringSplit",
+      "StringStripCR", "StringStripWS", "StringTrimLeft", "StringTrimRight",
+      "StringUpper", "TimerStart", "TimerStop", "UBound", "URLDownloadToFile",
+      "WinActivate", "WinActive", "WinClose", "WinExists", "WinGetClassList",
+      "WinGetClientSize", "WinGetPos", "WinGetText", "WinGetTitle", "WinKill",
+      "WinMenuSelectItem", "WinMinimizeAll", "WinMinimizeAllUndo", "WinMove",
+      "WinSetDelay", "WinSetOnTop", "WinSetTitle", "WinShow", "WinWait",
+      "WinWaitActive", "WinWaitClose", "WinWaitNotActive"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "@AppDataCommonDir", "@AppDataDir", "@AutoItVersion", "@CommonFilesDir",
+      "@ComputerName", "@ComSpec", "@CR", "@CRLF", "@DesktopCommonDir",
+      "@DesktopDir", "@DesktopHeight", "@DesktopWidth", "@DocumentsCommonDir",
+      "@error", "@FavoritesCommonDir", "@FavoritesDir", "@HOUR", "@IPAddress1",
+      "@IPAddress2", "@IPAddress3", "@IPAddress4", "@LF", "@MDAY", "@MIN",
+      "@MON", "@MyDocumentsDir", "@OSBuild", "@OSServicePack", "@OSTYPE",
+      "@OSVersion", "@ProgramFilesDir", "@ProgramsCommonDir", "@ProgramsDir",
+      "@ScriptDir", "@ScriptFullPath", "@ScriptName", "@SEC",
+      "@StartMenuCommonDir", "@StartMenuDir", "@StartupCommonDir",
+      "@StartupDir", "@SW_HIDE", "@SW_MAXIMIZE", "@SW_MINIMIZE", "@SW_RESTORE",
+      "@SW_SHOW", "@SystemDir", "@WDAY", "@WindowsDir", "@WorkingDir", "@YDAY",
+      "@YEAR", "PATH", "TEMP", "TMP", "WINDIR"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "!", "#", "^", "+", "ALT", "ALTDOWN", "ALTUP", "APPSKEY", "ASC",
+      "BACKSPACE", "BS", "CAPSLOCK", "CTRLBREAK", "CTRLDOWN", "CTRLUP", "DEL",
+      "DELETE", "DOWN", "END", "ENTER", "ESC", "ESCAPE", "F1", "F10", "F11",
+      "F12", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "HOME", "INS",
+      "INSERT", "LEFT", "LWIN", "LWINDOWN", "LWINUP", "NUMLOCK", "NUMPAD0",
+      "NUMPAD1", "NUMPAD2", "NUMPAD3", "NUMPAD4", "NUMPAD5", "NUMPAD6",
+      "NUMPAD7", "NUMPAD8", "NUMPAD9", "NUMPADADD", "NUMPADDIV", "NUMPADDOT",
+      "NUMPADMULT", "NUMPADSUB", "PAUSE", "PGDN", "PGUP", "PRINTSCREEN",
+      "RIGHT", "RWIN", "RWINDOWN", "RWINUP", "SHIFTDOWN", "SHIFTUP", "SPACE",
+      "TAB", "UP"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "ADLIB", "#include"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "\\n", "\\t", "\\r"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "ContinueLoop", "Dim", "Do", "Until", "ExitLoop", "For", "Next", "Func",
+      "EndFunc", "Global", "If", "Else", "Endif", "Local", "Select", "Case",
+      "EndSelect", "While", "Wend"
+    ]},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

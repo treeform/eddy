@@ -1,0 +1,80 @@
+{
+  "name": "metapost",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?0123456789",
+    "KEYWORDPREFIX": "~`!@#$%^&*()-+=|\\{}[]:;\",.<>/?",
+    "QUOTATIONMARK1": "\"",
+    "LINECOMMENT": "%",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "beginfig", "endfig", "end"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "addto", "clip", "cutdraw", "draw", "drawarrow", "drawdblarrow", "fill",
+      "filldraw", "interim", "let", "loggingall", "newinternal", "pickup",
+      "randomseed", "save", "setbounds", "shipout", "show", "showdependencies",
+      "showtoken", "showvariable", "special", "tracingall", "tracingnone",
+      "undraw", "unfill", "unfilldraw"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "boxit", "boxjoin", "bpath", "buildcycle", "circleit", "dashpattern",
+      "decr", "dotlabel", "dotlabels", "drawboxed", "drawboxes", "drawoptions",
+      "drawunboxed", "fixpos", "fixsize", "incr", "label", "labels", "max",
+      "min", "pic", "thelabel", "z"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "ahangle", "ahlength", "bboxmargin", "charcode", "circmargin", "day",
+      "defaultdx", "defaultdy", "defaultpen", "defaultscale", "labeloffset",
+      "linecap", "linejoin", "miterlimit", "month", "pausing", "prologues",
+      "showstopping", "time", "tracingcapsules", "tracingchoices",
+      "tracingcommands", "tracingequations", "tracinglostchars",
+      "tracingmacros", "tracingonline", "tracingoutput", "tracingrestores",
+      "tracingspecs", "tracingstats", "tracingtitles", "truecorners",
+      "warningcheck", "year"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "background", "currentpen", "currentpicture", "cuttings", "defaultfont",
+      "extra_beginfig", "extra_endfig"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "beleved", "black", "blue", "bp", "butt", "cc", "cm", "dd", "ditto",
+      "down", "epsilon", "evenly", "false", "fullcircle", "green", "halfcircle",
+      "identity", "in", "infinity", "left", "mitered", "mm", "nullpicture",
+      "origin", "pc", "pencircle", "pensquare", "pt", "quartercircle", "red",
+      "right", "rounded", "squared", "true", "unitsquare", "up", "white",
+      "withdots"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "&", "*", "**", "+", "++", "+-+", "-", "/", "<", "=", ">", "<=", ">=",
+      "<>", "abs", "angle", "arclength", "arctime", "ASCII", "bbox", "bluepart",
+      "boolean", "bot", "ceiling", "center", "char", "color", "cosd",
+      "cutafter", "cutbefore", "cycle", "decimal", "dir", "direction", "point",
+      "time", "div", "dotprod", "floor", "fontsize", "greenpart", "hex",
+      "infont", "intersectionpoint", "intersectiontimes", "inverse", "known",
+      "length", "lft", "llcorner", "lrcorner", "makepath", "makeopen", "mexp",
+      "mlog", "mod", "normaldeviate", "not", "numeric", "oct", "odd", "or",
+      "pair", "path", "pen", "penoffset", "picture", "point", "postcontrol",
+      "redpart", "reverse", "rotated", "round", "rt", "scaled", "shifted",
+      "sind", "slanted", "sqrt", "str", "string", "subpath", "top", "transform",
+      "transformed", "ulcorner", "uniformdeviate", "unitvector", "unknown",
+      "urcorner", "whatever", "xpart", "xscaled", "xxpart", "xypart", "ypart",
+      "yscaled", "yxpart", "yypart", "zscaled"
+    ]},
+    {"group": 7, "range": "GLOBAL", "words": [
+      "downto", "else", "elseif", "endfor", "for", "forsuffixes", "forever",
+      "if", "fi", "step", "until"
+    ]},
+    {"group": 8, "range": "GLOBAL", "words": [
+      "and", "curl", "tension", "dashed", "of", "to", "upto", "withcolor",
+      "withpen"
+    ]},
+    {"group": 9, "range": "GLOBAL", "words": [
+      "begingroup", "btex", "endgroup", "etex"
+    ]}
+  ]
+}

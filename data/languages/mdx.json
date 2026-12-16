@@ -1,0 +1,88 @@
+{
+  "name": "mdx",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "<>/=\"'%:(),[]{};",
+    "KEYWORDPREFIX": "/\\*:=+-*/!<>|",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "#",
+    "LINECOMMENT2": "--",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "And", "Between", "Interval", "Is", "IsAncestor", "IsEmpty",
+      "IsGeneration", "IsLeaf", "IsNull", "IsSibling", "Not", "Or", "Xor"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "Aggregate", "Avg", "CalculationCurrentPass", "Call", "Correlation",
+      "Count", ".Count", "Covariance", "CovarianceN", "DistinctCount", "Iif",
+      "LinRegIntercept", "LinRegPoint", "LinRegR2", "LinRegSlope",
+      "LinRegVariance", "Max", "Median", "Min", ".Ordinal", "Predict", "Rank",
+      "RollupChildren", "SetToArray", "Stddev", "StddevP", "Stdev", "StdevP",
+      "StrToValue", "Sum", ".Value", "Var", "Variance", "VarianceP", "VarP"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "!", "!=", "&&", "<", "<=", "<=>", "<>", "=", ">", ">=", "||"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "AddCalculatedMembers", ".AllMembers", "Ancestors", "Ascendants", "Axis",
+      "BottomCount", "BottomPercent", "BottomSum", ".Children", "Crossjoin",
+      "Descendants", "Distinct", "DrilldownLevel", "DrilldownLevelBottom",
+      "DrilldownLevelTop", "DrilldownMember", "DrilldownMemberBottom",
+      "DrilldownMemberTop", "DrillupLevel", "DrillupMember", "Except",
+      "Extract", "Filter", "Generate", "Head", "Hierachize", "Intersect",
+      "LastPeriods", ".Members", "Mtd", "NameToSet", "NonEmptyCrossjoin",
+      "Order", "PeriodsToDate", "Qtd", ".Siblings", "StripCalculatedMembers",
+      "StrToSet", "Subset", "Tail", "ToggleDrillState", "TopCount",
+      "TopPercent", "TopSum", "Union", "VisualTotals", "Wtd", "Ytd"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "&", "*", "+", "-", "/", "<<", ">>", "abs", "acos", "adddate", "ascii",
+      "asin", "atan", "atan2", "benchmark", "bin", "bit_count", "ceiling",
+      "char_length", "character_length", "concat", "concat_ws", "connection_id",
+      "conv", "cos", "cot", "count", "curdate", "current_date", "current_time",
+      "current_timestamp", "curtime", "date_add", "date_format", "date_sub",
+      "dayname", "dayofmonth", "dayofweek", "dayofyear", "decode", "degrees",
+      "elt", "encode", "encrypt", "exp", "export_set", "extract", "field",
+      "find_in_set", "floor", "format", "from_days", "from_unixtime",
+      "get_lock", "greatest", "hex", "hour", "ifnull", "inet_aton", "inet_ntoa",
+      "instr", "last_insert_id", "lcase", "least", "left", "length",
+      "load_file", "locate", "log", "log10", "lower", "lpad", "ltrim",
+      "make_set", "master_pos_wait", "max", "md5", "mid", "min", "minute",
+      "mod", "month", "monthname", "now", "nullif", "oct", "octet_length",
+      "ord", "period_add", "period_diff", "pi", "position", "pow", "power",
+      "quarter", "radians", "rand", "regexp", "release_lock", "repeat",
+      "reverse", "right", "rlike", "round", "rpad", "rtrim", "sec_to_time",
+      "second", "session_user", "sign", "sin", "soundex", "space", "sqrt",
+      "strcmp", "subdate", "substring", "substring", "substring_index",
+      "sysdate", "system_user", "tan", "time_format", "time_to_sec", "to_days",
+      "trim", "ucase", "unix_timestamp", "upper", "user", "version", "week",
+      "weekday", "year", "yearweek", "|", "~", "@"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "Ancestor", "ClosingPeriod", "Cousin", ".CurrentMember", ".DataMember",
+      ".Defaultmember", ".FirstChild", ".FirstSibling", ".Ignore", ".Item",
+      ".Lag", ".LastChild", ".LastSibling", ".Lead", "LinkMember", "Members",
+      ".NextMember", "OpeningPeriod", "ParallelPeriod", ".Parent",
+      ".PrevMember", "StrToMember", "ValidMeasure"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "CalculationPassValue", "CoalesceEmpty", "Generate", "IIf", "LookupCube",
+      "MemberToStr", ".Name", ".Properties", "SetToStr", "TupleToStr",
+      ".UniqueName", "UserName"
+    ]},
+    {"group": 7, "range": "GLOBAL", "words": [
+      ".Current", ".Item", "StrToTuple"
+    ]},
+    {"group": 8, "range": "GLOBAL", "words": [
+      ".Dimension", "Dimensions", ".Hierarchy", ".Level", "Levels"
+    ]},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

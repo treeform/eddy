@@ -1,0 +1,40 @@
+{
+  "name": "awk",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "HEXADECIMALMARK": "0x",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "#",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "break", "continue", "else", "for", "function", "if", "int", "while",
+      "next", "delete", "system", "exit", "print", "printf", "getline", "atan2",
+      "cos", "sin", "exp", "log", "sqrt", "int", "rand", "srand", "gsub",
+      "index", "length", "match", "split", "sprintf", "sub", "substr",
+      "tolower", "toupper", "close"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "BEGIN", "END"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "ARGC", "ARGV", "CONVFMT", "ENVIRON", "FILENAME", "FNR", "FS", "NF", "NR",
+      "OFS", "ORS", "OFMT", "RLENGTH", "RS", "RSTART", "SUBSEP"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": []},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

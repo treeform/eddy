@@ -1,0 +1,53 @@
+{
+  "name": "rte",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "KEYWORDPREFIX": "#",
+    "HEXADECIMALMARK": "0x",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "LINECOMMENT": "!",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": []},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "TRUE", "FALSE", "PARAMETERS", "ARGC", "ARGV", "PROCESS_ERRONEOUS",
+      "RETURN_BUFFER", "FILL_CHAR", "OUTPUT", "INPUT", "LOGGING", "EOL", "EOF",
+      "NL", "MESSAGE", "SEGMENT", "SEGMENTS", "GROUP", "AGENCY", "RELEASE",
+      "VERSION", "LOGLEVEL", "LINE"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "#define", "#elif", "#else", "#endif", "#error", "#if", "#ifdef",
+      "#ifndef", "#include", "#line", "#pragma", "#printf", "#undef"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "%@(#)"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "message", "building", "receiving", "passthru", "base", "autoflush",
+      "begin", "endbegin", "line", "endline", "segment", "endsegment",
+      "default", "enddefault", "end", "endend", "function", "endfunction",
+      "return", "inline", "endinline", "if", "then", "else", "endif", "while",
+      "do", "in", "endwhile", "switch", "case", "default", "endswitch", "break",
+      "continue", "and", "not", "or", "background", "exec", "spawn", "system",
+      "exit", "find", "new", "valid", "edierrordump", "edierrorlist",
+      "nextmessage", "close", "copy", "link", "load", "read", "rename", "print",
+      "log", "debug", "build", "substr", "compare", "index", "length", "number",
+      "peel", "strip", "replace", "split", "tolower", "toupper", "put", "flush",
+      "pick", "redirect", "remove", "time"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

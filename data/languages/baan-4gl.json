@@ -1,0 +1,42 @@
+{
+  "name": "baan-4gl",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "KEYWORDPREFIX": "#",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "|",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "auto", "break", "case", "char", "const", "continue", "default", "do",
+      "double", "domain", "endfor", "else", "enum", "extern", "endif",
+      "endwhile", "endcase", "float", "for", "function", "goto", "if", "int",
+      "long", "on", "register", "return", "short", "switch", "string",
+      "typedef", "table", "then", "union", "unsigned", "void", "volatile",
+      "while", "#define", "#include", "#elif", "#if", "#line", "#else",
+      "#ifdef", "#pragma", "#endif", "#ifndef", "#undef", "#ident"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "after", "before", "check", "changes", "declaration", "display", "init",
+      "input", "program", "when"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "again", "choice", "field", "form", "functions"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "and", "as", "endselect", "from", "order", "or", "refers", "select",
+      "selectdo", "selectempty", "selecteos", "where"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "export", "import"
+    ]}
+  ]
+}

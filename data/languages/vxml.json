@@ -1,0 +1,71 @@
+{
+  "name": "vxml",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "KEYWORDPREFIX": "&",
+    "HEXADECIMALMARK": "#",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "QUOTATIONMARKRANGE": "RANGE2",
+    "BLOCKCOMMENTON": "<!-",
+    "BLOCKCOMMENTOFF": "-->",
+    "RANGE2BEG": "<",
+    "RANGE2END": ">",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": []},
+    {"group": 1, "range": "GLOBAL", "words": []},
+    {"group": 2, "range": "GLOBAL", "words": []},
+    {"group": 3, "range": "GLOBAL", "words": []},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "RANGE2", "words": [
+      "assign", "audio", "block", "break", "catch", "choice", "clear", "data",
+      "disconnect", "else", "elseif", "emphasis", "enumerate", "error", "exit",
+      "field", "filled", "foreach", "form", "goto", "grammar", "help", "if",
+      "initial", "link", "log", "menu", "meta", "noinput", "nomatch", "object",
+      "option", "param", "prompt", "property", "record", "reprompt", "return",
+      "script", "subdialog", "submit", "throw", "transfer", "value", "var",
+      "voice", "vxml", "grammar", "meta", "metadata", "lexicon", "rule",
+      "token", "ruleref", "item", "one-of", "example", "tag", "weight", "break",
+      "desc", "emphasis", "lexicon", "mark", "metadata", "paragraph", "phoneme",
+      "prosody", "say-as", "sentence", "sub", "voice"
+    ]},
+    {"group": 6, "range": "RANGE2", "words": [
+      "id", "scope", "name", "expr", "value", "cond", "dtmf", "accept", "next",
+      "event", "eventexpr", "message", "messageexpr", "namelist", "src",
+      "srcexpr", "method", "enctype", "mode", "charset", "label", "maxage",
+      "maxstale", "type", "slot", "modal", "classid", "codebase", "codetype",
+      "data", "type", "archive", "beep", "maxtime", "finalsilence", "dtmfterm",
+      "remove", "dest", "destexpr", "bridge", "connecttimeout", "transferaudio",
+      "aai", "aaiexpr", "version", "mode", "root", "tag-format", "bargein",
+      "bargeintype", "count", "timeout", "xml:lang", "xml:base", "speech",
+      "hotword", "nextitem", "expritem", "content", "http-equiv", "creator",
+      "rights", "subject", "confidencelevel", "sensitivity", "speedvsaccuracy",
+      "completetimeout", "incompletetimeout", "maxspeechtimeout",
+      "interdigittimeout", "termtimeout", "termchar", "documentfetchhint",
+      "documentmaxage", "documentmaxstale", "grammarfetchhint", "grammarmaxage",
+      "grammarmaxstale", "objectfetchhint", "objectmaxage", "objectmaxstale",
+      "scriptfetchhint", "scriptmaxage", "scriptmaxstale", "fetchaudio",
+      "fetchhint", "fetchaudiodelay", "fetchaudiominimum", "fetchtimeout",
+      "inputmodes", "universals", "maxnbest", "valuetype"
+    ]},
+    {"group": 7, "range": "RANGE2", "words": [
+      "session", "application", "document", "dialog", "_blank"
+    ]},
+    {"group": 8, "range": "GLOBAL", "words": [
+      "&aacute", "&agrave", "&acirc", "&amp", "&atilde", "&aring", "&auml",
+      "&aelig", "&ccedil", "&copy", "&eacute", "&egrave", "&ecirc", "&euml",
+      "&iacute", "&igrave", "&icirc", "&iuml", "&eth", "&gt", "&lt", "&nbsp",
+      "&ntilde", "&oacute", "&ograve", "&ocirc", "&otilde", "&ouml", "&oslash",
+      "&quot", "&reg", "&szlig", "&uacute", "&ugrave", "&ucirc", "&uuml",
+      "&yacute", "&thorn", "&trade", "&yuml"
+    ]},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

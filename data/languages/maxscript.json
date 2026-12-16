@@ -1,0 +1,69 @@
+{
+  "name": "maxscript",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "--",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "INDENTATIONON": "(",
+    "INDENTATIONOFF": ")",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "and", "as", "at", "by", "case", "catch", "continue", "do", "else",
+      "exit", "fn", "for", "from", "function", "global", "if", "in", "local",
+      "macroscript", "mapped", "not", "of", "off", "on", "or", "random",
+      "return", "select", "set", "then", "throw", "to", "try", "when", "where",
+      "while", "with"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "rollout", "slider", "button", "spinner", "checkbox", "pickButton",
+      "radioButtons", "messagebox", "querybox", "yesNoCancelBox",
+      "disableSceneRedraw", "enableSceneRedraw", "forceCompleteRedraw",
+      "redrawViews", "rcmenu", "createDialog", "destroyDialog", "groupBox",
+      "label", "editText", "closeRolloutFloater", "addRollout", "removeRollout",
+      "dropDownList", "listBox", "colorPicker", "timer"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "append", "collect", "findItem", "join", "delete", "group", "deleteItem"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "loadMaxFile", "getMaxOpenFilename", "getFilenameFile", "fileProperties",
+      "close", "openFile", "include", "getSavePath", "createFile",
+      "resetMaxFile", "getOpenFilename", "getSaveFileName", "skipToString",
+      "eof", "seek", "skipToString", "readLine", "skipToNextLine", "filePos",
+      "flush", "readValue", "readExpr", "execute", "deleteFile", "readChar",
+      "readChars", "readDelimitedString", "doesFileExist", "mergeMaxFile",
+      "saveMaxFile", "exportFile", "getFiles", "renameFile", "maxVersion",
+      "fetchMaxFile", "holdMaxFile"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "enumerateFiles", "classOf", "subAnim", "material", "textureMap",
+      "numSubs", "isKindOf", "superClassOf", "freeSceneBitmaps",
+      "getMeditMaterial", "getNumSubMtls"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "animate", "coordsys", "cloneNodes", "intersectRay", "isGroupHead",
+      "isGroupMember", "isValidNode", "maxOps", "rotate", "scale",
+      "spaceWarpObject", "sliderTime"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "filterString", "stringStream", "format", "print", "getFilenamePath",
+      "findString", "replace", "subString", "filenameFromPath",
+      "getFileModDate", "readDelimitedString", "trimLeft", "trimRight",
+      "openLog", "flushLog", "closeLog", "clearListener"
+    ]},
+    {"group": 7, "range": "GLOBAL", "words": [
+      "about", "parameters", "persistent", "plugin", "struct", "tool", "undo",
+      "utility", "DOSCommand", "floor", "collapseStack", "saveNodes", "gc",
+      "addModifier", "timeStamp", "localTime", "makeDir", "actionMan"
+    ]}
+  ]
+}

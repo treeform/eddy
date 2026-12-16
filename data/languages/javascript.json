@@ -1,0 +1,90 @@
+{
+  "name": "javascript",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "//",
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "break", "catch", "case", "continue", "debugger", "default", "delete",
+      "do", "else", "eval", "false", "for", "if", "in", "instanceof",
+      "function", "new", "return", "switch", "try", "true", "throw", "typeof",
+      "var", "void", "while", "with", "import", "labeled", "NaN"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "Array", "String", "Object", "Function", "Boolean", "Number", "Date",
+      "Error", "ActiveXObject", "GetObject", "VBArray", "MakeArray", "Infinity",
+      "Math", "Image", "RegExp", "Link", "Area", "Applet", "Anchor", "Plugin",
+      "Button", "Checkbox", "FileUpload", "Form", "Hidden", "Option",
+      "Password", "Radio", "Reset", "Select", "Submit", "Text", "Textarea"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "clientWidth", "pixelTop", "pixelLeft", "clientHeight", "innerWidth",
+      "innerHeight", "outerWidth", "outerHeight", "screenLeft", "screenTop",
+      "screenX", "screenY", "pageXOffset", "pageYOffset", "posLeft", "posTop",
+      "readyState"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "navigator", "frames", "window", "self", "top", "parent", "document",
+      "all", "parentWindow", "history", "location", "layers", "screen",
+      "embeds", "scripts", "applets", "forms", "styleSheets", "plugins",
+      "links", "anchors", "images", "event"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "appName", "appVersion", "userAgent", "appCodeName", "mimeTypes",
+      "systemLanguage", "userLanguage", "cookieEnabled", "platform", "suffixes",
+      "enabledPlugin", "getElementById", "this", "null", "arguments", "arity",
+      "constructor", "hasOwnProperty", "prototype", "callee", "caller",
+      "length", "undefined", "index", "input", "href", "referrer", "opener",
+      "name", "action", "method", "target", "selected", "selectedIndex",
+      "defaultSelected", "elements", "encoding", "form", "value",
+      "defaultValue", "action", "type", "closed", "checked", "defaultChecked",
+      "lastModified", "bgColor", "fgColor", "alinkColor", "linkColor",
+      "vlinkColor", "body", "src", "width", "height", "style", "title",
+      "protocol", "expires", "path", "secure", "cookie", "domain", "global",
+      "ignoreCase", "lastIndex", "lastMatch", "lastParen", "leftContext",
+      "multiline", "rightContext", "source", "statusbar", "toolbar", "status",
+      "toolbar", "E", "LN10", "LN2", "LOG10E", "LOG2E", "PI", "SQRT1_2",
+      "SQRT2"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "setDate", "setMonth", "setFullYear", "setYear", "setTime", "setDay",
+      "setHours", "setMinutes", "setSeconds", "getDate", "getMonth",
+      "getFullYear", "getYear", "getTime", "getDay", "getHours", "getMinutes",
+      "getSeconds", "getTimezoneOffset", "getTimeZoneOffset", "toGMTString",
+      "toLocaleString", "parseUTC", "parseFloat", "parseInt", "parse", "UTC",
+      "ceil", "floor", "round", "random", "sin", "cos", "acos", "abs", "asin",
+      "atan", "atan2", "exp", "log", "max", "min", "pow", "sqrt", "tan", "open",
+      "close", "write", "writeln", "reload", "replace", "toUpperCase",
+      "toLowerCase", "clearTimeout", "setTimeout", "setInterval",
+      "clearInterval", "prompt", "alert", "confirm", "back", "forward", "home",
+      "focus", "select", "blur", "substring", "toString", "match", "isNaN",
+      "indexOf", "lastIndexOf", "charAt", "charCodeAt", "split", "join",
+      "concat", "pop", "push", "reverse", "shift", "slice", "splice", "sort",
+      "unshift", "fixed", "fontcolor", "fontsize", "fromCharCode", "italics",
+      "link", "small", "strike", "sub", "substr", "sup", "resizeTo", "moveTo",
+      "moveBy", "scroll", "scrollBy", "scrollTo", "unescape", "escape",
+      "search", "play", "stop", "print", "find", "captureEvents",
+      "getSelection", "handleEvent", "releaseEvents", "routeEvent", "unwatch",
+      "valueOf", "watch", "big", "anchor", "blink", "bold", "compile", "exec",
+      "test", "reset", "submit", "click"
+    ]},
+    {"group": 7, "range": "GLOBAL", "words": [
+      "onAbort", "onBlur", "onChange", "onClick", "onDblClick", "onDragDrop",
+      "onError", "onFocus", "onKeyDown", "onKeyPress", "onKeyUp", "onLoad",
+      "onMouseDown", "onMouseMove", "onMouseOut", "onMouseOver", "onMouseUp",
+      "onMove", "onReset", "onResize", "onSelect", "onSubmit", "onUnload"
+    ]}
+  ]
+}

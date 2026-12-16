@@ -1,0 +1,71 @@
+{
+  "name": "xsl",
+  "rules": {
+    "QUOTATIONMARK2": "'",
+    "RANGE1BEG": "\"",
+    "RANGE1END": "\"",
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "<>=+*|,()[]'\"/:",
+    "KEYWORDPREFIX": "&",
+    "VARIABLEPREFIX": "$",
+    "ESCAPECHAR": "\\",
+    "HEXADECIMALMARK": "#",
+    "BLOCKCOMMENTON": "<!--",
+    "BLOCKCOMMENTOFF": "-->",
+    "RANGE2BEG": "<",
+    "RANGE2END": ">",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 5, "range": "RANGE2", "words": [
+      "?xml", "?xml-stylesheet", "xsl", "stylesheet", "output", "template",
+      "call-template", "apply-templates", "value-of", "variable", "param", "if",
+      "choose", "when", "otherwise", "for-each", "text", "msscript",
+      "apply-imports", "attribute", "attribute-set", "comment", "copy",
+      "copy-of", "decimal-format", "element", "fallback", "preserve-space",
+      "processing-instruction", "sort", "strip-space", "transform", "number",
+      "namespace-alias", "message", "key", "include", "import", "with-param",
+      "document", "function", "result-document", "!DOCTYPE", "!ENTITY",
+      "!ELEMENT", "!ATTLIST", "!NOTATION"
+    ]},
+    {"group": 3, "range": "RANGE2", "words": [
+      "type", "title", "media", "charset", "alternate", "xml:space", "preserve",
+      "default", "xml:lang"
+    ]},
+    {"group": 7, "range": "GLOBAL", "words": [
+      "&lt;", "&gt;", "&amp;"
+    ]},
+    {"group": 6, "range": "RANGE2", "words": [
+      "exclude-result-prefixes", "extension-element-prefixes", "version",
+      "encoding", "standalone", "method", "match", "indent", "name", "test",
+      "select", "value", "xmlns:xsl", "disable-output-escaping", "language",
+      "implements-prefix", "order", "data-type", "href", "use", "mode", "xmlns"
+    ]},
+    {"group": 4, "range": "RANGE1", "words": [
+      "count", "id", "last", "local-name", "max", "min", "name",
+      "namespace-uri", "position", "concat", "contains", "normalize-space",
+      "starts-with", "string", "string-length", "substring", "substring-after",
+      "substring-before", "translate", "ceiling", "floor", "number", "round",
+      "sum", "boolean", "false", "lang", "not", "true"
+    ]},
+    {"group": 5, "range": "RANGE1", "words": []},
+    {"group": 2, "range": "RANGE1", "words": [
+      "yes", "no", "html", "xml", "utf-8", "utf-16", "iso-10646-ucs-2",
+      "iso-10646-ucs-4", "iso-8859-1", "iso-8859-2", "iso-8859-9",
+      "iso-2022-jp"
+    ]},
+    {"group": 8, "range": "RANGE1", "words": [
+      "ancestor", "ancestor-or-self", "descendant", "descendant-or-self",
+      "attribute", "child", "following", "following-sibling", "namespace",
+      "parent", "preceding", "preceding-sibling", "self", "if", "then", "else"
+    ]},
+    {"group": 9, "range": "RANGE2", "words": [
+      "CDATA", "ID", "IDREF", "IDREFS", "ENTITY", "ENTITIES", "NMTOKEN",
+      "NMTOKENS", "^#REQUIRED", "^#IMPLIED", "^#FIXED"
+    ]}
+  ]
+}

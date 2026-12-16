@@ -1,0 +1,50 @@
+{
+  "name": "fortran77",
+  "rules": {
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": ",(){}[]-+*%/=\"'~!&|\\<>?:;#",
+    "QUOTATIONMARK1": "'",
+    "QUOTATIONMARK2": "\"",
+    "LINECOMMENT1ONFIRSTPOSITION": "C",
+    "LINECOMMENT2ONFIRSTPOSITION": "*",
+    "LINECOMMENT": "!",
+    "PAIRS1": "()",
+    "PAIRS2": "[]"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "ASSIGN", "BACKSPACE", "COMMON", "BLANK", "BLOCK", "DATA", "BN", "CALL",
+      "CLOSE", "COMMON", "CONTINUE", "DATA", "DIMENSION", "DO", "ELSE",
+      "ELSEIF", "END", "ENDFILE", "ENTRY", "EQUIVALENCE", "ERR", "EXTERNAL",
+      "FORMAT", "FUNCTION", "GO", "GOTO", "IF", "IMPLICIT", "INQUIRE", "OPEN",
+      "PAUSE", "PARAMETER", "PRINT", "PROGRAM", "READ", "RETURN", "REWIND",
+      "SAVE", "STOP", "SUBROUTINE", "THEN", "TO", "WHILE", "WRITE", "DOUBLE",
+      "PRECISION", "CHARACTER", "COMPLEX", "INTEGER", "LOGICAL", "REAL"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "ACCESS", "BLANK", "DIRECT", "EXIST", "ERR", "FILE", "FMT", "FORM",
+      "FORMATTED", "IOSTAT", "NAME", "NAMED", "NEXTREC", "NUMBER", "OPENED",
+      "REC", "RECL", "SEQUENTIAL", "STATUS", "UNFORMATTED", "UNIT", "ABS",
+      "ACOS", "AIMAG", "AINT", "ALOG", "ALOG10", "AMAX0", "AMAX1", "AMIN0",
+      "AMIN1", "AMOD", "ANINT", "ASIN", "ATAN", "ATAN2", "CABS", "CCOS", "CEXP",
+      "CHAR", "CLOG", "CMPLX", "CONJG", "COS", "COSH", "CSIN", "CSQRT", "DABS",
+      "DACOS", "DASIN", "DATAN", "DATAN2", "DBLE", "DCOS", "DCOSH", "DDIM",
+      "DEXP", "DIM", "DINT", "DPROD", "DNINT", "DSIGN", "DSIN", "DSINH",
+      "DSQRT", "DTAN", "DTANH", "EXP", "FLOAT", "IABS", "ICHAR", "IDIM",
+      "IDINT", "IDNINT", "IFIX", "INDEX", "INT", "ISIGN", "LEN", "LGE", "LGT",
+      "LLE", "LOG", "LOG10", "MAX", "MAX0", "MAX1", "MIN", "MIN0", "MIN1",
+      "MOD", "NINT", "SIGN", "SIN", "SINH", "SNGL", "SQRT", "TAN", "TANH"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      ".AND.", ".EQ.", ".EQV.", ".FALSE.", ".GE.", ".GT.", ".LE.", ".LT.",
+      ".NE.", ".NEQV.", ".NOT.", ".OR.", ".TRUE."
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": []},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}

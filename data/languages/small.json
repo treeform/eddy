@@ -1,0 +1,111 @@
+{
+  "name": "small",
+  "rules": {
+    "BLOCKCOMMENTON": "/*",
+    "BLOCKCOMMENTOFF": "*/",
+    "CASESENSITIVE": "NO",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "ESCAPECHAR": "\\",
+    "HEXADECIMALMARK": "0x",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "KEYWORDPREFIX": "#",
+    "LINECOMMENT": "//",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "assert", "break", "case", "continue", "default", "do", "else", "exit",
+      "for", "goto", "if", "return", "sleep", "switch", "while"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "char", "defined", "sizeof", "false", "true", "cellbits", "cellmax",
+      "cellmin", "charbits", "charmax", "charmin", "debug", "_Small", "bool",
+      "fixed", "float"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "#assert", "#define", "#else", "#emit", "#endif", "#endinput",
+      "#endscript", "#if", "#include", "#pragma", "align", "ctrlchar",
+      "dynamic", "library", "pack", "rational", "semicolon", "tabsize"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "const", "enum", "forward", "native", "new", "operator", "public",
+      "static", "stock"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "heapspace", "funcidx", "numargs", "getarg", "setarg", "strlen",
+      "strpack", "strunpack", "tolower", "toupper", "swapchars", "random",
+      "min", "max", "clamp", "getproperty", "setproperty", "deleteproperty",
+      "existproperty"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "plugin_init", "plugin_end", "plugin_log", "plugin_precache",
+      "client_infochanged", "client_connect", "client_disconnect",
+      "client_command", "client_putinserver", "inconsistent_file",
+      "register_plugin", "get_plugin", "get_pluginsnum", "precache_model",
+      "precache_sound", "set_user_info", "get_user_info", "set_localinfo",
+      "get_localinfo", "show_motd", "client_print", "engclient_print",
+      "console_print", "console_cmd", "register_event", "register_logevent",
+      "set_hudmessage", "show_hudmessage", "show_menu", "read_data",
+      "read_logdata", "read_logargc", "read_logargv", "parse_loguser",
+      "server_print", "is_map_valid", "is_user_bot", "is_user_hltv",
+      "is_user_connected", "is_user_connecting", "is_user_alive",
+      "is_dedicated_server", "is_linux_server", "get_user_attacker",
+      "get_user_aiming", "get_user_frags", "get_user_deaths", "get_user_armor",
+      "get_user_health", "get_user_index", "get_user_ip", "get_user_weapon",
+      "get_user_ammo", "num_to_word", "get_user_team", "get_user_time",
+      "get_user_ping", "get_user_origin", "get_user_weapons", "get_weaponname",
+      "get_user_name", "get_user_authid", "get_user_wonid", "get_user_userid",
+      "user_slap", "user_kill", "log_message", "log_to_file", "get_playersnum",
+      "get_players", "read_argv", "read_args", "read_argc", "read_flags",
+      "get_flags", "find_player", "remove_quotes", "client_cmd",
+      "engclient_cmd", "server_cmd", "set_cvar_string", "cvar_exists",
+      "remove_cvar_flags", "set_cvar_flags", "get_cvar_flags", "set_cvar_float",
+      "set_cvar_num", "set_cvar_float", "get_cvar_float", "get_cvar_string",
+      "get_mapname", "get_timeleft", "get_gametime", "get_maxplayers",
+      "get_modname", "get_time", "set_task", "remove_task", "set_user_flags",
+      "get_user_flags", "remove_user_flags", "register_clcmd",
+      "register_concmd", "register_srvcmd", "get_clcmd", "get_clcmdsnum",
+      "get_srvcmd", "get_srvcmdsnum", "get_concmd", "get_concmdsnum",
+      "register_menuid", "register_menucmd", "get_user_menu", "server_exec",
+      "emit_sound", "get_distance", "register_cvar", "random_float",
+      "random_num", "pause", "unpause", "get_user_msgid", "create_fakeclient",
+      "force_unmodified", "message_begin", "message_end", "write_byte",
+      "write_char", "write_short", "write_long", "write_entity", "write_angle",
+      "write_coord", "write_string", "get_cvar_num", "floatround"
+    ]},
+    {"group": 8, "range": "GLOBAL", "words": [
+      "contain", "containi", "replace", "add", "format", "format_args",
+      "num_to_str", "numtostr", "str_to_num", "strtonum", "equal", "equali",
+      "copy", "copyc", "setc", "parse", "strtolower", "strtoupper", "read_dir",
+      "read_file", "write_file", "delete_file", "file_exists", "cmd_access",
+      "access", "cmd_target"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "ADMIN_IMMUNITY", "ADMIN_RESERVATION", "ADMIN_KICK", "ADMIN_BAN",
+      "ADMIN_SLAY", "ADMIN_MAP", "ADMIN_CVAR", "ADMIN_CFG", "ADMIN_CHAT",
+      "ADMIN_VOTE", "ADMIN_PASSWORD", "ADMIN_RCON", "ADMIN_LEVEL_A",
+      "ADMIN_LEVEL_B", "ADMIN_LEVEL_C", "ADMIN_LEVEL_D", "ADMIN_LEVEL_E",
+      "ADMIN_LEVEL_F", "ADMIN_LEVEL_G", "ADMIN_LEVEL_H", "ADMIN_MENU",
+      "ADMIN_USER", "FLAG_KICK", "FLAG_TAG", "FLAG_AUTHID", "FLAG_IP",
+      "FLAG_NOPASS", "PLUGIN_CONTINUE", "PLUGIN_HANDLED", "PLUGIN_HANDLED_MAIN"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "set_user_listening", "get_user_listening", "set_user_godmode",
+      "get_user_godmode", "set_user_noclip", "get_user_noclip",
+      "set_user_frags", "set_user_armor", "set_user_health", "set_user_origin",
+      "set_user_rendering", "give_item", "set_user_hitzones",
+      "get_user_hitzones", "user_spawn", "set_user_maxspeed",
+      "get_user_maxspeed", "set_user_gravity", "get_user_gravity",
+      "set_user_money", "get_user_money", "get_user_wstats", "get_user_wrstats",
+      "get_user_stats", "get_user_rstats", "get_user_vstats", "get_user_astats",
+      "reset_user_wstats", "get_stats", "get_statsnum", "set_iaddress",
+      "send_udp_msg", "query_udp_msg", "crypt_data", "get_udp_status",
+      "challenge_rcon", "send_rcon_cmd"
+    ]}
+  ]
+}

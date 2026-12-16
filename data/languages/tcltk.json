@@ -1,0 +1,93 @@
+{
+  "name": "tcltk",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "MULTILINESTRINGCONSTANT": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "VARIABLEPREFIX": "$",
+    "SPECIALVARIABLECHARS": "*#'`!$@%",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "#",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "proc", "global", "return", "lindex", "llength", "lrange", "list",
+      "upvar", "case", "default", "eval", "window", "alias", "complete",
+      "array", "error", "variable", "info", "interp", "history", "glob", "pid",
+      "string", "trace", "unknown", "clock", "dde", "pkg_mkIndex", "split",
+      "append", "regsub", "regexp", "lappend", "lreplace", "concat", "set",
+      "linsert", "lsearch", "lsort", "expr", "join", "incr", "exec", "catch",
+      "unset", "echo", "format", "parray", "rename", "re_syntax", "scan",
+      "subst", "uplevel", "encoding", "pkg::create", "if", "then", "else",
+      "elseif", "switch", "while", "for", "foreach", "break", "continue",
+      "after", "bgerror", "vwait"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": []},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "auto_execok", "auto_import", "auto_load", "auto_mkindex",
+      "auto_mkindex_old", "auto_qualify", "auto_reset", "tcltest", "tclvars",
+      "namespace", "package"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": []},
+    {"group": 4, "range": "GLOBAL", "words": [
+      "expect", "exp_send", "exp_continue", "exp_internal", "exp_open",
+      "exp_pid", "exp_send_error", "exp_send_log", "exp_send_tty",
+      "exp_send_user", "exp_version", "expect_after", "expect_background",
+      "expect_before", "expect_tty", "expect_user", "fork", "interact",
+      "interpreter", "log_file", "log_user", "match)max", "overlay", "parity",
+      "remove_nulls", "send_error", "send_log", "send_tty", "send_user",
+      "spawn", "strace", "stty", "system", "timestamp", "trap", "wait"
+    ]},
+    {"group": 5, "range": "GLOBAL", "words": [
+      "configure", "forget", "slaves", "args", "body", "cmdcount", "commands",
+      "functions", "globals", "hostname", "level", "library", "loaded",
+      "locals", "nameofexecutable", "patchlevel", "procs", "script",
+      "sharedlibextension", "tclversion", "vars", "atime", "attributes",
+      "channels", "copy", "delete", "dirname", "executable", "exists",
+      "extension", "isdirectory", "isfile", "join", "lstat", "link", "mkdir",
+      "mtime", "nativename", "normalize", "owned", "pathtype", "readable",
+      "readlink", "rename", "rootname", "separator", "size", "split", "stat",
+      "system", "tail", "type", "volumes", "writable", "anymore", "donesearch",
+      "get", "names", "nextelement", "startsearch", "statistics", "keep",
+      "nextid", "redo", "substitute", "vdelete", "vinfo", "bytelength",
+      "compare", "equal", "first", "index", "is", "last", "length", "map",
+      "match", "range", "repeat", "replace", "reverse", "tolower", "totitle",
+      "toupper", "trim", "trimleft", "trimright", "wordend", "wordstart",
+      "clicks", "seconds"
+    ]},
+    {"group": 6, "range": "GLOBAL", "words": [
+      "bell", "destroy", "listbox", "radiobutton", "tk_chooseDirectory",
+      "tk_setPalette", "bind", "entry", "loadTk", "raise", "tk_dialog",
+      "tk_textCopy", "bindtags", "event", "lower", "scale",
+      "tk_focusFollowsMouse", "tk_textCut", "bitmap", "focus", "menu",
+      "scrollbar", "tk_focusNext", "tk_textPaste", "button", "font",
+      "menubutton", "selection", "tk_focusPrev", "tkerror", "canvas", "frame",
+      "message", "send", "tk_getOpenFile", "tkvars", "checkbutton", "grab",
+      "option", "spinbox", "tk_getSaveFile", "tkwait", "clipboard", "grid",
+      "options", "text", "tk_menuSetFocus", "toplevel", "colors", "image",
+      "pack", "tk", "tk_messageBox", "winfo", "console", "keysyms", "photo",
+      "tk_bisque", "tk_optionMenu", "wm", "cursors", "label", "place",
+      "tk_chooseColor", "tk_popup"
+    ]},
+    {"group": 7, "range": "GLOBAL", "words": [
+      "close", "open", "read", "puts", "gets", "fileevent", "eof", "fcopy",
+      "fconfigure", "filename", "fblocked", "file", "flush", "load", "binary",
+      "exit", "memory", "msgcat", "pwd", "cd", "resource", "registry", "seek",
+      "tell", "socket", "source", "time", "update", "Http"
+    ]},
+    {"group": 8, "range": "GLOBAL", "words": [
+      "tcl_startOfNextWord", "tcl_endOfWord", "tcl_findLibrary",
+      "tcl_startOfPreviousWord", "tcl_wordBreakAfter", "tcl_wordBreakBefore"
+    ]},
+    {"group": 9, "range": "GLOBAL", "words": [
+      "Safe", "Base", "Tcl"
+    ]}
+  ]
+}

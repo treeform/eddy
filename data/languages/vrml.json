@@ -1,0 +1,70 @@
+{
+  "name": "vrml",
+  "rules": {
+    "CASESENSITIVE": "YES",
+    "DELIMITERS": "~`!@#$%^&*()-+=|\\{}[]:;\"',.<>/?",
+    "KEYWORDPREFIX": "#",
+    "HEXADECIMALMARK": "0x",
+    "ESCAPECHAR": "\\",
+    "QUOTATIONMARK1": "\"",
+    "QUOTATIONMARK2": "'",
+    "LINECOMMENT": "#",
+    "INDENTATIONON": "{",
+    "INDENTATIONOFF": "}",
+    "PAIRS1": "()",
+    "PAIRS2": "[]",
+    "PAIRS3": "{}"
+  },
+  "keywords": [
+    {"group": 0, "range": "GLOBAL", "words": [
+      "Group", "Transform", "Inline", "Switch", "LOD", "Anchor", "Collision",
+      "Billboard", "Shape", "Appearance", "Box", "Cone", "Cylinder",
+      "ElevationGrid", "Extrusion", "IndexedFaceSet", "IndexedLineSet",
+      "PointSet", "Sphere", "Text", "Material", "Texture", "MovieTexture",
+      "PixelTexture", "TextureTransform", "Color", "Normal",
+      "TextureCoordinate", "Coordinate", "Normal", "Switch", "#VRML"
+    ]},
+    {"group": 1, "range": "GLOBAL", "words": [
+      "children", "description", "parameter", "url", "bboxCenter", "bboxSize",
+      "material", "texture", "textureTransform", "description", "loop", "pitch",
+      "startTime", "stoptime", "groundColor", "groundAngle", "skyColor",
+      "skyAngle", "frontUrl", "backUrl", "bottomUrl", "topUrl", "rightUrl",
+      "leftUrl", "axisOfRotation", "size", "collide", "proxy", "color", "key",
+      "keyValue", "bottomRadius", "height", "side", "bottom", "point", "radius",
+      "top", "ninAngle", "maxAngle", "enabled", "diskAngle", "offset",
+      "autoOffset", "on", "intensity", "ambientIntensity", "direction",
+      "xDimension", "xSpacing", "zDimension", "ySpacing", "colorPerVertex",
+      "normal", "normalPerVertex", "texCoord", "ccw", "solid", "creaseAngle",
+      "spine", "crossSection", "scale", "orientation", "beginCap", "endCap",
+      "convex", "fogType", "visibiliyRange", "size", "family", "style",
+      "horizontal", "leftToRight", "topToBottom", "language", "justify",
+      "spacing", "repeatS", "repeatT", "coord", "coordIndex", "colorIndex",
+      "range", "center", "level", "diffuseColor", "amientIntensity",
+      "specularColor", "emissiveColor", "shininess", "transparency", "speed",
+      "loop", "startTime", "stopTime", "avatarSize", "headlight", "speed",
+      "type", "visibilityLimit", "vector", "image", "minPosition",
+      "maxPosition", "location", "attenuation", "mustEvaluate", "directOutput",
+      "eventIn", "field", "eventOut", "appearance", "geometry", "source",
+      "intensity", "priority", "direction", "minFront", "maxFront", "minBack",
+      "maxBack", "spatialize", "beamWidth", "cutOffAngle", "whichChoice",
+      "choice", "string", "maxExtent", "length", "translation", "rotation",
+      "point", "cycleInterval", "scaleOrientation", "fieldOfView",
+      "description", "jump", "titel", "info"
+    ]},
+    {"group": 2, "range": "GLOBAL", "words": [
+      "SFBool", "SFColor", "MFColor", "SFFloat", "MFFlaot", "SFImage",
+      "SFInt32", "MFInt32", "SFNode", "MFNode", "SFRotation", "MFRoation",
+      "SFString", "MFString", "SFTime", "MFTime", "SFVec2f", "MFVec2f",
+      "SFVec3f", "MFVec3f"
+    ]},
+    {"group": 3, "range": "GLOBAL", "words": [
+      "EXTERNPROTO", "PROTO", "DEF", "USE", "ROUTE"
+    ]},
+    {"group": 4, "range": "GLOBAL", "words": []},
+    {"group": 5, "range": "GLOBAL", "words": []},
+    {"group": 6, "range": "GLOBAL", "words": []},
+    {"group": 7, "range": "GLOBAL", "words": []},
+    {"group": 8, "range": "GLOBAL", "words": []},
+    {"group": 9, "range": "GLOBAL", "words": []}
+  ]
+}
