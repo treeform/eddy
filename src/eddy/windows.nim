@@ -51,6 +51,8 @@ proc dispatch(editor: Editor, dropped: string) =
   ## Handles native dialogs outside the drawing pass and resumes editing.
   let command = editor.command
   editor.command = Idle
+  if not editor.allowed(command):
+    return
   try:
     var path = dropped
     if command == OpenFile and path.len == 0:

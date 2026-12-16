@@ -1,7 +1,9 @@
 import
   std/[math, unicode],
   bumpy, chroma, silky, vmath,
-  associations, documents, editors, highlights, pages, syntaxes
+  associations, documents, editors, highlights, pages, syntaxes, viewers
+
+from std/strutils import formatFloat, ffDecimal, insertSep
 
 from pixie import
   parseTtf, newImage, fill, HorizontalAlignment, VerticalAlignment
@@ -161,15 +163,16 @@ proc popup(editor: Editor, sk: Silky, x: float32) =
     ## Adds one row with a right-aligned shortcut.
     let
       area = rect(left, y, width, 29)
-      hover = enabled and sk.hit(area)
-      color = if enabled: Ink else: rgbx(125, 135, 151, 255)
+      available = enabled and editor.allowed(command)
+      hover = available and sk.hit(area)
+      color = if available: Ink else: rgbx(125, 135, 151, 255)
     sk.paint(rect(left - 1, y - 1, width + 2, 31), Edge)
     sk.paint(area, if hover: Hover else: Raised)
     sk.label(rect(left + 12, y, width - 20, 29), title, color)
     sk.label(
       rect(left, y, width - 12, 29),
       keys,
-      if enabled: Muted else: color,
+      if available: Muted else: color,
       RightAlign,
       "Small"
     )
@@ -193,7 +196,12 @@ proc popup(editor: Editor, sk: Silky, x: float32) =
     item("Copy", Modifier & "C", Copy, selected)
     item("Paste", Modifier & "V", Paste)
     item("Delete", "Del", Delete, selected)
-    item("Select All", Modifier & "A", SelectAll)
+    let select =
+      if editor.doc.large and editor.active == Body:
+        "Select Loaded Text"
+      else:
+        "Select All"
+    item(select, Modifier & "A", SelectAll)
   of SearchMenu:
     item("Find...", Modifier & "F", Find)
     item("Find Next", "F3", FindNext)
@@ -201,9 +209,10 @@ proc popup(editor: Editor, sk: Silky, x: float32) =
     item("Replace...", Modifier & "H", ShowReplace)
   of ViewMenu:
     let wrapKey = when defined(macosx): "Cmd+Option+Z" else: "Alt+Z"
-    item(if editor.wrap: "✓  Word Wrap" else: "Word Wrap", wrapKey, WordWrap)
+    let wrapping = editor.doc.large or editor.wrap
+    item(if wrapping: "✓  Word Wrap" else: "Word Wrap", wrapKey, WordWrap)
     let toggle =
-      if editor.syntax.enabled:
+      if editor.syntax.enabled and not editor.doc.large:
         "✓  Syntax Highlighting"
       else:
         "Syntax Highlighting"
@@ -280,6 +289,64 @@ proc searchBar(editor: Editor, sk: Silky, window: Window) =
     editor.input(sk, window, Replacement, rect(start, y + 4, x - start - 8, 28))
     editor.button(sk, rect(x, y + 4, 80, 28), "Replace", Replace)
     editor.button(sk, rect(x + 86, y + 4, 118, 28), "Replace All", ReplaceAll)
+
+proc updateSearch(editor: Editor, sk: Silky) =
+  ## Restarts live searches on input and yields to the UI between chunks.
+  let query = editor.values[Query]
+  if editor.command in {FindNext, FindPrevious}:
+    return
+  if query != editor.viewer.search.query:
+    editor.viewer.find(editor.doc, Body.box, query)
+  elif editor.viewer.searching:
+    editor.viewer.tick(editor.doc, Body.box)
+  if editor.viewer.searching:
+    sk.requestFrame()
+  editor.missed = query.len > 0 and editor.viewer.search.done and
+    editor.viewer.search.hits.len == 0
+
+proc fileStatus(editor: Editor, sk: Silky) =
+  ## Reports real byte positions and bounded results instead of line numbers.
+  let
+    width = sk.size.x
+    y = sk.size.y - Footer
+    offset = editor.viewer.offset
+    size = editor.doc.byteSize
+    percent = formatFloat(offset.float * 100 / size.float, ffDecimal, 1)
+    position =
+      "Byte " & insertSep($offset, ',') & " of " & insertSep($size, ',')
+    title =
+      if width >= 470:
+        "Large file  ·  Read-only"
+      else:
+        "Read-only"
+    endWidth = if width >= 470: 160'f else: 80'f
+    count = editor.viewer.search.hits.len
+    current = editor.viewer.current
+    resultText =
+      if editor.missed:
+        "No matches"
+      elif editor.viewer.searching and current >= count:
+        "Searching…"
+      elif count > 0:
+        let suffix =
+          if editor.viewer.search.limited or editor.viewer.searching: "+"
+          else: ""
+        $(current + 1) & " of " & insertSep($count, ',') & suffix & " matches"
+      else:
+        ""
+  sk.paint(rect(0, y, width, Footer), Panel)
+  sk.paint(rect(0, y, width, 1), Edge)
+  sk.label(rect(15, y, endWidth, Footer), title, Accent, font = "Small")
+  let
+    x = endWidth + 21
+    label =
+      if width >= 650: position & "   " & percent & "%"
+      else: percent & "%"
+    w = sk.getTextSize("Small", label).x + 5
+    available = width - x - 14
+  if w + sk.getTextSize("Small", resultText).x <= available:
+    sk.label(rect(x, y, w, Footer), label, Muted, font = "Small")
+  sk.label(rect(x, y, available, Footer), resultText, Ink, RightAlign, "Small")
 
 proc status(editor: Editor, sk: Silky) =
   ## Shows the logical cursor, character count, wrap mode and file format.
@@ -501,7 +568,7 @@ proc prompt(editor: Editor, sk: Silky, window: Window) =
   elif enter:
     editor.command = SaveFile
 
-proc draw*(editor: Editor, sk: Silky, window: Window) =
+proc drawFrame(editor: Editor, sk: Silky, window: Window) =
   ## Routes pointer input to the topmost surface before drawing the text.
   let
     modal = editor.pending != Idle or editor.error.len > 0
@@ -519,10 +586,15 @@ proc draw*(editor: Editor, sk: Silky, window: Window) =
   var top = Header
   if editor.finding:
     editor.searchBar(sk, window)
+    if editor.doc.large and editor.finding:
+      editor.updateSearch(sk)
     top += (if editor.replacing: 2 * Row else: Row) + 4
   let area = rect(0, top, sk.size.x, sk.size.y - top - Footer)
   editor.input(sk, window, Body, area)
-  editor.status(sk)
+  if editor.doc.large:
+    editor.fileStatus(sk)
+  else:
+    editor.status(sk)
   sk.mousePos = mouse
   if modal:
     editor.prompt(sk, window)
@@ -532,3 +604,14 @@ proc draw*(editor: Editor, sk: Silky, window: Window) =
     editor.popup(sk, left)
   if sk.buttonReleased[MouseLeft]:
     editor.pressed = Idle
+
+proc draw*(editor: Editor, sk: Silky, window: Window) =
+  ## Stops a mapped view if the underlying file becomes unavailable.
+  try:
+    editor.drawFrame(sk, window)
+  except EddyError as error:
+    if not editor.doc.large:
+      raise
+    editor.execute(NewFile)
+    editor.error = error.msg
+    sk.requestFrame()

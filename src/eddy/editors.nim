@@ -1,7 +1,7 @@
 import
   std/[os, strutils, unicode],
   silky, silky/internal/inputs,
-  documents, syntaxes
+  documents, syntaxes, viewers
 
 const
   OffId* = "-off"
@@ -30,6 +30,7 @@ type
 
   Editor* = ref object
     doc*: Document
+    viewer*: Viewer
     syntax*: Syntax
     picker*: Picker
     pageFont*: FontAtlas
@@ -48,7 +49,20 @@ proc box*(field: Field): TextBoxState =
 
 proc dirty*(editor: Editor): bool =
   ## Includes undo and redo when comparing the buffer with its last save.
-  editor.values[Body] != editor.doc.text
+  not editor.doc.large and editor.values[Body] != editor.doc.text
+
+proc allowed*(editor: Editor, command: Command): bool =
+  ## Protects mapped data from editing commands while keeping Find editable.
+  if not editor.doc.large:
+    return true
+  case command
+  of SaveFile, SaveAs, ShowReplace, Replace, ReplaceAll, WordWrap,
+    ToggleSyntax, ChooseLanguage, ApplyLanguage:
+      false
+  of Undo, Redo, Cut, Paste, Delete:
+    editor.active != Body
+  else:
+    true
 
 proc name*(editor: Editor): string =
   ## Identifies the document in the unsaved changes prompt.
@@ -157,6 +171,8 @@ proc handle(
   let target = editor.active
   if target != field and event.kind in {TextInput, TextCommit}:
     # A shortcut and the first typed characters can share an input batch.
+    if target == Body and editor.doc.large:
+      return true
     let
       text = if event.kind == TextInput: $event.rune else: event.text
       selection = target.box.selection
@@ -190,6 +206,8 @@ proc handle(
     if target != field:
       return true
     let command = shortcut(event, target)
+    if not editor.allowed(command):
+      return true
     if command in {Find, ShowReplace, Escape, ChooseLanguage}:
       editor.execute(command)
       return true
@@ -234,20 +252,32 @@ proc close*(editor: Editor) =
   ## Releases input callbacks and buffers from Silky's widget registry.
   for field in Field:
     textBoxStates.del($field)
+  editor.viewer = Viewer()
+  editor.doc = Document()
 
 proc reset(editor: Editor, doc: Document) =
   ## Replaces the whole buffer without carrying undo history across files.
+  # Fetch the first page before releasing the previous document.
+  var viewer: Viewer
+  if doc.large:
+    viewer.page = doc.readWindow(0)
   editor.doc = doc
+  editor.viewer = move(viewer)
   editor.values[Body] = doc.text
   editor.active = Body
   editor.finding = false
   editor.replacing = false
   editor.missed = false
   editor.register(Body)
-  Body.box.setText(doc.text)
+  if doc.large:
+    Body.box.enabled = false
+    Body.box.setText(editor.viewer.page.text)
+    editor.syntax.associate("", "", [], true)
+  else:
+    Body.box.setText(doc.text)
+    editor.syntax.associate(doc.path, doc.text, Body.box.runes, true)
   Body.box.cursor = 0
   Body.box.selector = 0
-  editor.syntax.associate(doc.path, doc.text, Body.box.runes, true)
 
 proc search(editor: Editor, backwards = false) =
   ## Finds a literal match in either direction, wrapping once at the ends.
@@ -258,6 +288,10 @@ proc search(editor: Editor, backwards = false) =
   if query.len == 0:
     editor.finding = true
     editor.active = Query
+    return
+  if editor.doc.large:
+    editor.finding = true
+    editor.viewer.find(editor.doc, state, query, backwards)
     return
   let text = editor.values[Body]
   var pos = -1
@@ -334,6 +368,8 @@ proc edit(editor: Editor, command: Command) =
     state.selectAll()
   else:
     discard
+  if editor.doc.large and editor.active == Body:
+    return
   if editor.active == Body and count != state.undoStack.len:
     case command
     of Undo:
@@ -362,6 +398,8 @@ proc execute*(editor: Editor, command: Command, path = "") =
   ## Guards pending changes before updating the editor or its file.
   let menu = editor.menu
   editor.menu = Closed
+  if not editor.allowed(command):
+    return
   if editor.active == Filter:
     if command == ApplyLanguage:
       if editor.picker.rows.len == 0:
@@ -382,6 +420,7 @@ proc execute*(editor: Editor, command: Command, path = "") =
         editor.pending = Idle
       else:
         editor.finding = false
+        editor.viewer.cancel()
         editor.replacing = false
         editor.missed = false
         editor.active = Body
@@ -439,4 +478,8 @@ proc execute*(editor: Editor, command: Command, path = "") =
     of Idle, Escape, ApplyLanguage:
       discard
   except EddyError as error:
+    if command in {FindNext, FindPrevious}:
+      editor.viewer.cancel()
+      editor.finding = false
+      editor.active = Body
     editor.error = error.msg

@@ -1,7 +1,7 @@
 import
   std/[times, unicode],
   bumpy, chroma, silky, silky/internal/inputs, vmath,
-  documents, editors, lexers, syntaxes
+  documents, editors, lexers, slices, syntaxes, viewers
 
 when defined(silkyTesting):
   from silky/semantics import textInputs
@@ -244,46 +244,166 @@ proc publish(
   sk.textInputs.publishImeCaret(bounds, layer, mark)
   sk.textInputs.publishTextInput(input, layer, mark)
 
+proc browse(
+  editor: Editor,
+  state: TextBoxState,
+  event: InputEvent,
+  height: float32
+) =
+  ## Routes mapped navigation without passing edits into the document.
+  if state.onInput(state, event) or event.kind != InputKind.KeyDown:
+    return
+  let ctrl = event.super or (event.control and not event.alt)
+  case event.button
+  of KeyHome, KeyEnd, KeyUp, KeyDown:
+    let first = event.button in {KeyHome, KeyUp}
+    if event.button in {KeyHome, KeyEnd} or ctrl:
+      editor.viewer.seek(
+        editor.doc,
+        state,
+        if first: 0 else: editor.doc.byteSize
+      )
+    else:
+      state.scrollBy(if first: -state.lineHeight else: state.lineHeight, height)
+  of KeyPageUp, KeyPageDown:
+    let step = max(state.lineHeight, height - state.lineHeight)
+    state.scrollBy(if event.button == KeyPageUp: -step else: step, height)
+  of KeyC:
+    if ctrl:
+      editor.execute(Copy)
+  of KeyA:
+    if ctrl:
+      state.selectAll()
+  else:
+    discard
+
+proc position(
+  editor: Editor,
+  state: TextBoxState,
+  area: Rect
+) =
+  ## Applies a requested file position after local glyph layout is known.
+  let
+    target = state.locationRect(state.selector)
+    shift =
+      if editor.viewer.placement == AtMatch:
+        max(0'f, (area.h - state.lineHeight) / 2)
+      else:
+        0'f
+    limit = max(0'f, state.innerHeight - area.h)
+  state.scrollPos.y = clamp(target.y - shift, 0, limit)
+  editor.viewer.placement = Stationary
+
+proc fileScrollbar(
+  editor: Editor,
+  sk: Silky,
+  state: TextBoxState,
+  outer: Rect
+): bool =
+  ## Uses estimated rows for thumb size and exact byte ratios for seeking.
+  let
+    track = rect(outer.x + outer.w - 14, outer.y, 14, max(1'f, outer.h))
+    size = editor.doc.byteSize
+    rows = state.boxSize.y / max(1'f, state.lineHeight)
+    estimate = rows * EstimatedColumns.float32 / size.float32
+    thumb = min(track.h, max(26'f, track.h * estimate))
+    travel = track.h - thumb
+    atEnd = editor.viewer.page.offsets[^1] == size and
+      state.scrollPos.y + state.boxSize.y >= state.innerHeight - 0.5'f
+    fraction =
+      if atEnd: 1.0
+      else: editor.viewer.offset.float / size.float
+    inside = sk.mousePos.overlaps(track)
+  var y = track.y + fraction.float32 * travel
+  if inside and sk.buttonPressed[MouseLeft]:
+    editor.viewer.dragging = true
+    editor.viewer.grab =
+      if sk.mousePos.y in y .. y + thumb:
+        sk.mousePos.y - y
+      else:
+        thumb / 2
+  if not sk.buttonDown[MouseLeft]:
+    editor.viewer.dragging = false
+  if editor.viewer.dragging and travel > 0:
+    let
+      top = sk.mousePos.y - track.y - editor.viewer.grab
+      ratio = clamp(top.float / travel.float, 0.0, 1.0)
+      offset = int(ratio * size.float)
+    y = track.y + ratio.float32 * travel
+    if offset != editor.viewer.offset:
+      editor.viewer.seek(editor.doc, state, offset)
+      result = true
+  let color =
+    if inside or editor.viewer.dragging:
+      sk.cursor = Cursor(kind: PointerCursor)
+      rgbx(147, 162, 185, 255)
+    else:
+      rgbx(100, 113, 133, 255)
+  sk.drawRect(track.xy, track.wh, rgbx(32, 36, 45, 255))
+  sk.drawRect(vec2(track.x + 3, y), vec2(8, thumb), color)
+
 proc page*(editor: Editor, sk: Silky, window: Window, outer: Rect) =
   ## Renders a Silky text box with per-run colors and shared edit geometry.
   let
     state = Body.box
+    mapped = editor.doc.large
     font = sk.atlas.fonts["Editor"]
     area = rect(outer.xy + vec2(15), max(outer.wh - vec2(30), vec2(1)))
   state.boxSize = area.wh
-  state.wordWrap = editor.wrap
+  state.wordWrap = mapped or editor.wrap
 
   proc layout() =
     ## Refreshes positions only when the document or its metrics changed.
     state.computeLayout(font, area.w)
     editor.pageFont = font
-    editor.pageWidth = state.innerWidth()
+    editor.pageWidth = if mapped: area.w else: state.innerWidth()
 
   if state.dirty or state.lastMaxWidth != area.w or
-    editor.pageFont != font or editor.pageWrap != editor.wrap:
-      editor.pageWrap = editor.wrap
+    editor.pageFont != font or editor.pageWrap != state.wordWrap:
+      editor.pageWrap = state.wordWrap
       layout()
+  if mapped and editor.viewer.placement != Stationary:
+    editor.position(state, area)
   if sk.mousePos.overlaps(outer) and window.scrollDelta.y != 0:
     state.scrollBy(window.scrollDelta.y * ScrollSpeed, area.h)
   state.pointer(sk, window, area)
-  sk.textInputs.submitInput(window, $Body, state.focused, true)
+  sk.textInputs.submitInput(window, $Body, state.focused, not mapped)
   if state.focused:
     let events = sk.textInputs.takeInput()
     for event in events:
       if state.dirty and event.kind == InputKind.KeyDown:
         layout()
-      editor.process(state, event)
-    if events.len > 0:
+      if mapped:
+        editor.browse(state, event, area.h)
+      else:
+        editor.process(state, event)
+    if not mapped and events.len > 0:
       if state.dirty:
         layout()
       editor.values[Body] = state.getText()
       state.scrollToCursor()
+  if mapped:
+    if editor.viewer.placement != Stationary:
+      if state.dirty:
+        layout()
+      editor.position(state, area)
+    let
+      rows = state.visible()
+      dy = state.scrollPos.y - state.locationRect(rows.a).y
+    if editor.viewer.recenter(editor.doc, state, rows):
+      layout()
+      let anchor = editor.viewer.page.runeIndex(editor.viewer.offset)
+      state.scrollPos.y = state.locationRect(anchor).y + dy
+    if editor.fileScrollbar(sk, state, outer):
+      if state.dirty:
+        layout()
+      editor.position(state, area)
   let
     maxY = max(0'f, state.innerHeight - area.h)
     maxX = max(0'f, editor.pageWidth + CursorWidth - area.w)
   state.scrollPos.y = clamp(state.scrollPos.y, 0, maxY)
   state.scrollPos.x = clamp(state.scrollPos.x, 0, maxX)
-  if editor.wrap:
+  if state.wordWrap:
     state.scrollPos.x = 0
   let
     origin = area.xy - state.scrollPos
@@ -298,7 +418,7 @@ proc page*(editor: Editor, sk: Silky, window: Window, outer: Rect) =
     ):
       sk.drawRect(origin + r.xy, r.wh, rgbx(47, 83, 148, 165))
   sk.drawRuns(state, origin, rows, editor.syntax.cache.tokens)
-  if state.focused:
+  if state.focused and not mapped:
     let
       local = state.locationRect(state.cursor)
       caret = rect(origin + local.xy, local.wh)
@@ -307,6 +427,8 @@ proc page*(editor: Editor, sk: Silky, window: Window, outer: Rect) =
     sk.requestCursorFrame(window, state, area)
     editor.publish(sk, area, caret, rows)
   sk.popClipRect()
+  if mapped:
+    return
   sk.drawScrollbars(
     state,
     window,

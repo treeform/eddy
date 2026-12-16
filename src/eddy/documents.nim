@@ -1,10 +1,12 @@
-import std/[os, strutils, tempfiles, unicode]
+import
+  std/[memfiles, os, strutils, tempfiles, unicode],
+  searches, slices
 
 when defined(posix):
   from std/posix import access, F_OK, W_OK
 
 const
-  MaxFileSize = 2 * 1024 * 1024
+  LargeFileThreshold* {.intdefine.} = 2 * 1024 * 1024
   BomBytes = "\xEF\xBB\xBF"
 
 type
@@ -13,11 +15,57 @@ type
   LineEnding = enum
     LF, CRLF, CR
 
+  Mapping = object
+    file: MemFile
+
   Document* = object
-    ## Stores the last saved text with LF separators and no byte order mark.
+    ## Owns either a saved UTF-8 snapshot or a shared read-only mapping.
+    mapping: ref Mapping
     path*, text*: string
     bom*: bool
     ending: LineEnding
+
+proc `=destroy`(mapping: Mapping) {.raises: [].} =
+  ## Unmaps the file when the last copy of its document is released.
+  if mapping.file.mem != nil:
+    var file = mapping.file
+    try:
+      file.close()
+    except OSError as error:
+      debugEcho "Could not close mapped file: ", error.msg
+
+proc large*(doc: Document): bool {.inline, raises: [].} =
+  ## Identifies a mapped document without consulting the file system.
+  doc.mapping != nil
+
+proc byteSize*(doc: Document): int {.inline, raises: [].} =
+  ## Returns the original mapped size or the normalized snapshot length.
+  if doc.large: doc.mapping.file.size else: doc.text.len
+
+template mappedBytes(doc: Document): untyped =
+  ## Borrows the mapping without converting the whole file to a string.
+  cast[ptr UncheckedArray[char]](doc.mapping.file.mem).toOpenArray(
+    0, doc.byteSize - 1
+  )
+
+proc checkSize(doc: Document) {.raises: [EddyError].} =
+  ## A file truncated in place can have unmapped pages past the new EOF.
+  doAssert doc.large
+  try:
+    if getFileSize(doc.path) < doc.byteSize:
+      raise newException(EddyError, "The file shrank. Reopen " & doc.path)
+  except OSError as error:
+    raise newException(EddyError, "Cannot check " & doc.path & ": " & error.msg)
+
+proc readWindow*(doc: Document, offset: int): SliceText =
+  ## Decodes a small neighborhood of the requested raw file offset.
+  doc.checkSize()
+  decode(doc.mappedBytes, offset)
+
+proc scan*(doc: Document, search: var Search) =
+  ## Advances a bounded search while the mapping stays alive.
+  doc.checkSize()
+  search.step(doc.mappedBytes)
 
 proc lineEndingLabel*(doc: Document): string {.raises: [].} =
   ## Returns the line ending used when writing this document.
@@ -44,12 +92,23 @@ proc validText(text: string): bool {.raises: [].} =
   true
 
 proc loadDocument*(path: string): Document {.raises: [EddyError].} =
-  ## Opens a UTF-8 file and remembers its first line ending and optional BOM.
+  ## Checks the size before deciding whether to load or map the file.
   if '\0' in path or not fileExists(path):
     raise newException(EddyError, "Cannot open file: " & path)
   try:
-    if getFileSize(path) > MaxFileSize:
-      raise newException(EddyError, "Eddy opens files up to 2 MiB.")
+    let size = getFileSize(path)
+    if size > LargeFileThreshold:
+      if size > int.high:
+        raise newException(EddyError, "File exceeds the address space.")
+      let mapping = new(Mapping)
+      mapping.file = memfiles.open(path, mode = fmRead)
+      if mapping.file.size != size:
+        raise newException(EddyError, "File changed while opening: " & path)
+      result.path = path
+      result.mapping = mapping
+      result.bom = size >= BomBytes.len and
+        equalMem(result.mapping.file.mem, BomBytes.cstring, BomBytes.len)
+      return
     let bytes = readFile(path)
     if not bytes.validText():
       raise newException(EddyError, "Expected a UTF-8 text file: " & path)
@@ -110,6 +169,8 @@ proc writeDocument(path, bytes: string) {.raises: [IOError, OSError].} =
 
 proc save*(doc: var Document, path, text: string) {.raises: [EddyError].} =
   ## Writes UTF-8 and updates the saved snapshot only after a successful save.
+  if doc.large:
+    raise newException(EddyError, "Large files are read-only.")
   if path.len == 0 or '\0' in path:
     raise newException(EddyError, "Enter a valid file name.")
   if not text.validText():
