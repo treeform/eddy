@@ -28,8 +28,16 @@
     <label for="nav-toggle" id="nav-overlay"></label>
     <div class="container">
       <h1 class="title">Index</h1>
-      Modules: <a href="eddy.html">eddy</a>, <a href="eddy/documents.html">eddy/documents</a>, <a href="eddy/languages.html">eddy/languages</a>.<br/><p /><h2>API symbols</h2>
-<dl><dt><a name="Document" href="#Document"><span>Document:</span></a></dt><dd><ul class="simple">
+      Modules: <a href="eddy.html">eddy</a>, <a href="eddy/documents.html">eddy/documents</a>, <a href="eddy/languages.html">eddy/languages</a>, <a href="eddy/searches.html">eddy/searches</a>, <a href="eddy/slices.html">eddy/slices</a>.<br/><p /><h2>API symbols</h2>
+<dl><dt><a name="byteSize" href="#byteSize"><span>byteSize:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="documents: proc byteSize(doc: Document): int" href="eddy/documents.html#byteSize%2CDocument">documents: proc byteSize(doc: Document): int</a></li>
+          </ul></dd>
+<dt><a name="decode" href="#decode"><span>decode:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="slices: proc decode(source: openArray[char]; target: int): SliceText" href="eddy/slices.html#decode%2CopenArray%5Bchar%5D%2Cint">slices: proc decode(source: openArray[char]; target: int): SliceText</a></li>
+          </ul></dd>
+<dt><a name="Document" href="#Document"><span>Document:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="documents: object Document" href="eddy/documents.html#Document">documents: object Document</a></li>
           </ul></dd>
@@ -49,6 +57,14 @@
 <li><a class="reference external"
           data-doc-search-tag="languages: object LanguageIndex" href="eddy/languages.html#LanguageIndex">languages: object LanguageIndex</a></li>
           </ul></dd>
+<dt><a name="large" href="#large"><span>large:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="documents: proc large(doc: Document): bool" href="eddy/documents.html#large%2CDocument">documents: proc large(doc: Document): bool</a></li>
+          </ul></dd>
+<dt><a name="LargeFileThreshold" href="#LargeFileThreshold"><span>LargeFileThreshold:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="documents: const LargeFileThreshold" href="eddy/documents.html#LargeFileThreshold">documents: const LargeFileThreshold</a></li>
+          </ul></dd>
 <dt><a name="lineEndingLabel" href="#lineEndingLabel"><span>lineEndingLabel:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="documents: proc lineEndingLabel(doc: Document): string" href="eddy/documents.html#lineEndingLabel%2CDocument">documents: proc lineEndingLabel(doc: Document): string</a></li>
@@ -65,6 +81,10 @@
 <li><a class="reference external"
           data-doc-search-tag="languages: proc loadLanguageIndex(path: string): LanguageIndex" href="eddy/languages.html#loadLanguageIndex%2Cstring">languages: proc loadLanguageIndex(path: string): LanguageIndex</a></li>
           </ul></dd>
+<dt><a name="MatchLimit" href="#MatchLimit"><span>MatchLimit:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="searches: const MatchLimit" href="eddy/searches.html#MatchLimit">searches: const MatchLimit</a></li>
+          </ul></dd>
 <dt><a name="normalizeLineEndings" href="#normalizeLineEndings"><span>normalizeLineEndings:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="documents: proc normalizeLineEndings(text: string): string" href="eddy/documents.html#normalizeLineEndings%2Cstring">documents: proc normalizeLineEndings(text: string): string</a></li>
@@ -77,15 +97,47 @@
 <li><a class="reference external"
           data-doc-search-tag="languages: proc parseLanguageIndex(json, path: string): LanguageIndex" href="eddy/languages.html#parseLanguageIndex%2Cstring%2Cstring">languages: proc parseLanguageIndex(json, path: string): LanguageIndex</a></li>
           </ul></dd>
+<dt><a name="readWindow" href="#readWindow"><span>readWindow:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="documents: proc readWindow(doc: Document; offset: int): SliceText" href="eddy/documents.html#readWindow%2CDocument%2Cint">documents: proc readWindow(doc: Document; offset: int): SliceText</a></li>
+          </ul></dd>
+<dt><a name="runeIndex" href="#runeIndex"><span>runeIndex:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="slices: proc runeIndex(slice: SliceText; offset: int): int" href="eddy/slices.html#runeIndex%2CSliceText%2Cint">slices: proc runeIndex(slice: SliceText; offset: int): int</a></li>
+          </ul></dd>
 <dt><a name="save" href="#save"><span>save:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="documents: proc save(doc: var Document; path, text: string)" href="eddy/documents.html#save%2CDocument%2Cstring%2Cstring">documents: proc save(doc: var Document; path, text: string)</a></li>
+          </ul></dd>
+<dt><a name="scan" href="#scan"><span>scan:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="documents: proc scan(doc: Document; search: var Search)" href="eddy/documents.html#scan%2CDocument%2CSearch">documents: proc scan(doc: Document; search: var Search)</a></li>
+          </ul></dd>
+<dt><a name="Search" href="#Search"><span>Search:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="searches: object Search" href="eddy/searches.html#Search">searches: object Search</a></li>
+          </ul></dd>
+<dt><a name="SliceText" href="#SliceText"><span>SliceText:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="slices: object SliceText" href="eddy/slices.html#SliceText">slices: object SliceText</a></li>
+          </ul></dd>
+<dt><a name="start" href="#start"><span>start:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="searches: proc start(search: var Search; query: string; origin: int; backwards = false)" href="eddy/searches.html#start%2CSearch%2Cstring%2Cint">searches: proc start(search: var Search; query: string; origin: int; backwards = false)</a></li>
+          </ul></dd>
+<dt><a name="step" href="#step"><span>step:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="searches: proc step(search: var Search; text: openArray[char]; budget = 2048 * 1024)" href="eddy/searches.html#step%2CSearch%2CopenArray%5Bchar%5D">searches: proc step(search: var Search; text: openArray[char]; budget = 2048 * 1024)</a></li>
+          </ul></dd>
+<dt><a name="WindowBytes" href="#WindowBytes"><span>WindowBytes:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="slices: const WindowBytes" href="eddy/slices.html#WindowBytes">slices: const WindowBytes</a></li>
           </ul></dd>
 </dl>
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-12-16 17:35:53 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-12-16 17:46:46 UTC</small>
       </div>
     </div>
   </div>

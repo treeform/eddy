@@ -1,0 +1,5 @@
+nimTitle	slices	eddy/slices.html	module eddy/slices		0
+nim	WindowBytes	eddy/slices.html#WindowBytes	const WindowBytes		4
+nim	SliceText	eddy/slices.html#SliceText	object SliceText		8
+nim	decode	eddy/slices.html#decode,openArray[char],int	proc decode(source: openArray[char]; target: int): SliceText		64
+nim	runeIndex	eddy/slices.html#runeIndex,SliceText,int	proc runeIndex(slice: SliceText; offset: int): int		99

@@ -1,0 +1,5 @@
+nimTitle	searches	eddy/searches.html	module eddy/searches		0
+nim	MatchLimit	eddy/searches.html#MatchLimit	const MatchLimit		1
+nim	Search	eddy/searches.html#Search	object Search		4
+nim	start	eddy/searches.html#start,Search,string,int	proc start(search: var Search; query: string; origin: int; backwards = false)		28
+nim	step	eddy/searches.html#step,Search,openArray[char]	proc step(search: var Search; text: openArray[char]; budget = 2048 * 1024)		79

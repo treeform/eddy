@@ -61,6 +61,9 @@
 
     <ul class="simple simple-toc" id="toc-list">
   <li>
+  <a class="reference reference-toplevel" href="#6" id="56">Imports</a>
+</li>
+<li>
   <details open>
     <summary><a class="reference reference-toplevel" href="#7" id="57">Types</a></summary>
     <ul class="simple simple-toc-section">
@@ -74,9 +77,26 @@
 </li>
 <li>
   <details open>
+    <summary><a class="reference reference-toplevel" href="#10" id="60">Consts</a></summary>
+    <ul class="simple simple-toc-section">
+      <li><a class="reference" href="#LargeFileThreshold" title="LargeFileThreshold {.intdefine.} = 2097152">LargeFileThreshold</a></li>
+
+    </ul>
+  </details>
+</li>
+<li>
+  <details open>
     <summary><a class="reference reference-toplevel" href="#12" id="62">Procs</a></summary>
     <ul class="simple simple-toc-section">
-      <ul class="simple nested-toc-section">lineEndingLabel
+      <ul class="simple nested-toc-section">byteSize
+  <li><a class="reference" href="#byteSize%2CDocument" title="byteSize(doc: Document): int">byteSize(doc: Document): int</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">large
+  <li><a class="reference" href="#large%2CDocument" title="large(doc: Document): bool">large(doc: Document): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">lineEndingLabel
   <li><a class="reference" href="#lineEndingLabel%2CDocument" title="lineEndingLabel(doc: Document): string">lineEndingLabel(doc: Document): string</a></li>
 
 </ul>
@@ -88,8 +108,16 @@
   <li><a class="reference" href="#normalizeLineEndings%2Cstring" title="normalizeLineEndings(text: string): string">normalizeLineEndings(text: string): string</a></li>
 
 </ul>
+<ul class="simple nested-toc-section">readWindow
+  <li><a class="reference" href="#readWindow%2CDocument%2Cint" title="readWindow(doc: Document; offset: int): SliceText">readWindow(doc: Document; offset: int): SliceText</a></li>
+
+</ul>
 <ul class="simple nested-toc-section">save
   <li><a class="reference" href="#save%2CDocument%2Cstring%2Cstring" title="save(doc: var Document; path, text: string)">save(doc: var Document; path, text: string)</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">scan
+  <li><a class="reference" href="#scan%2CDocument%2CSearch" title="scan(doc: Document; search: var Search)">scan(doc: Document; search: var Search)</a></li>
 
 </ul>
 
@@ -107,7 +135,13 @@
     <div id="tocRoot"></div>
     
     <p class="module-desc"></p>
-    <div class="section" id="7">
+    <div class="section" id="6">
+  <h1><a class="toc-backref" href="#6">Imports</a></h1>
+  <dl class="item">
+    <a class="reference external" href="searches.html">searches</a>, <a class="reference external" href="slices.html">slices</a>
+  </dl>
+</div>
+<div class="section" id="7">
   <h1><a class="toc-backref" href="#7">Types</a></h1>
   <dl class="item">
     <div id="Document">
@@ -116,9 +150,9 @@
   <span class="Identifier">bom</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span></pre></dt>
   <dd>
     
-    Stores the last saved text with LF separators and no byte order mark.
-    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L16" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L16" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    Owns either a saved UTF-8 snapshot or a shared read-only mapping.
+    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L21" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L21" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -127,8 +161,24 @@
   <dd>
     
     
-    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L11" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L11" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L13" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L13" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+
+  </dd>
+</div>
+
+  </dl>
+</div>
+<div class="section" id="10">
+  <h1><a class="toc-backref" href="#10">Consts</a></h1>
+  <dl class="item">
+    <div id="LargeFileThreshold">
+  <dt><pre><a href="#LargeFileThreshold"><span class="Identifier">LargeFileThreshold</span></a> {.<span class="Identifier">intdefine</span>.} <span class="Other">=</span> <span class="DecNumber">2097152</span></pre></dt>
+  <dd>
+    
+    
+    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L9" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L9" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -138,14 +188,40 @@
 <div class="section" id="12">
   <h1><a class="toc-backref" href="#12">Procs</a></h1>
   <dl class="item">
-    <div id="lineEndingLabel-procs-all">
+    <div id="byteSize-procs-all">
+  <div id="byteSize,Document">
+  <dt><pre><span class="Keyword">proc</span> <a href="#byteSize%2CDocument"><span class="Identifier">byteSize</span></a><span class="Other">(</span><span class="Identifier">doc</span><span class="Other">:</span> <a href="#Document"><span class="Identifier">Document</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">int</span> {.<span class="Identifier">inline</span><span class="Other">,</span> <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Returns the original mapped size or the normalized snapshot length.
+    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L41" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L41" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+
+  </dd>
+</div>
+
+</div>
+<div id="large-procs-all">
+  <div id="large,Document">
+  <dt><pre><span class="Keyword">proc</span> <a href="#large%2CDocument"><span class="Identifier">large</span></a><span class="Other">(</span><span class="Identifier">doc</span><span class="Other">:</span> <a href="#Document"><span class="Identifier">Document</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span class="Identifier">inline</span><span class="Other">,</span> <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Identifies a mapped document without consulting the file system.
+    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L37" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L37" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+
+  </dd>
+</div>
+
+</div>
+<div id="lineEndingLabel-procs-all">
   <div id="lineEndingLabel,Document">
   <dt><pre><span class="Keyword">proc</span> <a href="#lineEndingLabel%2CDocument"><span class="Identifier">lineEndingLabel</span></a><span class="Other">(</span><span class="Identifier">doc</span><span class="Other">:</span> <a href="#Document"><span class="Identifier">Document</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">string</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
     Returns the line ending used when writing this document.
-    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L22" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L22" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L70" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L70" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -157,9 +233,9 @@
     <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ReadDirEffect</span><span class="Other">,</span> <span class="Identifier">ReadIOEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    Opens a UTF-8 file and remembers its first line ending and optional BOM.
-    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L46" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L46" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    Checks the size before deciding whether to load or map the file.
+    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L94" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L94" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -172,8 +248,22 @@
   <dd>
     
     Converts Windows and classic Mac line breaks to LF.
-    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L26" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L26" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L74" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L74" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+
+  </dd>
+</div>
+
+</div>
+<div id="readWindow-procs-all">
+  <div id="readWindow,Document,int">
+  <dt><pre><span class="Keyword">proc</span> <a href="#readWindow%2CDocument%2Cint"><span class="Identifier">readWindow</span></a><span class="Other">(</span><span class="Identifier">doc</span><span class="Other">:</span> <a href="#Document"><span class="Identifier">Document</span></a><span class="Other">;</span> <span class="Identifier">offset</span><span class="Other">:</span> <span class="Identifier">int</span><span class="Other">)</span><span class="Other">:</span> <a href="slices.html#SliceText"><span class="Identifier">SliceText</span></a> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">EddyError</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ReadIOEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Decodes a small neighborhood of the requested raw file offset.
+    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L60" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L60" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -187,8 +277,22 @@
   <dd>
     
     Writes UTF-8 and updates the saved snapshot only after a successful save.
-    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L111" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L111" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L170" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L170" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+
+  </dd>
+</div>
+
+</div>
+<div id="scan-procs-all">
+  <div id="scan,Document,Search">
+  <dt><pre><span class="Keyword">proc</span> <a href="#scan%2CDocument%2CSearch"><span class="Identifier">scan</span></a><span class="Other">(</span><span class="Identifier">doc</span><span class="Other">:</span> <a href="#Document"><span class="Identifier">Document</span></a><span class="Other">;</span> <span class="Identifier">search</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="searches.html#Search"><span class="Identifier">Search</span></a><span class="Other">)</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">EddyError</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ReadIOEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Advances a bounded search while the mapping stays alive.
+    <a href="https://github.com/treeform/eddy/tree/master/src/eddy/documents.nim#L65" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/eddy/edit/devel/src/eddy/documents.nim#L65" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -204,7 +308,7 @@
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-12-16 17:35:52 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-12-16 17:46:46 UTC</small>
       </div>
     </div>
   </div>

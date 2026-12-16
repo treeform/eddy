@@ -1,7 +1,12 @@
 nimTitle	documents	eddy/documents.html	module eddy/documents		0
-nim	EddyError	eddy/documents.html#EddyError	object EddyError		11
-nim	Document	eddy/documents.html#Document	object Document		16
-nim	lineEndingLabel	eddy/documents.html#lineEndingLabel,Document	proc lineEndingLabel(doc: Document): string		22
-nim	normalizeLineEndings	eddy/documents.html#normalizeLineEndings,string	proc normalizeLineEndings(text: string): string		26
-nim	loadDocument	eddy/documents.html#loadDocument,string	proc loadDocument(path: string): Document		46
-nim	save	eddy/documents.html#save,Document,string,string	proc save(doc: var Document; path, text: string)		111
+nim	LargeFileThreshold	eddy/documents.html#LargeFileThreshold	const LargeFileThreshold		9
+nim	EddyError	eddy/documents.html#EddyError	object EddyError		13
+nim	Document	eddy/documents.html#Document	object Document		21
+nim	large	eddy/documents.html#large,Document	proc large(doc: Document): bool		37
+nim	byteSize	eddy/documents.html#byteSize,Document	proc byteSize(doc: Document): int		41
+nim	readWindow	eddy/documents.html#readWindow,Document,int	proc readWindow(doc: Document; offset: int): SliceText		60
+nim	scan	eddy/documents.html#scan,Document,Search	proc scan(doc: Document; search: var Search)		65
+nim	lineEndingLabel	eddy/documents.html#lineEndingLabel,Document	proc lineEndingLabel(doc: Document): string		70
+nim	normalizeLineEndings	eddy/documents.html#normalizeLineEndings,string	proc normalizeLineEndings(text: string): string		74
+nim	loadDocument	eddy/documents.html#loadDocument,string	proc loadDocument(path: string): Document		94
+nim	save	eddy/documents.html#save,Document,string,string	proc save(doc: var Document; path, text: string)		170
