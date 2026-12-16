@@ -1,0 +1,340 @@
+import
+  std/[os, strutils, unicode],
+  silky, silky/internal/inputs,
+  documents
+
+const
+  MaxUndoSteps = 256
+  MaxUndoRunes = 8 * 1024 * 1024
+
+type
+  Field* = enum
+    Body, Query, Replacement
+
+  Command* = enum
+    Idle, NewFile, OpenFile, SaveFile, SaveAs, Quit,
+    Undo, Redo, Cut, Copy, Paste, Delete, SelectAll,
+    Find, FindNext, FindPrevious, ShowReplace, Replace, ReplaceAll,
+    WordWrap, Escape, DiscardChanges
+
+  Menu* = enum
+    Closed, FileMenu, EditMenu, SearchMenu, ViewMenu
+
+  Editor* = ref object
+    doc*: Document
+    values*: array[Field, string]
+    active*: Field
+    menu*: Menu
+    wrap*, finding*, replacing*, missed*, done*: bool
+    command*, pending*, pressed*: Command
+    openPath*, error*: string
+
+proc box*(field: Field): TextBoxState =
+  ## Returns the Silky input named for this field.
+  textBoxStates[$field]
+
+proc dirty*(editor: Editor): bool =
+  ## Includes undo and redo when comparing the buffer with its last save.
+  editor.values[Body] != editor.doc.text
+
+proc name*(editor: Editor): string =
+  ## Uses the filename alone for the window title and save prompt.
+  if editor.doc.path.len == 0:
+    "Untitled"
+  else:
+    editor.doc.path.extractFilename()
+
+proc title*(editor: Editor): string =
+  ## Marks the window title as soon as the saved text changes.
+  (if editor.dirty: "*" else: "") & editor.name & " - Eddy"
+
+proc lineColumn*(state: TextBoxState): tuple[line, column: int] =
+  ## Counts Unicode characters and hard line breaks from one.
+  result = (1, 1)
+  for i in 0 ..< state.cursor:
+    if state.runes[i] == Rune(10):
+      inc result.line
+      result.column = 1
+    else:
+      inc result.column
+
+proc limitHistory*(state: TextBoxState) =
+  ## Caps Silky's full-buffer snapshots by count and total rune storage.
+  var
+    first = state.undoStack.len
+    budget = MaxUndoRunes
+  while first > 0 and state.undoStack.len - first < MaxUndoSteps:
+    budget -= state.undoStack[first - 1][0].len
+    if budget < 0:
+      break
+    dec first
+  if first > 0:
+    state.undoStack = state.undoStack[first .. ^1]
+
+proc shortcut(event: InputEvent, field: Field): Command =
+  ## Leaves ordinary typing, editing and navigation to Silky.
+  if event.button == KeyEscape:
+    return Escape
+  if event.button == KeyF3 or
+    (field == Query and event.button in {KeyEnter, NumpadEnter}):
+      return if event.shift: FindPrevious else: FindNext
+  if field == Replacement and event.button in {KeyEnter, NumpadEnter}:
+    return Replace
+  if event.alt and not event.control and event.button == KeyZ:
+    if not defined(macosx) or event.super:
+      return WordWrap
+  if event.super or (event.control and not event.alt):
+    case event.button
+    of KeyN:
+      return NewFile
+    of KeyO:
+      return OpenFile
+    of KeyS:
+      return if event.shift: SaveAs else: SaveFile
+    of KeyW, KeyQ:
+      return Quit
+    of KeyF:
+      return if event.alt: ShowReplace else: Find
+    of KeyH:
+      return ShowReplace
+    of KeyG:
+      return if event.shift: FindPrevious else: FindNext
+    else:
+      discard
+
+proc execute*(editor: Editor, command: Command, path = "")
+  ## Runs a command with a resolved filename, leaving canceled dialogs alone.
+
+proc handle(
+  editor: Editor,
+  field: Field,
+  state: TextBoxState,
+  event: InputEvent
+): bool =
+  ## Preserves event order and defers file dialogs until after the frame.
+  state.limitHistory()
+  let target = editor.active
+  if target != field and event.kind in {TextInput, TextCommit}:
+    # A shortcut and the first typed characters can share an input batch.
+    let text = if event.kind == TextInput: $event.rune else: event.text
+    target.box.pasteText(normalizeLineEndings(text))
+    editor.values[target] = target.box.getText()
+    return true
+  case event.kind
+  of InputKind.KeyDown:
+    let command = shortcut(event, target)
+    if command in {Find, ShowReplace, Escape}:
+      editor.execute(command)
+      return true
+    if command != Idle:
+      editor.command = command
+      return true
+    if event.button == KeyTab:
+      if field == Body:
+        state.typeCharacter(Rune(9))
+      elif editor.replacing:
+        editor.active = if field == Query: Replacement else: Query
+      else:
+        editor.active = Body
+      return true
+    if event.button == NumpadEnter and field == Body:
+      state.typeCharacter(Rune(10))
+      return true
+  of TextCommit:
+    if '\r' in event.text:
+      state.pasteText(normalizeLineEndings(event.text))
+      return true
+  else:
+    discard
+
+proc register(editor: Editor, field: Field) =
+  ## Installs one input hook with a stable field identifier.
+  let state = TextBoxState(singleLine: field != Body)
+  state.onInput = proc(state: TextBoxState, event: InputEvent): bool =
+    ## Handles shortcuts for the field that received this event.
+    editor.handle(field, state, event)
+  textBoxStates[$field] = state
+
+proc newEditor*(): Editor =
+  ## Creates one blank document and its two single-line search fields.
+  result = Editor()
+  for field in Field:
+    result.register(field)
+
+proc close*(editor: Editor) =
+  ## Releases input callbacks and buffers from Silky's widget registry.
+  for field in Field:
+    textBoxStates.del($field)
+
+proc reset(editor: Editor, doc: Document) =
+  ## Replaces the whole buffer without carrying undo history across files.
+  editor.doc = doc
+  editor.values[Body] = doc.text
+  editor.active = Body
+  editor.finding = false
+  editor.replacing = false
+  editor.missed = false
+  editor.register(Body)
+  Body.box.setText(doc.text)
+  Body.box.cursor = 0
+  Body.box.selector = 0
+
+proc search(editor: Editor, backwards = false) =
+  ## Finds a literal match in either direction, wrapping once at the ends.
+  let
+    query = editor.values[Query]
+    state = Body.box
+    selection = state.selection
+  if query.len == 0:
+    editor.finding = true
+    editor.active = Query
+    return
+  let text = editor.values[Body]
+  var pos = -1
+  if backwards:
+    let stop = text.runeOffset(selection.a)
+    if stop >= query.len:
+      pos = text.rfind(query, last = stop - 1)
+    if pos < 0:
+      pos = text.rfind(query)
+  else:
+    let start = text.runeOffset(selection.b)
+    if start >= 0:
+      pos = text.find(query, start = start)
+    if pos < 0:
+      pos = text.find(query)
+  editor.missed = pos < 0
+  if editor.missed:
+    editor.finding = true
+  else:
+    state.selector = text[0 ..< pos].runeLen
+    state.cursor = state.selector + query.runeLen
+    state.scrollToCursor()
+    state.resetBlink()
+
+proc changeMatches(editor: Editor, all: bool) =
+  ## Replaces a selected match or all matches as one undoable operation.
+  let
+    state = Body.box
+    query = editor.values[Query]
+    replacement = editor.values[Replacement]
+  if query.len == 0:
+    editor.active = Query
+    return
+  if all:
+    let text = editor.values[Body]
+    editor.missed = query notin text
+    if not editor.missed and query != replacement:
+      state.undoSave()
+      state.setText(text.replace(query, replacement), preserveSelection = true)
+      state.selector = state.cursor
+      editor.values[Body] = state.getText()
+  else:
+    if state.copyText() == query:
+      state.typeCharacters(replacement)
+      editor.values[Body] = state.getText()
+    editor.search()
+
+proc edit(editor: Editor, command: Command) =
+  ## Uses Silky's editing operations for the active field's menu commands.
+  let state = editor.active.box
+  case command
+  of Undo:
+    state.undo()
+  of Redo:
+    state.redo()
+  of Cut, Copy:
+    let text = if command == Cut: state.cutText() else: state.copyText()
+    if text.len > 0:
+      setClipboardString(text)
+  of Paste:
+    let text = getClipboardString()
+    if text.len > 0:
+      state.pasteText(normalizeLineEndings(text))
+  of Delete:
+    if state.cursor != state.selector:
+      state.delete()
+  of SelectAll:
+    state.selectAll()
+  else:
+    discard
+  editor.values[editor.active] = state.getText()
+  state.scrollToCursor()
+  state.resetBlink()
+
+proc finish(editor: Editor, command: Command) =
+  ## Commits a document transition only after any required save succeeds.
+  case command
+  of NewFile:
+    editor.reset(Document())
+  of OpenFile:
+    editor.reset(loadDocument(editor.openPath))
+  of Quit:
+    editor.done = true
+  else:
+    discard
+
+proc execute*(editor: Editor, command: Command, path = "") =
+  ## Guards pending changes before updating the editor or its file.
+  let menu = editor.menu
+  editor.menu = Closed
+  if command == Escape:
+    if menu == Closed:
+      if editor.pending != Idle or editor.error.len > 0:
+        editor.error = ""
+        editor.pending = Idle
+      else:
+        editor.finding = false
+        editor.replacing = false
+        editor.missed = false
+        editor.active = Body
+    return
+  if editor.error.len > 0 or
+    (editor.pending != Idle and command notin {DiscardChanges, SaveFile}):
+      return
+  try:
+    case command
+    of NewFile, OpenFile, Quit:
+      if command == OpenFile:
+        if path.len == 0:
+          return
+        editor.openPath = path
+      if editor.dirty:
+        editor.pending = command
+      else:
+        editor.finish(command)
+    of SaveFile, SaveAs, DiscardChanges:
+      let pending = editor.pending
+      editor.pending = Idle
+      if command != DiscardChanges:
+        let target =
+          if command == SaveFile and editor.doc.path.len > 0:
+            editor.doc.path
+          else:
+            path
+        if target.len == 0:
+          return
+        editor.doc.save(target, editor.values[Body])
+      editor.finish(pending)
+    of Undo .. SelectAll:
+      editor.edit(command)
+    of Find, ShowReplace:
+      editor.finding = true
+      editor.replacing = command == ShowReplace
+      editor.missed = false
+      editor.active = Query
+      let selected = Body.box.copyText()
+      if selected.len > 0 and '\n' notin selected:
+        editor.values[Query] = selected
+        Query.box.setText(selected)
+      Query.box.selectAll()
+    of FindNext, FindPrevious:
+      editor.search(command == FindPrevious)
+    of Replace, ReplaceAll:
+      editor.changeMatches(command == ReplaceAll)
+    of WordWrap:
+      editor.wrap = not editor.wrap
+    of Idle, Escape:
+      discard
+  except EddyError as error:
+    editor.error = error.msg

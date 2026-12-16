@@ -1,0 +1,392 @@
+import
+  std/[math, unicode],
+  bumpy, chroma, silky, vmath,
+  documents, editors
+
+from pixie import
+  parseTtf, newImage, fill, HorizontalAlignment, VerticalAlignment
+
+const
+  Mono = staticRead("../../data/JuliaMono-Regular.ttf")
+  Sans = staticRead("../../data/Rubik-Regular.ttf")
+  Paper = rgbx(23, 26, 33, 255)
+  Panel = rgbx(32, 36, 45, 255)
+  Raised = rgbx(43, 49, 61, 255)
+  Hover = rgbx(57, 65, 80, 255)
+  Edge = rgbx(54, 61, 74, 255)
+  Ink = rgbx(231, 235, 241, 255)
+  Muted = rgbx(168, 179, 198, 255)
+  Accent = rgbx(139, 222, 199, 255)
+  Header = 40.0'f
+  Footer = 30.0'f
+  Row = 36.0'f
+  Modifier = when defined(macosx): "Cmd+" else: "Ctrl+"
+  Titles = ["", "File", "Edit", "Search", "View"]
+  Icon = """<svg width="20" height="20" viewBox="0 0 20 20">
+    <rect x="2" y="2" width="16" height="17" rx="3" fill="#8bdec7"/>
+    <path d="M6 1v4M14 1v4M6 9h8M6 13h5" fill="none"
+      stroke="#20242d" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>"""
+
+proc sources*(): AtlasSources =
+  ## Embeds all UI assets so Eddy can run from any working directory.
+  let
+    atlas = newAtlasSources(1024, 2)
+    mono = parseTtf(Mono)
+    sans = parseTtf(Sans)
+  sans.fallbacks.add(mono)
+  atlas.addFont(sans, "Default", 14, dynamic = true)
+  atlas.addFont(sans, "Small", 13, dynamic = true)
+  atlas.addFont(mono, "Editor", 16, dynamic = true, monospace = true)
+  atlas.addSvg("notepad", Icon)
+
+  proc patch(name: string, color: ColorRGBX) =
+    ## Wraps one solid color as a stretchable Silky texture.
+    let tile = newImage(14, 14)
+    tile.fill(color)
+    atlas.addImage(name & ".9patch", tile)
+
+  patch("textbox", Paper)
+  patch("scrollbar.track", Panel)
+  patch("scrollbar", rgbx(100, 113, 133, 255))
+  atlas
+
+proc configure*(sk: Silky) =
+  ## Keeps tabs in the document while rendering each one four spaces wide.
+  sk.theme.frameFocusColor = rgbx(255, 255, 255, 255)
+  sk.theme.textColor = Ink
+  let font = sk.atlas.fonts["Editor"]
+  var space = font.entries[" "][0]
+  space.advance *= 4
+  font.lookup.entries[Rune(9)] = GlyphEntries(entries: @[space])
+
+proc paint(sk: Silky, area: Rect, color: ColorRGBX) =
+  ## Fills a region in logical window coordinates.
+  sk.drawRect(area.xy, area.wh, color)
+
+proc label(
+  sk: Silky,
+  area: Rect,
+  text: string,
+  color = Ink,
+  align = LeftAlign,
+  font = "Default"
+) =
+  ## Centers the label vertically while clipping to available space.
+  discard sk.drawText(
+    font,
+    text,
+    area.xy,
+    color,
+    maxWidth = area.w,
+    maxHeight = area.h,
+    hAlign = align,
+    vAlign = MiddleAlign
+  )
+
+proc hit(sk: Silky, area: Rect): bool =
+  ## Shows the pointer cursor over a clickable control.
+  if sk.mousePos.overlaps(area):
+    sk.cursor = Cursor(kind: PointerCursor)
+    return true
+
+proc button(
+  editor: Editor,
+  sk: Silky,
+  area: Rect,
+  text: string,
+  command: Command,
+  primary = false
+) =
+  ## Activates only when the same button receives a press and a release.
+  let hover = sk.hit(area)
+  if hover and sk.buttonPressed[MouseLeft]:
+    editor.pressed = command
+  if hover and sk.buttonReleased[MouseLeft] and editor.pressed == command:
+    editor.command = command
+  let color =
+    if primary and hover:
+      rgbx(172, 238, 219, 255)
+    elif primary:
+      Accent
+    elif hover:
+      Hover
+    else:
+      Raised
+  sk.paint(area, color)
+  sk.label(area, text, if primary: Paper else: Ink, CenterAlign)
+
+proc menuBar(editor: Editor, sk: Silky): float32 =
+  ## Draws the menu strip and locates the selected popup.
+  let width = sk.size.x
+  sk.paint(rect(0, 0, width, Header), Panel)
+  sk.paint(rect(0, Header - 1, width, 1), Edge)
+  sk.drawImage("notepad", vec2(14, 10))
+  var x = 43.0'f
+  for menu in FileMenu .. ViewMenu:
+    let
+      title = Titles[menu.ord]
+      w = ceil(sk.getTextSize("Default", title).x) + 22
+      area = rect(x, 5, w, Header - 10)
+      hover = sk.hit(area)
+    if hover:
+      if sk.buttonPressed[MouseLeft]:
+        editor.menu = if editor.menu == menu: Closed else: menu
+      elif editor.menu != Closed:
+        editor.menu = menu
+    if editor.menu == menu or hover:
+      sk.paint(area, Hover)
+    if editor.menu == menu:
+      result = x
+    sk.label(area, title, Ink, CenterAlign)
+    x += w
+  if width > x + 145:
+    if editor.dirty:
+      sk.label(
+        rect(x, 0, width - x - 92, Header),
+        "Modified",
+        Accent,
+        RightAlign
+      )
+    editor.button(sk, rect(width - 78, 6, 64, 27), "Save", SaveFile)
+
+proc popup(editor: Editor, sk: Silky, x: float32) =
+  ## Shows available commands and the keyboard equivalents for this platform.
+  let
+    state = editor.active.box
+    selected = state.cursor != state.selector
+    width = min(256.0'f, sk.size.x - 4)
+    left = min(x, sk.size.x - width - 2)
+  var y = Header - 3
+
+  proc item(title, keys: string, command: Command, enabled = true) =
+    ## Adds one row with a right-aligned shortcut.
+    let
+      area = rect(left, y, width, 29)
+      hover = enabled and sk.hit(area)
+      color = if enabled: Ink else: rgbx(125, 135, 151, 255)
+    sk.paint(rect(left - 1, y - 1, width + 2, 31), Edge)
+    sk.paint(area, if hover: Hover else: Raised)
+    sk.label(rect(left + 12, y, width - 20, 29), title, color)
+    sk.label(
+      rect(left, y, width - 12, 29),
+      keys,
+      if enabled: Muted else: color,
+      RightAlign,
+      "Small"
+    )
+    if hover and sk.buttonPressed[MouseLeft]:
+      editor.pressed = command
+    if hover and sk.buttonReleased[MouseLeft] and editor.pressed == command:
+      editor.command = command
+    y += 29
+
+  case editor.menu
+  of FileMenu:
+    item("New", Modifier & "N", NewFile)
+    item("Open...", Modifier & "O", OpenFile)
+    item("Save", Modifier & "S", SaveFile)
+    item("Save As...", Modifier & "Shift+S", SaveAs)
+    item("Quit", Modifier & "Q", Quit)
+  of EditMenu:
+    item("Undo", Modifier & "Z", Undo, state.undoStack.len > 0)
+    item("Redo", Modifier & "Shift+Z", Redo, state.redoStack.len > 0)
+    item("Cut", Modifier & "X", Cut, selected)
+    item("Copy", Modifier & "C", Copy, selected)
+    item("Paste", Modifier & "V", Paste)
+    item("Delete", "Del", Delete, selected)
+    item("Select All", Modifier & "A", SelectAll)
+  of SearchMenu:
+    item("Find...", Modifier & "F", Find)
+    item("Find Next", "F3", FindNext)
+    item("Find Previous", "Shift+F3", FindPrevious)
+    item("Replace...", Modifier & "H", ShowReplace)
+  of ViewMenu:
+    let wrapKey = when defined(macosx): "Cmd+Option+Z" else: "Alt+Z"
+    item(if editor.wrap: "✓  Word Wrap" else: "Word Wrap", wrapKey, WordWrap)
+  of Closed:
+    discard
+  if sk.buttonPressed[MouseLeft] and sk.mousePos.y >= Header and
+    not sk.mousePos.overlaps(rect(left, Header - 3, width, y - Header + 3)):
+      editor.menu = Closed
+
+proc input(
+  editor: Editor,
+  sk: Silky,
+  window: Window,
+  field: Field,
+  area: Rect
+) =
+  ## Draws the document and search inputs through the same Silky widget.
+  let
+    state = field.box
+    body = field == Body
+    previous = if editor.missed: editor.values[field] else: ""
+  sk.textStyle = if body: "Editor" else: "Default"
+  sk.theme.padding = if body: 15 else: 5
+  if sk.mousePos.overlaps(area):
+    sk.cursor = Cursor(kind: IBeamCursor)
+    if sk.buttonPressed[MouseLeft]:
+      editor.active = field
+  if editor.pending != Idle or editor.error.len > 0 or not window.focused:
+    state.focused = false
+  elif editor.active == field and not state.focused:
+    state.focus(sk, window, $field)
+  sk.at = area.xy
+  sk.textBox(
+    window,
+    $field,
+    editor.values[field],
+    max(40.0'f, area.w),
+    max(if body: 40.0'f else: 28.0'f, area.h),
+    wrapWords = body and editor.wrap,
+    singleLine = not body,
+    centerVertically = not body
+  )
+  if editor.missed and previous != editor.values[field]:
+    editor.missed = false
+  if not body and state.focused:
+    sk.paint(rect(area.x, area.y + area.h - 1, area.w, 1), Accent)
+  state.limitHistory()
+  sk.textStyle = "Default"
+
+proc searchBar(editor: Editor, sk: Silky, window: Window) =
+  ## Exposes literal search and optional replacement above the page.
+  let
+    width = sk.size.x
+    height = if editor.replacing: Row * 2 else: Row
+    start = if editor.replacing: 79.0'f else: 55.0'f
+    x = max(start + 55, width - 218)
+  sk.paint(rect(0, Header, width, height + 4), Panel)
+  sk.label(rect(15, Header, start - 15, Row), "Find", Muted)
+  editor.input(sk, window, Query, rect(start, Header + 4, x - start - 8, 28))
+  editor.button(sk, rect(x, Header + 4, 80, 28), "Previous", FindPrevious)
+  editor.button(sk, rect(x + 86, Header + 4, 70, 28), "Next", FindNext)
+  editor.button(sk, rect(x + 162, Header + 4, 42, 28), "×", Escape)
+  if editor.replacing:
+    let y = Header + Row
+    sk.label(rect(15, y, start - 15, Row), "Replace", Muted)
+    editor.input(sk, window, Replacement, rect(start, y + 4, x - start - 8, 28))
+    editor.button(sk, rect(x, y + 4, 80, 28), "Replace", Replace)
+    editor.button(sk, rect(x + 86, y + 4, 118, 28), "Replace All", ReplaceAll)
+
+proc status(editor: Editor, sk: Silky) =
+  ## Shows the logical cursor, character count, wrap mode and file format.
+  let
+    state = Body.box
+    (line, column) = state.lineColumn()
+    width = sk.size.x
+    y = sk.size.y - Footer
+    selected = abs(state.cursor - state.selector)
+    position = "Ln " & $line & ", Col " & $column
+    encoding = if editor.doc.bom: "UTF-8 BOM" else: "UTF-8"
+    wrap = if editor.wrap: "Wrap on" else: "Wrap off"
+    count =
+      if editor.missed:
+        "No matches"
+      elif selected > 0:
+        $selected & " selected"
+      elif state.runes.len == 1:
+        "1 character"
+      else:
+        $state.runes.len & " characters"
+  sk.paint(rect(0, y, width, Footer), Panel)
+  sk.paint(rect(0, y, width, 1), Edge)
+  sk.label(rect(15, y, 160, Footer), position, Muted, font = "Small")
+  if width >= 455 or editor.missed:
+    let x = 37 + sk.getTextSize("Small", position).x
+    sk.label(
+      rect(x, y, 165, Footer),
+      count,
+      if editor.missed: Accent else: Muted,
+      font = "Small"
+    )
+  if width >= 540:
+    let area = rect(width - 229, y, 74, Footer)
+    if sk.hit(area):
+      sk.paint(area, Raised)
+      if sk.buttonPressed[MouseLeft]:
+        editor.command = WordWrap
+    let color = if editor.wrap: Accent else: Muted
+    sk.label(area, wrap, color, CenterAlign, "Small")
+  if width >= 350:
+    let area = rect(width - 151, y, 85, Footer)
+    sk.label(area, encoding, Muted, CenterAlign, "Small")
+    sk.paint(rect(width - 60, y + 8, 1, Footer - 16), Hover)
+    sk.label(
+      rect(width - 56, y, 50, Footer),
+      editor.doc.lineEndingLabel,
+      Muted,
+      CenterAlign,
+      "Small"
+    )
+
+proc prompt(editor: Editor, sk: Silky, window: Window) =
+  ## Protects unsaved text and keeps file errors visible until dismissed.
+  let
+    error = editor.error.len > 0
+    w = min(420.0'f, sk.size.x - 16)
+    x = floor((sk.size.x - w) / 2)
+    y = max(0.0'f, floor((sk.size.y - 150) / 2))
+    right = x + w - 18
+    heading = if error: "File error" else: "Save changes before continuing?"
+    message =
+      if error:
+        editor.error
+      else:
+        "Unsaved changes to " & editor.name & " will be lost."
+  sk.paint(rect(vec2(0), sk.size), rgbx(0, 0, 0, 145))
+  sk.paint(rect(x, y, w, 150), Hover)
+  sk.paint(rect(x + 1, y + 1, w - 2, 148), Panel)
+  sk.label(rect(x + 18, y + 13, w - 36, 26), heading)
+  discard sk.drawText(
+    "Default",
+    message,
+    vec2(x + 18, y + 45),
+    Muted,
+    maxWidth = w - 36,
+    maxHeight = 52,
+    wordWrap = true
+  )
+  let
+    enter = window.buttonPressed[KeyEnter] or window.buttonPressed[NumpadEnter]
+    top = y + 103
+  if error:
+    editor.button(sk, rect(right - 70, top, 70, 30), "OK", Escape, true)
+  else:
+    editor.button(sk, rect(x + 18, top, 88, 30), "Discard", DiscardChanges)
+    editor.button(sk, rect(right - 154, top, 74, 30), "Cancel", Escape)
+    editor.button(sk, rect(right - 72, top, 72, 30), "Save", SaveFile, true)
+  if window.buttonPressed[KeyEscape] or (error and enter):
+    editor.command = Escape
+  elif enter:
+    editor.command = SaveFile
+
+proc draw*(editor: Editor, sk: Silky, window: Window) =
+  ## Routes pointer input to the topmost surface before drawing the text.
+  let
+    modal = editor.pending != Idle or editor.error.len > 0
+    mouse = sk.mousePos
+  sk.clearScreen(Paper)
+  for field in Field:
+    if field != editor.active:
+      field.box.focused = false
+  if modal:
+    sk.mousePos = vec2(-1)
+  let left = editor.menuBar(sk)
+  if editor.menu != Closed:
+    sk.mousePos = vec2(-1)
+  var top = Header
+  if editor.finding:
+    editor.searchBar(sk, window)
+    top += (if editor.replacing: 2 * Row else: Row) + 4
+  let area = rect(0, top, sk.size.x, sk.size.y - top - Footer)
+  editor.input(sk, window, Body, area)
+  editor.status(sk)
+  sk.mousePos = mouse
+  if modal:
+    editor.prompt(sk, window)
+  elif editor.menu != Closed:
+    editor.popup(sk, left)
+  if sk.buttonReleased[MouseLeft]:
+    editor.pressed = Idle

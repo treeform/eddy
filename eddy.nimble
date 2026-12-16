@@ -1,0 +1,16 @@
+version     = "0.1.0"
+author      = "Andre von Houck"
+description = "A small standalone plain text editor built with Silky."
+license     = "MIT"
+srcDir      = "src"
+binDir      = "bin"
+bin         = @["eddy"]
+
+requires "nim >= 2.2.4"
+requires "silky >= 0.2.0"
+requires "windy >= 0.5.0"
+requires "pixie >= 6.1.0"
+requires "chroma"
+requires "vmath"
+requires "bumpy"
+requires "opengl >= 1.2.6"

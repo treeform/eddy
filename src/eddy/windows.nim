@@ -1,0 +1,157 @@
+import
+  std/[os, strutils],
+  silky, vmath,
+  captures, dialogs, documents, editors, views
+
+when defined(macosx):
+  import macs
+
+const Usage = "Usage: eddy [--hidden] [--screenshot output.png] [file]"
+
+type Options = object
+  path, screenshot: string
+  hidden: bool
+
+proc options(): Options =
+  ## Accepts an optional document and an offscreen capture destination.
+  var
+    literal = false
+    nextPath = false
+  for arg in commandLineParams():
+    if nextPath:
+      result.screenshot = arg
+      nextPath = false
+    elif not literal and arg == "--":
+      literal = true
+    elif not literal and arg in ["-h", "--help"]:
+      echo Usage
+      quit(QuitSuccess)
+    elif not literal and arg == "--hidden":
+      result.hidden = true
+    elif not literal and arg == "--screenshot":
+      nextPath = true
+    elif not literal and arg.startsWith("--screenshot="):
+      result.screenshot = arg.split('=', 1)[1]
+      if result.screenshot.len == 0:
+        raise newException(EddyError, Usage)
+    elif result.path.len > 0 or (not literal and arg.startsWith("-")):
+      raise newException(EddyError, Usage)
+    else:
+      result.path = arg
+  if nextPath:
+    raise newException(EddyError, Usage)
+  if result.screenshot.len > 0:
+    result.hidden = true
+    if result.path.len > 0 and fileExists(result.screenshot) and
+      sameFile(result.path, result.screenshot):
+        raise newException(EddyError, "Choose a separate screenshot file.")
+
+proc dispatch(editor: Editor, dropped: string) =
+  ## Handles native dialogs outside the drawing pass and resumes editing.
+  let command = editor.command
+  editor.command = Idle
+  try:
+    var path = dropped
+    if command == OpenFile and path.len == 0:
+      path = chooseOpen()
+    elif command == SaveAs or
+      (command == SaveFile and editor.doc.path.len == 0):
+        path = chooseSave(editor.doc.path)
+    editor.execute(command, path)
+  except EddyError as error:
+    editor.menu = Closed
+    editor.pending = Idle
+    editor.error = error.msg
+
+proc run*() =
+  ## Opens one editor or renders the same view to an offscreen PNG.
+  let
+    args = options()
+    editor = newEditor()
+  defer:
+    editor.close()
+  if args.path.len > 0:
+    editor.execute(OpenFile, args.path)
+    if args.hidden and editor.error.len > 0:
+      raise newException(EddyError, editor.error)
+  let window = newWindow(
+    editor.title,
+    ivec2(860, 540),
+    visible = not args.hidden,
+    vsync = false
+  )
+  defer:
+    window.close()
+  let scale = max(1.0'f, window.contentScale)
+  window.size = (vec2(860, 540) * scale).ivec2
+  window.makeContextCurrent()
+  loadExtensions()
+  window.onFocusChange = proc() =
+    ## Let Silky recapture the selected field after a native dialog.
+    editor.active.box.focused = false
+  let sk = newSilky(window, sources(), scale)
+  sk.renderMode = OnDemandRender
+  sk.configure()
+
+  proc render() =
+    ## Rebuilds the atlas only when switching display scales.
+    let scale = max(1.0'f, window.contentScale)
+    if sk.uiScale != scale:
+      sk.uiScale = scale
+      sk.refreshAtlas()
+      sk.configure()
+    sk.beginUi(window, window.size)
+    editor.draw(sk, window)
+    sk.endUi()
+
+  if args.hidden:
+    if args.screenshot.len > 0:
+      capture(window.size, args.screenshot, render)
+      echo "Saved ", args.screenshot
+    else:
+      render()
+    return
+
+  when defined(macosx):
+    installAppEvents()
+  var
+    dropped: string
+    busy = false
+  window.onFileDropPaths = proc(paths: seq[string]) =
+    ## Treats a dropped file like Open, including unsaved change protection.
+    if paths.len > 0 and editor.pending == Idle and editor.error.len == 0:
+      dropped = paths[0]
+      editor.command = OpenFile
+      sk.requestFrame()
+
+  window.onCloseRequest = proc() =
+    ## Delays closing until the last queued text input has been processed.
+    window.closeRequested = false
+    if window.minimized:
+      window.minimized = false
+    editor.command = Quit
+    sk.requestFrame()
+
+  window.onFrame = proc() =
+    ## Draws on input, resize and cursor blink without a continuous redraw.
+    if busy or editor.done:
+      return
+    busy = true
+    defer:
+      busy = false
+    if not window.minimized and sk.needsFrame(window):
+      render()
+      window.swapBuffers()
+    if editor.command != Idle:
+      editor.dispatch(dropped)
+      dropped = ""
+      sk.requestFrame()
+    if window.title != editor.title:
+      window.title = editor.title
+
+  while not editor.done:
+    when defined(macosx):
+      if takeQuitRequest():
+        window.onCloseRequest()
+    let delay = if window.minimized: 100 else: sk.nextFrameDelay(window)
+    waitEvents(delay)
