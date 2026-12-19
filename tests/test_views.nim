@@ -73,12 +73,12 @@ block:
   doAssert Body.box.copyText() == "two"
   press(KeyEscape)
   doAssert window.textInput.id == $Body
-  click(115, 17)
+  click(77, 17)
   doAssert editor.menu == EditMenu
   click(110, 138)
   doAssert getClipboardString() == "two"
   doAssert editor.menu == Closed and Body.box.copyText() == "two"
-  click(228, 18)
+  click(190, 18)
   doAssert editor.menu == ViewMenu
   click(260, 53)
   doAssert editor.wrap
@@ -157,7 +157,7 @@ block:
   doAssert editor.syntax.cache.tokens[0] != Comment
   doAssert Body.box.copyText() == sample
   doAssert not editor.dirty and Body.box.undoStack.len == 0
-  click(228, 18)
+  click(190, 18)
   click(260, 79)
   doAssert not editor.syntax.enabled
   doAssert editor.syntax.cache.tokens.len == 0
@@ -305,7 +305,8 @@ block:
   frame()
   click(817, 20)
   doAssert editor.dirty and readFile(draft) == before
-  click(65, 20)
+  click(27, 20)
+  doAssert editor.menu == FileMenu
   click(100, 108)
   doAssert not editor.dirty and readFile(draft) == "enabled: true"
   window.typeText("\n")

@@ -24,11 +24,6 @@ const
   Row = 36.0'f
   Modifier = when defined(macosx): "Cmd+" else: "Ctrl+"
   Titles = ["", "File", "Edit", "Search", "View"]
-  Icon = """<svg width="20" height="20" viewBox="0 0 20 20">
-    <rect x="2" y="2" width="16" height="17" rx="3" fill="#8bdec7"/>
-    <path d="M6 1v4M14 1v4M6 9h8M6 13h5" fill="none"
-      stroke="#20242d" stroke-width="1.6" stroke-linecap="round"/>
-  </svg>"""
 
 proc sources*(): AtlasSources =
   ## Embeds all UI assets so Eddy can run from any working directory.
@@ -40,7 +35,6 @@ proc sources*(): AtlasSources =
   atlas.addFont(sans, "Default", 14, dynamic = true)
   atlas.addFont(sans, "Small", 13, dynamic = true)
   atlas.addFont(mono, "Editor", 16, dynamic = true, monospace = true)
-  atlas.addSvg("notepad", Icon)
 
   proc patch(name: string, color: ColorRGBX) =
     ## Wraps one solid color as a stretchable Silky texture.
@@ -123,8 +117,7 @@ proc menuBar(editor: Editor, sk: Silky): float32 =
   let width = sk.size.x
   sk.paint(rect(0, 0, width, Header), Panel)
   sk.paint(rect(0, Header - 1, width, 1), Edge)
-  sk.drawImage("notepad", vec2(14, 10))
-  var x = 43.0'f
+  var x = 5.0'f
   for menu in FileMenu .. ViewMenu:
     let
       title = Titles[menu.ord]
