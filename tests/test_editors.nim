@@ -9,22 +9,46 @@ proc typeText(editor: Editor, field: Field, text: string) =
   editor.values[field] = field.box.getText()
 
 block:
+  echo "Testing home directory boundaries in window titles"
+  let
+    editor = Editor()
+    home = getHomeDir().normalizedPath()
+    file = "My Projects" / "src" / "café.nim"
+  if home.isAbsolute and home != $DirSep:
+    editor.doc.path = home / file
+    doAssert editor.windowTitle() == "Eddy " & ("~" / file)
+    if home.extractFilename.len > 0:
+      editor.doc.path = (home & "-other") / file
+      doAssert editor.windowTitle() == "Eddy " & editor.doc.path
+  else:
+    editor.doc.path = file
+    doAssert editor.windowTitle() == "Eddy " & file.absolutePath()
+
+block:
   echo "Testing save, discard and cancel during file changes"
   let
     editor = newEditor()
     directory = createTempDir("eddy-", "", currentSourcePath.parentDir)
     draft = directory / "draft.txt"
     other = directory / "other.txt"
+    home = getHomeDir().normalizedPath()
+    otherTitle =
+      if home.isAbsolute and home != $DirSep and other.isRelativeTo(home):
+        "Eddy " & ("~" / relativePath(other, home))
+      else:
+        "Eddy " & other
   defer:
     editor.close()
     removeDir(directory)
 
   writeFile(other, "original")
+  doAssert editor.windowTitle() == "Eddy"
   editor.typeText(Body, "draft")
   editor.execute(OpenFile, other)
   doAssert editor.pending == OpenFile
   editor.execute(Escape)
   doAssert editor.pending == Idle and editor.dirty
+  doAssert editor.windowTitle() == "Eddy"
   doAssert editor.values[Body] == "draft"
 
   editor.execute(Quit)
@@ -34,15 +58,20 @@ block:
   editor.execute(SaveFile, draft)
   doAssert readFile(draft) == "draft"
   doAssert editor.doc.path == other and not editor.dirty
+  doAssert editor.windowTitle() == otherTitle
   editor.execute(Undo)
   doAssert Body.box.getText() == "original"
+  editor.execute(OpenFile, relativePath(other, getCurrentDir()))
+  doAssert editor.error.len == 0 and editor.windowTitle() == otherTitle
 
   editor.typeText(Body, "changed ")
   editor.execute(NewFile)
   doAssert editor.pending == NewFile
+  doAssert editor.windowTitle() == otherTitle
   editor.execute(DiscardChanges)
   doAssert readFile(other) == "original"
   doAssert editor.doc.path == "" and editor.values[Body] == ""
+  doAssert editor.windowTitle() == "Eddy"
   editor.execute(Undo)
   doAssert not editor.dirty
 
@@ -56,10 +85,12 @@ block:
   editor.execute(OpenFile, directory / "missing.txt")
   editor.execute(DiscardChanges)
   doAssert editor.error.len > 0 and editor.dirty
+  doAssert editor.windowTitle() == "Eddy"
   doAssert Body.box.getText() == "keep this"
   editor.execute(Escape)
   editor.execute(SaveAs, other)
   doAssert editor.doc.path == other and not editor.dirty
+  doAssert editor.windowTitle() == otherTitle
   editor.typeText(Body, "!")
   editor.execute(Undo)
   doAssert not editor.dirty

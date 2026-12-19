@@ -4,6 +4,7 @@ import
   documents, syntaxes, viewers
 
 const
+  AppName* = "Eddy"
   OffId* = "-off"
   MaxUndoSteps = 256
   MaxUndoRunes = 8 * 1024 * 1024
@@ -74,6 +75,26 @@ proc name*(editor: Editor): string =
     "Untitled"
   else:
     editor.doc.path.extractFilename()
+
+proc windowTitle*(editor: Editor): string {.raises: [].} =
+  ## Shows the full document path with the home directory shortened to ~.
+  var path = editor.doc.path
+  if path.len == 0:
+    return AppName
+  if not path.isAbsolute:
+    try:
+      path = getCurrentDir() / path
+    except OSError:
+      # Keep the original name if the working directory was removed.
+      return AppName & " " & path
+  path.normalizePath()
+  # An unset HOME can leave getHomeDir with just a directory separator.
+  var home = getHomeDir().normalizedPath()
+  if home.isAbsolute and home != $DirSep:
+    home.normalizePathEnd(trailingSep = true)
+    if path.startsWith(home):
+      path = "~" / path[home.len .. ^1]
+  AppName & " " & path
 
 proc lineColumn*(state: TextBoxState): tuple[line, column: int] =
   ## Counts Unicode characters and hard line breaks from one.

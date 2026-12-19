@@ -7,7 +7,6 @@ when defined(macosx):
   import macs
 
 const
-  AppName = "Eddy"
   Usage = "Usage: eddy [-r|--read-only] [--hidden] [--screenshot output.png] " &
     "[file]\n  -r, --read-only  Open all files in this session read-only."
 
@@ -89,7 +88,7 @@ proc run*() =
   when defined(macosx):
     setAppName(AppName)
   let window = newWindow(
-    AppName,
+    editor.windowTitle(),
     ivec2(860, 540),
     visible = not args.hidden,
     vsync = false
@@ -106,9 +105,10 @@ proc run*() =
   let sk = newSilky(window, sources(), scale)
   sk.renderMode = OnDemandRender
   sk.configure()
+  var titledPath = editor.doc.path
 
   proc render() =
-    ## Rebuilds the atlas only when switching display scales.
+    ## Keeps the display scale and window title in sync with the editor.
     let scale = max(1.0'f, window.contentScale)
     if sk.uiScale != scale:
       sk.uiScale = scale
@@ -117,6 +117,9 @@ proc run*() =
     sk.beginUi(window, window.size)
     editor.draw(sk, window)
     sk.endUi()
+    if titledPath != editor.doc.path:
+      titledPath = editor.doc.path
+      window.title = editor.windowTitle()
 
   if args.hidden:
     if args.screenshot.len > 0:
