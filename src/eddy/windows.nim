@@ -5,6 +5,8 @@ import
 
 when defined(macosx):
   import macs
+elif defined(windows):
+  import winicons
 
 const
   AppName = "Eddy"
@@ -94,6 +96,9 @@ proc run*() =
     visible = not args.hidden,
     vsync = false
   )
+  when defined(windows):
+    let icons = window.installIcons()
+    defer: icons.close()
   defer:
     window.close()
   let scale = max(1.0'f, window.contentScale)
