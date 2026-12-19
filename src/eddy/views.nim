@@ -35,6 +35,7 @@ proc sources*(): AtlasSources =
   atlas.addFont(sans, "Default", 14, dynamic = true)
   atlas.addFont(sans, "Small", 13, dynamic = true)
   atlas.addFont(mono, "Editor", 16, dynamic = true, monospace = true)
+  atlas.addFont(mono, "Hex", 7, dynamic = true, monospace = true)
 
   proc patch(name: string, color: ColorRGBX) =
     ## Wraps one solid color as a stretchable Silky texture.
@@ -149,7 +150,8 @@ proc popup(editor: Editor, sk: Silky, x: float32) =
   let
     state = editor.active.box
     selected = state.cursor != state.selector
-    width = min(256.0'f, sk.size.x - 4)
+    preferred = if editor.menu == ViewMenu: 308'f else: 256'f
+    width = min(preferred, sk.size.x - 4)
     left = min(x, sk.size.x - width - 2)
   var y = Header - 3
 
@@ -213,6 +215,12 @@ proc popup(editor: Editor, sk: Silky, x: float32) =
         "Syntax Highlighting"
     item(toggle, "", ToggleSyntax)
     item("Choose Language...", Modifier & "Shift+L", ChooseLanguage)
+    let check = if editor.showSpecials: "✓  " else: ""
+    item(
+      check & "Show Special Characters",
+      Modifier & "Shift+I",
+      ToggleSpecials
+    )
   of Closed:
     discard
   if sk.buttonPressed[MouseLeft] and sk.mousePos.y >= Header and

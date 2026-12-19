@@ -7,12 +7,14 @@ when defined(macosx):
   import macs
 
 const
-  Usage = "Usage: eddy [-r|--read-only] [--hidden] [--screenshot output.png] " &
-    "[file]\n  -r, --read-only  Open all files in this session read-only."
+  Usage = "Usage: eddy [-r|--read-only] [--show-specials] [--hidden] " &
+    "[--screenshot output.png] [file]\n" &
+    "  -r, --read-only  Open all files in this session read-only.\n" &
+    "  --show-specials  Show whitespace, line breaks and Unicode boxes."
 
 type Options = object
   path, screenshot: string
-  hidden, readOnly: bool
+  hidden, readOnly, showSpecials: bool
 
 proc options(): Options =
   ## Accepts a session mode, optional document and screenshot destination.
@@ -32,6 +34,8 @@ proc options(): Options =
       quit(QuitSuccess)
     elif not literal and arg in ["-r", "--read-only", "--readonly"]:
       result.readOnly = true
+    elif not literal and arg == "--show-specials":
+      result.showSpecials = true
     elif not literal and arg == "--hidden":
       result.hidden = true
     elif not literal and arg == "--screenshot":
@@ -75,6 +79,7 @@ proc run*() =
     editor = newEditor(readOnly = args.readOnly)
   defer:
     editor.close()
+  editor.showSpecials = args.showSpecials
   if args.path.len > 0:
     editor.execute(OpenFile, args.path)
     if args.hidden and editor.error.len > 0:

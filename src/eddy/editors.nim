@@ -17,8 +17,8 @@ type
     Idle, NewFile, OpenFile, SaveFile, SaveAs, ReloadFile, Quit,
     Undo, Redo, Cut, Copy, Paste, Delete, SelectAll,
     Find, FindNext, FindPrevious, ShowReplace, Replace, ReplaceAll,
-    WordWrap, ToggleSyntax, ChooseLanguage, ApplyLanguage, Escape,
-    DiscardChanges
+    WordWrap, ToggleSpecials, ToggleSyntax, ChooseLanguage, ApplyLanguage,
+    Escape, DiscardChanges
 
   Menu* = enum
     Closed, FileMenu, EditMenu, SearchMenu, ViewMenu
@@ -41,7 +41,7 @@ type
     values*: array[Field, string]
     active*: Field
     menu*: Menu
-    wrap*, finding*, replacing*, missed*, done*: bool
+    wrap*, showSpecials*, finding*, replacing*, missed*, done*: bool
     command*, pending*, pressed*: Command
     openPath*, error*: string
 
@@ -135,6 +135,9 @@ proc shortcut(event: InputEvent, field: Field): Command =
       return WordWrap
   if event.super or (event.control and not event.alt):
     case event.button
+    of KeyI:
+      if event.shift:
+        return ToggleSpecials
     of KeyL:
       if event.shift:
         return ChooseLanguage
@@ -523,6 +526,8 @@ proc execute*(editor: Editor, command: Command, path = "") =
       editor.changeMatches(command == ReplaceAll)
     of WordWrap:
       editor.wrap = not editor.wrap
+    of ToggleSpecials:
+      editor.showSpecials = not editor.showSpecials
     of ChooseLanguage:
       editor.openPicker()
     of ToggleSyntax:

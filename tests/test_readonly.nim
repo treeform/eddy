@@ -49,6 +49,12 @@ block:
   doAssert not window.runeInputEnabled and not Body.box.enabled
   doAssert editor.syntax.active == "nim" and editor.syntax.cache.tokens.len > 0
   press(KeyA, true)
+  doAssert not editor.showSpecials
+  editor.execute(ToggleSpecials)
+  frame()
+  doAssert editor.showSpecials and not window.runeInputEnabled
+  doAssert Body.box.copyText() == Source and Body.box.getText() == Source
+  doAssert editor.values[Body] == Source and not editor.dirty
   press(KeyC, true)
   doAssert getClipboardString() == Source
   setClipboardString("changed")

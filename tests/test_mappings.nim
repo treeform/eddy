@@ -107,6 +107,16 @@ block:
   doAssert not editor.replacing and editor.active == Body
   press(KeyPageDown)
   doAssert editor.viewer.offset > 0
+  doAssert not editor.showSpecials
+  editor.execute(SelectAll)
+  let
+    pageOffset = editor.viewer.offset
+    pageText = Body.box.getText()
+  editor.execute(ToggleSpecials)
+  frame()
+  doAssert editor.showSpecials and editor.viewer.offset == pageOffset
+  doAssert Body.box.copyText() == pageText and Body.box.getText() == pageText
+  doAssert editor.values[Body].len == 0 and not Body.box.enabled
   press(KeyEnd)
   doAssert editor.viewer.page.text.endsWith(Tail)
   doAssert editor.viewer.offset > size - 4096

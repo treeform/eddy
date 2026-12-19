@@ -3,12 +3,17 @@ import
   bumpy, chroma, silky, silky/internal/inputs, vmath,
   documents, editors, lexers, slices, syntaxes, viewers
 
+from std/strutils import toHex
+
 when defined(silkyTesting):
   from silky/semantics import textInputs
 else:
   from silky/contexts import textInputs
 
 const
+  MarkColor = rgbx(129, 155, 180, 255)
+  CodeColor = rgbx(151, 223, 204, 255)
+  CodeBackground = rgbx(36, 76, 76, 255)
   Colors: array[Token, ColorRGBX] = [
     Plain: rgbx(231, 235, 241, 255),
     Number: rgbx(255, 185, 133, 255),
@@ -29,6 +34,73 @@ const
     Keyword8: rgbx(216, 178, 251, 255),
     Keyword9: rgbx(176, 190, 255, 255)
   ]
+
+type
+  Special* = enum
+    Ordinary, SpaceMark, TabMark, ParagraphMark, UnicodeBox
+
+proc special*(font: FontAtlas, rune: Rune): Special {.inline.} =
+  ## Classifies invisible characters and glyphs missing after layout.
+  case rune.int
+  of 9: TabMark
+  of 10: ParagraphMark
+  of 32: SpaceMark
+  of 33 .. 126: Ordinary
+  of 0 .. 8, 11 .. 31, 127 .. 160, 0xAD, 0x34F, 0x61C, 0x1680,
+    0x180B .. 0x180F, 0x2000 .. 0x200F, 0x2028 .. 0x202F, 0x205F .. 0x206F,
+    0x2800, 0x3000, 0xFE00 .. 0xFE0F, 0xFEFF, 0xFFF9 .. 0xFFFB,
+    0xE0000 .. 0xE007F, 0xE0100 .. 0xE01EF:
+      UnicodeBox
+  else:
+    if rune in font.lookup.entries: Ordinary else: UnicodeBox
+
+proc drawCode(
+  sk: Silky,
+  cell: Rect,
+  rune: Rune,
+  selected: bool
+) =
+  ## Fits two or three pairs of hexadecimal digits into a single text cell.
+  let
+    pairs = if rune.int > 0xFFFF: 3 else: 2
+    hex = rune.int.toHex(pairs * 2)
+    step = if pairs == 3: 6'f else: 7'f
+    inset = (cell.h - step * pairs.float32) / 2
+    background = if selected: rgbx(50, 93, 159, 255) else: CodeBackground
+  sk.drawRect(cell.xy + vec2(0.3, 0.5), cell.wh - vec2(0.6, 1), background)
+  for i in 0 ..< pairs:
+    discard sk.drawText(
+      "Hex",
+      hex[i * 2 .. i * 2 + 1],
+      cell.xy + vec2(0.6, inset + i.float32 * step - 0.5),
+      CodeColor,
+      clip = false
+    )
+
+proc codeHint(sk: Silky, area: Rect, rune: Rune) =
+  ## Shows the full code point at normal size without covering its cell.
+  let
+    digits =
+      if rune.int <= 0xFFFF: 4
+      elif rune.int <= 0xFFFFF: 5
+      else: 6
+    label = "U+" & rune.int.toHex(digits)
+    size = sk.getTextSize("Editor", label) + vec2(16, 8)
+    x = min(sk.mousePos.x + 12, area.x + area.w - size.x)
+    y =
+      if sk.mousePos.y - 20 - size.y >= area.y:
+        sk.mousePos.y - 20 - size.y
+      else:
+        sk.mousePos.y + 20
+    pos = vec2(max(area.x, x), y)
+  sk.drawRect(pos, size, CodeBackground)
+  discard sk.drawText(
+    "Editor",
+    label,
+    pos + vec2(8, 4),
+    CodeColor,
+    clip = false
+  )
 
 proc key(editor: Editor, state: TextBoxState, event: InputEvent) =
   ## Uses Silky's selection and navigation operations on the editable page.
@@ -187,17 +259,35 @@ proc drawRuns(
   state: TextBoxState,
   origin: Vec2,
   rows: HSlice[int, int],
-  tokens: openArray[Token]
-) =
-  ## Emits only visible runs, reusing the layout for wrap and tab positions.
+  tokens: openArray[Token],
+  showSpecials: bool
+): int =
+  ## Emits visible runs and returns the index of a hovered Unicode box.
+  result = -1
   let
     left = state.scrollPos.x
     right = left + state.boxSize.x
+    style = sk.textStyle
+    font = sk.atlas.fonts[style]
+    advance = font.entries[" "][0].advance
+    selection = state.selection
   var
     buffer: string
     i = rows.a
   while i < rows.b:
     let cell = state.layout[i]
+    if state.runes[i] == Rune(10):
+      # A real line break has a position but no advance in Silky's layout.
+      if showSpecials and cell.x + advance > left and cell.x < right:
+        discard sk.drawText(
+          style,
+          "¶",
+          origin + cell.xy,
+          MarkColor,
+          clip = false
+        )
+      inc i
+      continue
     if cell.x + cell.w <= left or cell.x >= right or cell.w <= 0:
       inc i
       continue
@@ -206,10 +296,37 @@ proc drawRuns(
     while i < rows.b and state.layout[i].y == cell.y and
       state.layout[i].x < right and state.runes[i] != Rune(10) and
       (tokens.len == 0 or tokens[i] == kind):
-        buffer.add(state.runes[i])
+        var rune = state.runes[i]
+        if showSpecials:
+          let
+            box = state.layout[i]
+            pos = origin + box.xy
+          case font.special(rune)
+          of SpaceMark:
+            discard sk.drawText(style, "·", pos, MarkColor, clip = false)
+          of TabMark:
+            let center = pos + vec2((box.w - advance) / 2, 0)
+            discard sk.drawText(
+              style,
+              "→",
+              center,
+              MarkColor,
+              clip = false
+            )
+          of UnicodeBox:
+            let bounds = rect(pos, box.wh)
+            let selected = i >= selection.a and i < selection.b
+            sk.drawCode(bounds, rune, selected)
+            if sk.mousePos.overlaps(bounds):
+              result = i
+            # Leave a blank in the draw buffer to align the following glyph.
+            rune = Rune(32)
+          of Ordinary, ParagraphMark:
+            discard
+        buffer.add(rune)
         inc i
     discard sk.drawText(
-      "Editor",
+      style,
       buffer,
       origin + cell.xy,
       Colors[kind],
@@ -400,8 +517,14 @@ proc page*(editor: Editor, sk: Silky, window: Window, outer: Rect) =
         layout()
       editor.position(state, area)
   let
+    # Allow horizontal scrolling past the last glyph to reveal its line break.
+    width =
+      if editor.showSpecials and not state.wordWrap:
+        editor.pageWidth + font.entries[" "][0].advance
+      else:
+        editor.pageWidth
     maxY = max(0'f, state.innerHeight - area.h)
-    maxX = max(0'f, editor.pageWidth + CursorWidth - area.w)
+    maxX = max(0'f, width + CursorWidth - area.w)
   state.scrollPos.y = clamp(state.scrollPos.y, 0, maxY)
   state.scrollPos.x = clamp(state.scrollPos.x, 0, maxX)
   if state.wordWrap:
@@ -418,7 +541,13 @@ proc page*(editor: Editor, sk: Silky, window: Window, outer: Rect) =
       min(rows.b, selection.b)
     ):
       sk.drawRect(origin + r.xy, r.wh, rgbx(47, 83, 148, 165))
-  sk.drawRuns(state, origin, rows, editor.syntax.cache.tokens)
+  let hovered = sk.drawRuns(
+    state,
+    origin,
+    rows,
+    editor.syntax.cache.tokens,
+    editor.showSpecials
+  )
   if state.focused and not mapped:
     let
       local = state.locationRect(state.cursor)
@@ -428,6 +557,8 @@ proc page*(editor: Editor, sk: Silky, window: Window, outer: Rect) =
     sk.requestCursorFrame(window, state, area)
     if state.enabled:
       editor.publish(sk, area, caret, rows)
+  if hovered >= 0 and not state.dragging and sk.mousePos.overlaps(area):
+    sk.codeHint(area, state.runes[hovered])
   sk.popClipRect()
   if mapped:
     return
@@ -438,5 +569,5 @@ proc page*(editor: Editor, sk: Silky, window: Window, outer: Rect) =
     area,
     sk.mousePos,
     sk.clipRect,
-    editor.pageWidth
+    width
   )

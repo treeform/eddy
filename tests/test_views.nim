@@ -1,7 +1,9 @@
 import
   std/[os, strutils, tempfiles],
   silky, vmath,
-  ../src/eddy/[catalogs, editors, highlights, lexers, syntaxes, views]
+  ../src/eddy/[catalogs, editors, highlights, lexers, pages, syntaxes, views]
+
+from std/unicode import Rune
 
 block:
   let
@@ -339,3 +341,46 @@ block:
   doAssert Body.box.cursor == 2 and window.textInput.id == $Body
   press(KeyZ, KeyLeftSuper)
   doAssert Body.box.getText() == "π\n"
+
+  echo "Testing special characters without changing the document"
+  let
+    notes = directory / "markers.md"
+    sampleText = "# Notes\n\nA B\tC  \n\u00A0\u200B\u202E\x1Bπ🪐\n" &
+      "wrapped text ".repeat(14)
+    savedText = sampleText.replace("\n", "\r\n")
+  writeFile(notes, savedText)
+  editor.execute(OpenFile, notes)
+  frame()
+  doAssert not editor.showSpecials and editor.wrap
+  press(KeyA, KeyLeftSuper)
+  let
+    originalLayout = Body.box.layout
+    originalColors = editor.syntax.cache.tokens
+    font = sk.atlas.fonts["Editor"]
+  doAssert font.special(Rune(32)) == SpaceMark
+  doAssert font.special(Rune(9)) == TabMark
+  doAssert font.special(Rune(10)) == ParagraphMark
+  doAssert font.special(Rune(0x3C0)) == Ordinary
+  for code in [0x1B, 0x7F, 0xA0, 0x200B, 0x202E, 0xFEFF, 0x1FA90]:
+    doAssert font.special(Rune(code)) == UnicodeBox
+  click(190, 18)
+  click(250, 139)
+  doAssert editor.showSpecials and editor.menu == Closed
+  doAssert Body.box.copyText() == sampleText and not editor.dirty
+  doAssert Body.box.layout == originalLayout
+  doAssert editor.syntax.cache.tokens == originalColors
+  doAssert Body.box.undoStack.len == 0
+  let box = originalLayout[sampleText.find("\u00A0")]
+  window.moveMouse(20 + box.x.int, 60 + box.y.int)
+  frame()
+  press(KeyC, KeyLeftSuper)
+  doAssert getClipboardString() == sampleText
+  editor.execute(SaveFile)
+  doAssert readFile(notes) == savedText
+
+  window.pressButton(KeyLeftShift)
+  press(KeyI, KeyLeftSuper)
+  window.releaseButton(KeyLeftShift)
+  frame()
+  doAssert not editor.showSpecials
+  doAssert Body.box.getText() == sampleText and not editor.dirty
