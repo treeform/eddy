@@ -78,6 +78,17 @@ block:
   frame()
   frame()
   doAssert editor.active == Body and Body.box.getText() == Source
+
+  echo "Testing reload during a read-only session"
+  writeFile(path, "echo 42")
+  editor.execute(ReloadFile)
+  frame()
+  doAssert editor.error.len == 0 and editor.values[Body] == "echo 42"
+  doAssert editor.readOnly and not Body.box.enabled
+  doAssert not window.runeInputEnabled
+  press(KeyV, true)
+  doAssert Body.box.getText() == "echo 42" and not editor.dirty
+
   editor.execute(WordWrap)
   editor.execute(ToggleSyntax)
   doAssert editor.wrap and editor.syntax.active == ""

@@ -101,6 +101,36 @@ block:
   doAssert editor.done and readFile(other) == "keep this!"
 
 block:
+  echo "Testing reload for unnamed documents and unreadable files"
+  let
+    editor = newEditor()
+    directory = createTempDir("reload-", "", currentSourcePath.parentDir)
+    path = directory / "draft.txt"
+  defer:
+    editor.close()
+    removeDir(directory)
+  editor.typeText(Body, "draft")
+  doAssert not editor.allowed(ReloadFile)
+  editor.execute(ReloadFile)
+  doAssert editor.pending == Idle and editor.error.len == 0
+  editor.execute(SaveAs, path)
+  doAssert editor.allowed(ReloadFile)
+  removeFile(path)
+  editor.execute(ReloadFile)
+  doAssert editor.error.len > 0 and editor.doc.path == path
+  doAssert Body.box.getText() == "draft" and not editor.dirty
+  editor.execute(Escape)
+  editor.typeText(Body, "!")
+  writeFile(path, "\0")
+  editor.execute(ReloadFile)
+  editor.execute(DiscardChanges)
+  doAssert editor.error.len > 0 and editor.pending == Idle
+  doAssert Body.box.getText() == "draft!" and editor.dirty
+  editor.execute(Escape)
+  editor.execute(Undo)
+  doAssert Body.box.getText() == "draft" and not editor.dirty
+
+block:
   echo "Testing Unicode search, wrapping and line positions"
   let editor = newEditor()
   defer:

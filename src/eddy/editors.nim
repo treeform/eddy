@@ -1,7 +1,7 @@
 import
   std/[os, strutils, unicode],
   silky, silky/internal/inputs,
-  documents, syntaxes, viewers
+  documents, slices, syntaxes, viewers
 
 const
   AppName* = "Eddy"
@@ -14,7 +14,7 @@ type
     Body, Query, Replacement, Filter
 
   Command* = enum
-    Idle, NewFile, OpenFile, SaveFile, SaveAs, Quit,
+    Idle, NewFile, OpenFile, SaveFile, SaveAs, ReloadFile, Quit,
     Undo, Redo, Cut, Copy, Paste, Delete, SelectAll,
     Find, FindNext, FindPrevious, ShowReplace, Replace, ReplaceAll,
     WordWrap, ToggleSyntax, ChooseLanguage, ApplyLanguage, Escape,
@@ -60,6 +60,8 @@ proc dirty*(editor: Editor): bool =
 proc allowed*(editor: Editor, command: Command): bool =
   ## Keeps Find editable and reserves layout restrictions for mapped files.
   case command
+  of ReloadFile:
+    editor.doc.path.len > 0
   of SaveFile, SaveAs, ShowReplace, Replace, ReplaceAll:
     not editor.readOnly
   of Undo, Redo, Cut, Paste, Delete:
@@ -140,6 +142,8 @@ proc shortcut(event: InputEvent, field: Field): Command =
       return NewFile
     of KeyO:
       return OpenFile
+    of KeyR:
+      return ReloadFile
     of KeyS:
       return if event.shift: SaveAs else: SaveFile
     of KeyW, KeyQ:
@@ -288,12 +292,18 @@ proc close*(editor: Editor) =
   editor.viewer = Viewer()
   editor.doc = Document()
 
-proc reset(editor: Editor, doc: Document) =
-  ## Replaces the whole buffer without carrying undo history across files.
-  # Fetch the first page before releasing the previous document.
+proc reset(editor: Editor, doc: Document, change = Opened) =
+  ## Replaces the buffer and undo history, keeping the view on reload.
+  let
+    previous = Body.box
+    sameMode = change == Reloaded and editor.doc.large == doc.large
   var viewer: Viewer
   if doc.large:
-    viewer.page = doc.readWindow(0)
+    # Fetch the new page before releasing the previous document.
+    if sameMode:
+      viewer.offset = min(editor.viewer.offset, doc.byteSize)
+      viewer.placement = AtTop
+    viewer.page = doc.readWindow(viewer.offset)
   editor.doc = doc
   editor.viewer = move(viewer)
   editor.values[Body] = doc.text
@@ -302,14 +312,21 @@ proc reset(editor: Editor, doc: Document) =
   editor.replacing = false
   editor.missed = false
   editor.register(Body)
+  let state = Body.box
   if doc.large:
-    Body.box.setText(editor.viewer.page.text)
-    editor.syntax.associate("", "", [], true)
+    state.setText(editor.viewer.page.text)
+    editor.syntax.associate("", "", [], Opened)
+    state.cursor = editor.viewer.page.runeIndex(editor.viewer.offset)
+    state.selector = state.cursor
   else:
-    Body.box.setText(doc.text)
-    editor.syntax.associate(doc.path, doc.text, Body.box.runes, true)
-  Body.box.cursor = 0
-  Body.box.selector = 0
+    state.setText(doc.text)
+    editor.syntax.associate(doc.path, doc.text, state.runes, change)
+    state.cursor = 0
+    state.selector = 0
+    if sameMode:
+      state.cursor = min(previous.cursor, state.runes.len)
+      state.selector = min(previous.selector, state.runes.len)
+      state.scrollPos = previous.scrollPos
 
 proc search(editor: Editor, backwards = false) =
   ## Finds a literal match in either direction, wrapping once at the ends.
@@ -421,6 +438,8 @@ proc finish(editor: Editor, command: Command) =
     editor.reset(Document())
   of OpenFile:
     editor.reset(loadDocument(editor.openPath))
+  of ReloadFile:
+    editor.reset(loadDocument(editor.doc.path), Reloaded)
   of Quit:
     editor.done = true
   else:
@@ -458,11 +477,12 @@ proc execute*(editor: Editor, command: Command, path = "") =
         editor.active = Body
     return
   if editor.error.len > 0 or
+    (editor.pending == ReloadFile and command != DiscardChanges) or
     (editor.pending != Idle and command notin {DiscardChanges, SaveFile}):
       return
   try:
     case command
-    of NewFile, OpenFile, Quit:
+    of NewFile, OpenFile, ReloadFile, Quit:
       if command == OpenFile:
         if path.len == 0:
           return
@@ -483,7 +503,7 @@ proc execute*(editor: Editor, command: Command, path = "") =
         if target.len == 0:
           return
         editor.doc.save(target, editor.values[Body])
-        editor.syntax.associate(target, editor.doc.text, Body.box.runes, false)
+        editor.syntax.associate(target, editor.doc.text, Body.box.runes, Saved)
       editor.finish(pending)
     of Undo .. SelectAll:
       editor.edit(command)

@@ -312,3 +312,30 @@ block:
   window.typeText("\n")
   press(KeyS, KeyLeftControl)
   doAssert not editor.dirty and readFile(draft) == "enabled: true\n"
+
+  echo "Testing Reload from the File menu and keyboard"
+  let cursor = Body.box.cursor
+  writeFile(draft, "enabled: false\n")
+  click(27, 20)
+  click(100, 167)
+  doAssert editor.menu == Closed and editor.pending == Idle
+  doAssert Body.box.getText() == "enabled: false\n" and not editor.dirty
+  doAssert Body.box.cursor == cursor and Body.box.undoStack.len == 0
+  doAssert editor.syntax.manual == "yaml"
+  doAssert editor.syntax.cache.tokens.len == Body.box.runes.len
+  window.typeText("!")
+  frame()
+  let localText = Body.box.getText()
+  writeFile(draft, "π\n")
+  press(KeyR, KeyLeftSuper)
+  doAssert editor.pending == ReloadFile and not window.runeInputEnabled
+  press(KeyEscape)
+  doAssert editor.pending == Idle and editor.dirty
+  doAssert Body.box.getText() == localText and readFile(draft) == "π\n"
+  press(KeyR, KeyLeftControl)
+  click(290, 311)
+  doAssert editor.pending == Idle and not editor.dirty
+  doAssert editor.values[Body] == "π\n" and readFile(draft) == "π\n"
+  doAssert Body.box.cursor == 2 and window.textInput.id == $Body
+  press(KeyZ, KeyLeftSuper)
+  doAssert Body.box.getText() == "π\n"

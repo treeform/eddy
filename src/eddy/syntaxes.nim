@@ -3,6 +3,9 @@ import
   associations, catalogs, highlights, languages, lexers
 
 type
+  FileChange* = enum
+    Opened, Reloaded, Saved
+
   Syntax* = object
     ## A manual choice belongs to a document and survives toggling colors.
     index: LanguageIndex
@@ -48,17 +51,17 @@ proc associate*(
   syntax: var Syntax,
   path, text: string,
   runes: openArray[Rune],
-  opening: bool
+  change: FileChange
 ) =
-  ## Detects from the file on open or save without losing a manual override.
+  ## Rebuilds tokens on reload while keeping the current language override.
   let stop = text.find('\n')
   syntax.matches = syntax.index.candidates(
     path,
     if stop < 0: text else: text[0 ..< stop]
   )
-  if opening:
+  if change == Opened:
     syntax.manual = ""
-  syntax.refresh(runes, opening)
+  syntax.refresh(runes, change != Saved)
 
 proc choose*(syntax: var Syntax, id: string, text: openArray[Rune]) =
   ## Uses an explicit language or restores detection with an empty ID.

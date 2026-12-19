@@ -182,6 +182,7 @@ proc popup(editor: Editor, sk: Silky, x: float32) =
     item("Open...", Modifier & "O", OpenFile)
     item("Save", Modifier & "S", SaveFile)
     item("Save As...", Modifier & "Shift+S", SaveAs)
+    item("Reload", Modifier & "R", ReloadFile)
     item("Quit", Modifier & "Q", Quit)
   of EditMenu:
     item("Undo", Modifier & "Z", Undo, state.undoStack.len > 0)
@@ -525,11 +526,18 @@ proc prompt(editor: Editor, sk: Silky, window: Window) =
   ## Protects unsaved text and keeps file errors visible until dismissed.
   let
     error = editor.error.len > 0
+    reload = editor.pending == ReloadFile
     w = min(420.0'f, sk.size.x - 16)
     x = floor((sk.size.x - w) / 2)
     y = max(0.0'f, floor((sk.size.y - 150) / 2))
     right = x + w - 18
-    heading = if error: "File error" else: "Save changes before continuing?"
+    heading =
+      if error:
+        "File error"
+      elif reload:
+        "Reload from disk?"
+      else:
+        "Save changes before continuing?"
     message =
       if error:
         editor.error
@@ -553,11 +561,14 @@ proc prompt(editor: Editor, sk: Silky, window: Window) =
     top = y + 103
   if error:
     editor.button(sk, rect(right - 70, top, 70, 30), "OK", Escape, true)
+  elif reload:
+    editor.button(sk, rect(x + 18, top, 88, 30), "Reload", DiscardChanges)
+    editor.button(sk, rect(right - 74, top, 74, 30), "Cancel", Escape, true)
   else:
     editor.button(sk, rect(x + 18, top, 88, 30), "Discard", DiscardChanges)
     editor.button(sk, rect(right - 154, top, 74, 30), "Cancel", Escape)
     editor.button(sk, rect(right - 72, top, 72, 30), "Save", SaveFile, true)
-  if window.buttonPressed[KeyEscape] or (error and enter):
+  if window.buttonPressed[KeyEscape] or ((error or reload) and enter):
     editor.command = Escape
   elif enter:
     editor.command = SaveFile

@@ -216,6 +216,16 @@ block:
   press(KeyHome)
   doAssert editor.viewer.offset == 3
   when defined(posix):
+    echo "Testing reload after a mapped file is replaced"
+    writeFile(target, repeat('y', LargeFileThreshold + 1))
+    moveFile(target, path)
+    editor.execute(ReloadFile)
+    frame()
+    doAssert editor.error.len == 0 and editor.doc.large
+    doAssert editor.readOnly and not Body.box.enabled
+    doAssert editor.doc.byteSize == LargeFileThreshold + 1
+    doAssert Body.box.getText().startsWith("yyyy")
+
     echo "Testing a file truncated between mapped reads"
     writeFile(path, "rotated")
     press(KeyEnd)
