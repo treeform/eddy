@@ -39,6 +39,10 @@ type
   Special* = enum
     Ordinary, SpaceMark, TabMark, ParagraphMark, UnicodeBox
 
+proc zoomStyle*(name: string, zoom: int): string =
+  ## Keeps the original font names for the default text size.
+  if zoom == 100: name else: name & $zoom
+
 proc special*(font: FontAtlas, rune: Rune): Special {.inline.} =
   ## Classifies invisible characters and glyphs missing after layout.
   case rune.int
@@ -58,21 +62,23 @@ proc drawCode(
   sk: Silky,
   cell: Rect,
   rune: Rune,
-  selected: bool
+  selected: bool,
+  style: string,
+  scale: float32
 ) =
   ## Fits two or three pairs of hexadecimal digits into a single text cell.
   let
     pairs = if rune.int > 0xFFFF: 3 else: 2
     hex = rune.int.toHex(pairs * 2)
-    step = if pairs == 3: 6'f else: 7'f
+    step = (if pairs == 3: 6'f else: 7'f) * scale
     inset = (cell.h - step * pairs.float32) / 2
     background = if selected: rgbx(50, 93, 159, 255) else: CodeBackground
   sk.drawRect(cell.xy + vec2(0.3, 0.5), cell.wh - vec2(0.6, 1), background)
   for i in 0 ..< pairs:
     discard sk.drawText(
-      "Hex",
+      style,
       hex[i * 2 .. i * 2 + 1],
-      cell.xy + vec2(0.6, inset + i.float32 * step - 0.5),
+      cell.xy + vec2(0.6 * scale, inset + i.float32 * step - 0.5 * scale),
       CodeColor,
       clip = false
     )
@@ -260,7 +266,8 @@ proc drawRuns(
   origin: Vec2,
   rows: HSlice[int, int],
   tokens: openArray[Token],
-  showSpecials: bool
+  showSpecials: bool,
+  zoom: int
 ): int =
   ## Emits visible runs and returns the index of a hovered Unicode box.
   result = -1
@@ -269,6 +276,8 @@ proc drawRuns(
     right = left + state.boxSize.x
     style = sk.textStyle
     font = sk.atlas.fonts[style]
+    hex = "Hex".zoomStyle(zoom)
+    scale = zoom.float32 / 100
     advance = font.entries[" "][0].advance
     selection = state.selection
   var
@@ -316,7 +325,7 @@ proc drawRuns(
           of UnicodeBox:
             let bounds = rect(pos, box.wh)
             let selected = i >= selection.a and i < selection.b
-            sk.drawCode(bounds, rune, selected)
+            sk.drawCode(bounds, rune, selected, hex, scale)
             if sk.mousePos.overlaps(bounds):
               result = i
             # Leave a blank in the draw buffer to align the following glyph.
@@ -464,7 +473,8 @@ proc page*(editor: Editor, sk: Silky, window: Window, outer: Rect) =
   let
     state = Body.box
     mapped = editor.doc.large
-    font = sk.atlas.fonts["Editor"]
+    zoom = editor.zoom
+    font = sk.atlas.fonts[sk.textStyle]
     area = rect(outer.xy + vec2(15), max(outer.wh - vec2(30), vec2(1)))
   state.boxSize = area.wh
   state.wordWrap = mapped or editor.wrap
@@ -475,7 +485,20 @@ proc page*(editor: Editor, sk: Silky, window: Window, outer: Rect) =
     editor.pageFont = font
     editor.pageWidth = if mapped: area.w else: state.innerWidth()
 
-  if state.dirty or state.lastMaxWidth != area.w or
+  if editor.pageFont != font and not state.dirty and state.layout.len > 0:
+    # Keep the top visible row anchored even when the caret is offscreen.
+    let
+      anchor = state.visible().a
+      dy = state.scrollPos.y - state.locationRect(anchor).y
+      ratio = font.lineHeight / state.lineHeight
+      viewport = rect(state.scrollPos, area.wh)
+      caretVisible = state.locationRect(state.cursor).xy.overlaps(viewport)
+    layout()
+    state.scrollPos.x *= ratio
+    state.scrollPos.y = state.locationRect(anchor).y + dy * ratio
+    if caretVisible and not mapped:
+      state.scrollToCursor()
+  elif state.dirty or state.lastMaxWidth != area.w or
     editor.pageFont != font or editor.pageWrap != state.wordWrap:
       editor.pageWrap = state.wordWrap
       layout()
@@ -486,7 +509,9 @@ proc page*(editor: Editor, sk: Silky, window: Window, outer: Rect) =
   state.pointer(sk, window, area)
   sk.textInputs.submitInput(window, $Body, state.focused, state.enabled)
   if state.focused:
-    let events = sk.textInputs.takeInput()
+    let
+      events = sk.textInputs.takeInput()
+      cursor = state.cursor
     for event in events:
       if state.dirty and event.kind == InputKind.KeyDown:
         layout()
@@ -495,11 +520,13 @@ proc page*(editor: Editor, sk: Silky, window: Window, outer: Rect) =
       else:
         editor.process(state, event)
     if not mapped and events.len > 0:
+      let reveal = state.dirty or cursor != state.cursor
       if state.dirty:
         layout()
       if state.enabled:
         editor.values[Body] = state.getText()
-      state.scrollToCursor()
+      if reveal:
+        state.scrollToCursor()
   if mapped:
     if editor.viewer.placement != Stationary:
       if state.dirty:
@@ -546,7 +573,8 @@ proc page*(editor: Editor, sk: Silky, window: Window, outer: Rect) =
     origin,
     rows,
     editor.syntax.cache.tokens,
-    editor.showSpecials
+    editor.showSpecials,
+    zoom
   )
   if state.focused and not mapped:
     let

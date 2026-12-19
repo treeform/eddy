@@ -378,9 +378,68 @@ block:
   editor.execute(SaveFile)
   doAssert readFile(notes) == savedText
 
+  echo "Testing text zoom, View menu shortcuts and toast expiry"
+  let
+    width = Body.box.layout[0].w
+    tab = sampleText.find('\t')
+  doAssert editor.zoom == 100 and editor.zoomUntil == 0
+  doAssert sk.atlas.fonts["Toast"].size == 17
+  press(Key0, KeyLeftControl)
+  doAssert editor.zoomUntil == 0
+  let started = frameMilliseconds()
+  window.pressButton(KeyLeftShift)
+  press(KeyEqual, KeyLeftControl)
+  window.releaseButton(KeyLeftShift)
+  frame()
+  doAssert editor.zoom == 110
+  doAssert editor.zoomUntil in (started + 3000) .. (frameMilliseconds() + 3000)
+  doAssert Body.box.layout[0].w > width
+  doAssert Body.box.layout[tab].w == 4 * Body.box.layout[0].w
+  press(KeyMinus, KeyLeftSuper)
+  doAssert Body.box.layout[0].w == width
+  press(NumpadSubtract, KeyLeftControl)
+  doAssert Body.box.layout[0].w < width
+  press(Key0, KeyLeftControl)
+  doAssert editor.zoom == 100
+  click(190, 18)
+  click(250, 167)
+  doAssert editor.zoom == 110 and editor.menu == Closed
+  click(190, 18)
+  click(250, 225)
+  doAssert editor.zoom == 100 and editor.zoomUntil > 0
+  editor.zoomUntil = frameMilliseconds() - 1
+  frame()
+  doAssert editor.zoomUntil == 0 and Body.box.layout == originalLayout
+  doAssert Body.box.copyText() == sampleText and not editor.dirty
+  doAssert editor.syntax.cache.tokens == originalColors
+  doAssert Body.box.undoStack.len == 0 and window.textInput.id == $Body
+
   window.pressButton(KeyLeftShift)
   press(KeyI, KeyLeftSuper)
   window.releaseButton(KeyLeftShift)
   frame()
   doAssert not editor.showSpecials
   doAssert Body.box.getText() == sampleText and not editor.dirty
+
+  echo "Testing repeated zoom while scrolled away from the caret"
+  editor.execute(NewFile)
+  frame()
+  window.typeText("note\n".repeat(80))
+  frame()
+  press(KeyHome, KeyLeftControl)
+  Body.box.scrollPos.y = 30.5'f * Body.box.lineHeight
+  window.pressButton(KeyLeftControl)
+  for i in 0 ..< 2:
+    window.pressButton(NumpadAdd)
+    window.releaseButton(NumpadAdd)
+  window.releaseButton(KeyLeftControl)
+  frame()
+  frame()
+  doAssert editor.zoom == 120 and Body.box.cursor == 0
+  doAssert abs(Body.box.scrollPos.y / Body.box.lineHeight - 30.5'f) < 0.01
+  for i in 0 ..< 30:
+    editor.execute(ZoomOut)
+  doAssert editor.zoom == MinZoom
+  for i in 0 ..< 30:
+    editor.execute(ZoomIn)
+  doAssert editor.zoom == MaxZoom

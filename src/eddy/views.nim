@@ -17,6 +17,7 @@ const
   Hover = rgbx(57, 65, 80, 255)
   Edge = rgbx(54, 61, 74, 255)
   Ink = rgbx(231, 235, 241, 255)
+  White = rgbx(255, 255, 255, 255)
   Muted = rgbx(168, 179, 198, 255)
   Accent = rgbx(139, 222, 199, 255)
   Header = 40.0'f
@@ -34,8 +35,24 @@ proc sources*(): AtlasSources =
   sans.fallbacks.add(mono)
   atlas.addFont(sans, "Default", 14, dynamic = true)
   atlas.addFont(sans, "Small", 13, dynamic = true)
-  atlas.addFont(mono, "Editor", 16, dynamic = true, monospace = true)
-  atlas.addFont(mono, "Hex", 7, dynamic = true, monospace = true)
+  atlas.addFont(sans, "Toast", 17, dynamic = true)
+  atlas.addSvg(
+    "toast.9patch",
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 40'>" &
+    "<rect width='48' height='40' rx='20' fill='#050505'/></svg>"
+  )
+  # Seed each size with a space so Silky can load other glyphs on demand.
+  for zoom in countup(MinZoom, MaxZoom, ZoomStep):
+    let scale = zoom.float32 / 100
+    for (name, size) in [("Editor", 16'f), ("Hex", 7'f)]:
+      atlas.addFont(
+        mono,
+        name.zoomStyle(zoom),
+        size * scale,
+        chars = @[" "],
+        dynamic = true,
+        monospace = true
+      )
 
   proc patch(name: string, color: ColorRGBX) =
     ## Wraps one solid color as a stretchable Silky texture.
@@ -50,12 +67,13 @@ proc sources*(): AtlasSources =
 
 proc configure*(sk: Silky) =
   ## Keeps tabs in the document while rendering each one four spaces wide.
-  sk.theme.frameFocusColor = rgbx(255, 255, 255, 255)
+  sk.theme.frameFocusColor = White
   sk.theme.textColor = Ink
-  let font = sk.atlas.fonts["Editor"]
-  var space = font.entries[" "][0]
-  space.advance *= 4
-  font.lookup.entries[Rune(9)] = GlyphEntries(entries: @[space])
+  for zoom in countup(MinZoom, MaxZoom, ZoomStep):
+    let font = sk.atlas.fonts["Editor".zoomStyle(zoom)]
+    var space = font.entries[" "][0]
+    space.advance *= 4
+    font.lookup.entries[Rune(9)] = GlyphEntries(entries: @[space])
 
 proc paint(sk: Silky, area: Rect, color: ColorRGBX) =
   ## Fills a region in logical window coordinates.
@@ -221,6 +239,9 @@ proc popup(editor: Editor, sk: Silky, x: float32) =
       Modifier & "Shift+I",
       ToggleSpecials
     )
+    item("Zoom In", Modifier & "+", ZoomIn, editor.zoom < MaxZoom)
+    item("Zoom Out", Modifier & "-", ZoomOut, editor.zoom > MinZoom)
+    item("Reset Zoom", Modifier & "0", ResetZoom)
   of Closed:
     discard
   if sk.buttonPressed[MouseLeft] and sk.mousePos.y >= Header and
@@ -239,7 +260,7 @@ proc input(
     state = field.box
     body = field == Body
     previous = if editor.missed: editor.values[field] else: ""
-  sk.textStyle = if body: "Editor" else: "Default"
+  sk.textStyle = if body: "Editor".zoomStyle(editor.zoom) else: "Default"
   sk.theme.padding = if body: 15 else: 5
   if sk.mousePos.overlaps(area):
     sk.cursor = Cursor(kind: IBeamCursor)
@@ -581,11 +602,28 @@ proc prompt(editor: Editor, sk: Silky, window: Window) =
   elif enter:
     editor.command = SaveFile
 
+proc zoomToast(editor: Editor, sk: Silky) =
+  ## Matches Runway's scaling notice at the bottom of the window.
+  let remaining = editor.zoomUntil - frameMilliseconds()
+  if remaining <= 0:
+    editor.zoomUntil = 0
+    return
+  let
+    text = "Scaling: " & $editor.zoom & "%"
+    size = vec2(sk.getTextSize("Toast", text).x + 40, 40)
+    pos = vec2((sk.rootSize.x - size.x) / 2, sk.rootSize.y - size.y - 24)
+  sk.pushLayer(PopupsLayer)
+  sk.draw9Patch("toast.9patch", 0, 20, 0, 20, pos, size)
+  sk.label(rect(pos, size), text, White, CenterAlign, "Toast")
+  sk.popLayer()
+  sk.requestFrame(remaining.int)
+
 proc drawFrame(editor: Editor, sk: Silky, window: Window) =
   ## Routes pointer input to the topmost surface before drawing the text.
   let
     modal = editor.pending != Idle or editor.error.len > 0
     choosing = editor.active == Filter
+    zoom = editor.zoom
     mouse = sk.mousePos
   sk.clearScreen(Paper)
   for field in Field:
@@ -615,6 +653,10 @@ proc drawFrame(editor: Editor, sk: Silky, window: Window) =
     editor.drawPicker(sk, window)
   elif editor.menu != Closed:
     editor.popup(sk, left)
+  if zoom != editor.zoom:
+    sk.requestFrame()
+  elif editor.zoomUntil != 0:
+    editor.zoomToast(sk)
   if sk.buttonReleased[MouseLeft]:
     editor.pressed = Idle
 

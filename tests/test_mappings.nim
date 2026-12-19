@@ -112,6 +112,11 @@ block:
   let
     pageOffset = editor.viewer.offset
     pageText = Body.box.getText()
+  press(KeyEqual, true)
+  doAssert editor.zoom == 110 and editor.viewer.offset == pageOffset
+  doAssert Body.box.copyText() == pageText and not window.runeInputEnabled
+  press(Key0, true)
+  doAssert editor.zoom == 100 and editor.viewer.offset == pageOffset
   editor.execute(ToggleSpecials)
   frame()
   doAssert editor.showSpecials and editor.viewer.offset == pageOffset

@@ -6,6 +6,10 @@ import
 const
   AppName* = "Eddy"
   OffId* = "-off"
+  MinZoom* = 50
+  MaxZoom* = 250
+  ZoomStep* = 10
+  ToastDuration = 3000
   MaxUndoSteps = 256
   MaxUndoRunes = 8 * 1024 * 1024
 
@@ -18,7 +22,7 @@ type
     Undo, Redo, Cut, Copy, Paste, Delete, SelectAll,
     Find, FindNext, FindPrevious, ShowReplace, Replace, ReplaceAll,
     WordWrap, ToggleSpecials, ToggleSyntax, ChooseLanguage, ApplyLanguage,
-    Escape, DiscardChanges
+    ZoomIn, ZoomOut, ResetZoom, Escape, DiscardChanges
 
   Menu* = enum
     Closed, FileMenu, EditMenu, SearchMenu, ViewMenu
@@ -38,6 +42,8 @@ type
     pageFont*: FontAtlas
     pageWidth*: float32
     pageWrap*: bool
+    zoom*: int
+    zoomUntil*: int64
     values*: array[Field, string]
     active*: Field
     menu*: Menu
@@ -135,6 +141,12 @@ proc shortcut(event: InputEvent, field: Field): Command =
       return WordWrap
   if event.super or (event.control and not event.alt):
     case event.button
+    of KeyEqual, NumpadAdd, NumpadEqual:
+      return ZoomIn
+    of KeyMinus, NumpadSubtract:
+      return ZoomOut
+    of Key0, Numpad0:
+      return ResetZoom
     of KeyI:
       if event.shift:
         return ToggleSpecials
@@ -245,9 +257,10 @@ proc handle(
     let command = shortcut(event, target)
     if not editor.allowed(command):
       return true
-    if command in {Find, ShowReplace, Escape, ChooseLanguage}:
-      editor.execute(command)
-      return true
+    if command in {Find, ShowReplace, Escape, ChooseLanguage} or
+      command in {ZoomIn .. ResetZoom}:
+        editor.execute(command)
+        return true
     if command != Idle:
       editor.command = command
       return true
@@ -284,7 +297,7 @@ proc register(editor: Editor, field: Field) =
 
 proc newEditor*(readOnly = false): Editor =
   ## Creates a blank document with its search and language fields.
-  result = Editor(syntax: newSyntax(), sessionReadOnly: readOnly)
+  result = Editor(syntax: newSyntax(), sessionReadOnly: readOnly, zoom: 100)
   for field in Field:
     result.register(field)
 
@@ -528,6 +541,15 @@ proc execute*(editor: Editor, command: Command, path = "") =
       editor.wrap = not editor.wrap
     of ToggleSpecials:
       editor.showSpecials = not editor.showSpecials
+    of ZoomIn, ZoomOut, ResetZoom:
+      let previous = editor.zoom
+      editor.zoom =
+        case command
+        of ZoomIn: min(MaxZoom, editor.zoom + ZoomStep)
+        of ZoomOut: max(MinZoom, editor.zoom - ZoomStep)
+        else: 100
+      if editor.zoom != previous:
+        editor.zoomUntil = frameMilliseconds() + ToastDuration
     of ChooseLanguage:
       editor.openPicker()
     of ToggleSyntax:
