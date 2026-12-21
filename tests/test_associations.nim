@@ -39,6 +39,7 @@ block:
   var covered: seq[string]
   for (path, expected) in [
     ("input.tsx", "typescript"), ("build.yml", "yaml"), ("main.nim", "nim"),
+    ("main.nifty", "nifty"), ("module.NIFTY", "nifty"),
     ("events.JSONL", "json"), ("settings.toml", "toml"), ("Cargo.lock", "toml"),
     ("README.md", "markdown"), ("intro.MARKDOWN", "markdown"),
     ("index.rst", "restructuredtext"), ("main.rs", "rust"), ("a.go", "go"),

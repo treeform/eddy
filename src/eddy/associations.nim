@@ -60,6 +60,7 @@ proc extraMatches(extension: string): seq[string] {.raises: [].} =
   ## Supplements the original links without replacing their preferred language.
   case extension
   of "nim", "nims", "nimble": @["nim"]
+  of "nifty": @["nifty"]
   of "json", "jsonl", "ndjson", "geojson": @["json"]
   of "jsonc", "json5": @["json", "javascript"]
   of "toml": @["toml"]
