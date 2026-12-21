@@ -110,6 +110,15 @@ block:
   ])
 
 block:
+  echo "Testing the Nifty thread keyword and pragma"
+  var state: LexState
+  compileLexer(definition("nifty")).expect(state, [
+    ("thread", Keyword0), (" threadCount ", Plain), ("{.", Symbol),
+    ("thread", Keyword3), (".}", Symbol)
+  ])
+  compileLexer(definition("nim")).expect(state, [("thread", Plain)])
+
+block:
   echo "Testing Nim builtins and scoped pragmas"
   let
     language = definition("nim")
